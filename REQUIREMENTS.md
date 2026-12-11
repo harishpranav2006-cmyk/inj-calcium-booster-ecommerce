@@ -28,3 +28,5 @@ No actual approval, payment, sale or shipment is represented in this local proje
 - Original company logo in global header; redesigned customer and staff authentication; password visibility control; default saved address selection and account seeding for isolated demos.
 
 - Customer and administrator workspaces use separate role-aware side navigation; functional order search, fulfilment, inventory, reporting, enquiries, audit and private media sections. Staff onboarding/MFA and live integration settings remain pending.
+
+- Single-product pack options with draft/published status, add/edit forms, independent stock and price, multi-line shopping bag and order snapshots; cancellation restores each pack quantity. No live payment or commercial order enabled.

@@ -16,6 +16,17 @@ const staff=await call('admin/login',{email:'admin@example.test',password:'TestP
 assert.equal((await call('admin/dashboard',undefined,sc)).body.orders.length,1);assert.equal((await call('admin/order',{id:order.body.id,status:'cancelled'},sc)).status,200);assert.equal((await call('product')).body.stock,50);assert.equal((await call('admin/order',{id:order.body.id,status:'cancelled'},sc)).status,400);
 assert.equal((await call('forgot',{email:'buyer@example.test'})).status,200);await new Promise(r=>setTimeout(r,100));const reset=logs.match(/#reset-password\?token=([a-f0-9]{64})/)[1];assert.equal((await call('reset',{token:reset,password:'NewTestPassword123!',confirm:'NewTestPassword123!'})).status,200);assert.equal((await call('me',undefined,c)).body.user,null);assert.equal((await call('reset',{token:reset,password:'NewTestPassword123!',confirm:'NewTestPassword123!'})).status,400);
 assert.equal((await call('checkout',{...a,email:'guest@example.test',qty:1})).status,200);
+assert.equal((await call('admin/pack',{name:'Test pack',price:65000,stock:8,reason:'QA',enabled:false},sc)).status,200);
+const draft=(await call('admin/dashboard',undefined,sc)).body.packs.find(x=>x.name==='Test pack');assert.ok(draft);
+assert.equal((await call('product')).body.packs.some(x=>x.key===draft.key),false);
+assert.equal((await call('admin/pack',{id:draft.id,name:'Test pack',price:65000,stock:8,reason:'QA',enabled:true},sc)).status,200);
+const mixed=await call('checkout',{...a,email:'guest@example.test',items:[{key:'base',qty:1},{key:draft.key,qty:2}],total:1});assert.equal(mixed.status,200);assert.equal(mixed.body.total,179900);assert.equal(mixed.body.items.length,2);
+const mixedRecord=(await call('admin/dashboard',undefined,sc)).body.orders.find(x=>x.id===mixed.body.id);assert.equal(mixedRecord.items.length,2);
+assert.equal((await call('product')).body.packs.find(x=>x.key===draft.key).stock,6);
+assert.equal((await call('admin/order',{id:mixed.body.id,status:'cancelled'},sc)).status,200);
+assert.equal((await call('product')).body.packs.find(x=>x.key===draft.key).stock,8);
+assert.equal((await call('admin/pack',{name:'Unauthorized',price:1,stock:1,reason:'QA'},c)).status,401);
+assert.equal((await call('admin/review/nutrition-en.webp')).status,401);
 assert.equal((await call('contact',{name:'Test',email:'test@example.test',division:'Education',message:'Demo'})).status,200);
 assert.equal((await fetch(base+'/')).status,200);assert.equal((await fetch(base+'/images/logo.webp')).status,200);
 }finally{if(s){s.kill();await new Promise(r=>s.on('exit',r))}rmSync(dir,{recursive:true,force:true})}
