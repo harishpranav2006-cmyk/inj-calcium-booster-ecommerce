@@ -24,3 +24,5 @@ No actual approval, payment, sale or shipment is represented in this local proje
 ## Additional implementation
 - Explicit account menu and password-change security page; mobile purchase action; company graphic and private admin draft review gallery.
 - Original images are kept local; uploaded claims and preparation sheets require regulatory/product approval before public display.
+
+- Original company logo in global header; redesigned customer and staff authentication; password visibility control; default saved address selection and account seeding for isolated demos.
