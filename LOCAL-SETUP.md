@@ -30,3 +30,5 @@ Forest #123B2A, dark #0B2C20, green #1F5A3D, leaf #5D9B62, soft green #DCEEDB, o
 `npm run check` checks script syntax. `npm test` runs isolated API integration tests; live user data is not touched.
 
 Original founder and logo assets are intentionally excluded from Git. Copy the approved logo.webp and founder.webp into public/images/ from the local website folder before running.
+
+Optional local assets: brand.webp in public/images; benefits.webp, nutrition-en.webp and nutrition-ta.webp in data/review-images (admin-only draft gallery).

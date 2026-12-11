@@ -20,3 +20,7 @@ Source: INJ_Calcium_Booster_Complete_Project_Plan_v2.docx, supplied company intr
 7. Production infrastructure, TLS, database availability, backups/restoration, security/MFA, monitoring and deployment approval.
 
 No actual approval, payment, sale or shipment is represented in this local project.
+
+## Additional implementation
+- Explicit account menu and password-change security page; mobile purchase action; company graphic and private admin draft review gallery.
+- Original images are kept local; uploaded claims and preparation sheets require regulatory/product approval before public display.
