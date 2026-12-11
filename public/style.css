@@ -31,3 +31,6 @@
 
 /* Personalized account dropdown in navigation */
 .account-menu #accountLabel{display:inline;max-width:115px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.account-menu summary{gap:6px}@media(max-width:760px){.account-menu #accountLabel{font-size:11px;max-width:68px}.account-menu summary{gap:3px}.account-menu summary svg{width:19px;height:19px}.nav-actions{gap:4px}}
+
+/* Full founder portrait and clear signed-out entry */
+.founder-img{width:auto;max-width:100%;height:auto;max-height:570px;object-fit:contain;object-position:top center;justify-self:center}.account-menu #accountLabel{max-width:145px}@media(max-width:760px){.founder-img{max-height:460px;width:auto;max-width:100%}.account-menu #accountLabel{max-width:105px;font-size:11px}}
