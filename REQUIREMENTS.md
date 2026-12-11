@@ -26,3 +26,5 @@ No actual approval, payment, sale or shipment is represented in this local proje
 - Original images are kept local; uploaded claims and preparation sheets require regulatory/product approval before public display.
 
 - Original company logo in global header; redesigned customer and staff authentication; password visibility control; default saved address selection and account seeding for isolated demos.
+
+- Customer and administrator workspaces use separate role-aware side navigation; functional order search, fulfilment, inventory, reporting, enquiries, audit and private media sections. Staff onboarding/MFA and live integration settings remain pending.
