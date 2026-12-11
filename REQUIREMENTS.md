@@ -30,3 +30,5 @@ No actual approval, payment, sale or shipment is represented in this local proje
 - Customer and administrator workspaces use separate role-aware side navigation; functional order search, fulfilment, inventory, reporting, enquiries, audit and private media sections. Staff onboarding/MFA and live integration settings remain pending.
 
 - Single-product pack options with draft/published status, add/edit forms, independent stock and price, multi-line shopping bag and order snapshots; cancellation restores each pack quantity. No live payment or commercial order enabled.
+
+- Staff-only CRM sidebar. Signed-in customers retain public storefront navigation, return to shopping after login, resume checkout when signing in from checkout, and access their order history through My Orders in the header.
