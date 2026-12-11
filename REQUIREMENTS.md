@@ -1,0 +1,22 @@
+# INJ Exports — requirements and implementation checklist
+
+Source: INJ_Calcium_Booster_Complete_Project_Plan_v2.docx, supplied company introduction, logo and founder photo (December 2026).
+
+## Local acceptance
+- Corporate site: all four divisions, founder profile, vision, mission, values, official brand palette, responsive navigation, original media — implemented.
+- Store: demo product listing, cart quantity, guest checkout and server-calculated totals — implemented; final pack photography, verified content, actual commercial terms pending.
+- Account: signup, terminal verification, login/logout, password reset, address CRUD, profile, history — implemented.
+- Admin: separate session, role-restricted dashboard, orders, inventory adjustments and audit, CSV export, enquiries, customers — implemented at basic demo scope.
+- QA: syntax checks and isolated integration test (registration, token single-use, login, cart merge, address, role boundary, guest order, price tampering, stock, refund/cancel state, reset and static assets).
+- Production stack: Next.js, TypeScript, Tailwind, PostgreSQL, Prisma and PM2 are recommended by the Word plan; local proof-of-concept uses Node 24 and SQLite. No Figma deliverable or deployed hosting in this version.
+
+## Inputs before real launch
+1. Confirm legal seller business identity and registration scope; documents supplied name two separate trade names, not INJ Exports. Confirm trademark rights before displaying registered marks commercially.
+2. Confirm product category, approved label, ingredient declaration, lab-verified nutrition facts, warnings and directions. Do not publish provisional nutritional benefit claims.
+3. Actual packaging, SKU and pack sizes, verified price, tax and stock.
+4. Support email, phone, grievance contact and legally reviewed policies.
+5. Payment provider configuration, webhooks and verification, refunds, checkout security review.
+6. Email verification and recovery provider; courier, shipping fees, PIN coverage.
+7. Production infrastructure, TLS, database availability, backups/restoration, security/MFA, monitoring and deployment approval.
+
+No actual approval, payment, sale or shipment is represented in this local project.

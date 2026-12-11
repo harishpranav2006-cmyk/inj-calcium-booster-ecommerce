@@ -1,0 +1,7 @@
+data/
+.env
+node_modules/
+*.log
+
+public/images/founder.webp
+public/images/logo.webp

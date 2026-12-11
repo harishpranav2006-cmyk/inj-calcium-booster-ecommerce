@@ -1,0 +1,22 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {spawn,spawnSync} from 'node:child_process';import {mkdtempSync,rmSync} from 'node:fs';import {tmpdir} from 'node:os';import {join} from 'node:path';
+test('local demo: auth, cart, checkout, role checks, order transition and reset',async()=>{
+const dir=mkdtempSync(join(tmpdir(),'inj-test-')),port=4189,base='http://127.0.0.1:'+port,env={...process.env,PORT:String(port),DATA_DIR:dir};let s;let logs='';
+try{
+const setup=spawnSync(process.execPath,['server.mjs','--create-admin','admin@example.test','TestPassword123!'],{env,encoding:'utf8'});assert.equal(setup.status,0,setup.stderr);
+s=spawn(process.execPath,['server.mjs'],{env});s.stdout.on('data',d=>logs+=d);s.stderr.on('data',d=>logs+=d);
+for(let i=0;i<50&&!logs.includes('local demo');i++)await new Promise(r=>setTimeout(r,100));assert.match(logs,/local demo/);
+async function call(path,data,cookie){const r=await fetch(base+'/api/'+path,{headers:{...(data!==undefined?{'Content-Type':'application/json',Origin:base}:{}),...(cookie?{Cookie:cookie}:{})},...(data!==undefined?{method:'POST',body:JSON.stringify(data)}:{})});return {status:r.status,body:await r.json(),cookie:r.headers.get('set-cookie')?.split(';')[0]}}
+const p=await call('product');assert.equal(p.body.price,49900);
+assert.equal((await call('admin/dashboard')).status,401);
+const reg=await call('register',{name:'Test Buyer',email:'buyer@example.test',password:'TestPassword123!',confirm:'TestPassword123!',terms:true});assert.equal(reg.status,200);await new Promise(r=>setTimeout(r,100));const ver=logs.match(/#verify\?token=([a-f0-9]{64})/)[1];assert.equal((await call('verify',{token:ver})).status,200);assert.equal((await call('verify',{token:ver})).status,400);
+const login=await call('login',{email:'buyer@example.test',password:'TestPassword123!',guestQty:2});assert.equal(login.status,200);assert.equal(login.body.cart,2);const c=login.cookie;assert.equal((await call('admin/dashboard',undefined,c)).status,401);
+const a={recipient:'Test Buyer',phone:'9999999999',line:'Test Street',city:'Vellore',state:'Tamil Nadu',pin:'632114'};assert.equal((await call('addresses',a,c)).status,200);assert.equal((await call('addresses',undefined,c)).body.length,1);
+const order=await call('checkout',{...a,email:'buyer@example.test',qty:2,total:1},c);assert.equal(order.status,200);assert.equal(order.body.total,99800);assert.equal((await call('orders',undefined,c)).body.length,1);assert.equal((await call('product')).body.stock,48);
+const staff=await call('admin/login',{email:'admin@example.test',password:'TestPassword123!'});assert.equal(staff.status,200);const sc=staff.cookie;
+assert.equal((await call('admin/dashboard',undefined,sc)).body.orders.length,1);assert.equal((await call('admin/order',{id:order.body.id,status:'cancelled'},sc)).status,200);assert.equal((await call('product')).body.stock,50);assert.equal((await call('admin/order',{id:order.body.id,status:'cancelled'},sc)).status,400);
+assert.equal((await call('forgot',{email:'buyer@example.test'})).status,200);await new Promise(r=>setTimeout(r,100));const reset=logs.match(/#reset-password\?token=([a-f0-9]{64})/)[1];assert.equal((await call('reset',{token:reset,password:'NewTestPassword123!',confirm:'NewTestPassword123!'})).status,200);assert.equal((await call('me',undefined,c)).body.user,null);assert.equal((await call('reset',{token:reset,password:'NewTestPassword123!',confirm:'NewTestPassword123!'})).status,400);
+assert.equal((await call('checkout',{...a,email:'guest@example.test',qty:1})).status,200);
+assert.equal((await call('contact',{name:'Test',email:'test@example.test',division:'Education',message:'Demo'})).status,200);
+assert.equal((await fetch(base+'/')).status,200);assert.equal((await fetch(base+'/images/logo.webp')).status,200);
+}finally{if(s){s.kill();await new Promise(r=>s.on('exit',r))}rmSync(dir,{recursive:true,force:true})}
+});

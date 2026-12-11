@@ -35,3 +35,6 @@ Development in progress.
 ## Installation
 
 Setup instructions will be added as development progresses.
+
+## Current local implementation
+The current source runs using Node.js 24 and SQLite. Run npm start, then open http://localhost:4173. See LOCAL-SETUP.md for setup and REQUIREMENTS.md for launch gates. Original private brand images are not included.
