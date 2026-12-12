@@ -32,3 +32,5 @@ Forest #123B2A, dark #0B2C20, green #1F5A3D, leaf #5D9B62, soft green #DCEEDB, o
 Original founder and logo assets are intentionally excluded from Git. Copy the approved logo.webp and founder.webp into public/images/ from the local website folder before running.
 
 Optional local assets: brand.webp in public/images; benefits.webp, nutrition-en.webp and nutrition-ta.webp in data/review-images (admin-only draft gallery).
+
+Copy supplied product-light.webp into public/images for the product photo.
