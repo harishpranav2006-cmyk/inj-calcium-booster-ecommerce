@@ -34,3 +34,5 @@ Original founder and logo assets are intentionally excluded from Git. Copy the a
 Optional local assets: brand.webp in public/images; benefits.webp, nutrition-en.webp and nutrition-ta.webp in data/review-images (admin-only draft gallery).
 
 Product photo assets: copy the approved product-light.webp and product-dark.webp into public/images from the local website folder. The original packaging images are intentionally excluded from Git.
+
+Product animation: copy product-motion.webm from the local public/images folder. It is derived from supplied product photos and is not tracked in Git.
