@@ -34,3 +34,6 @@
 
 /* Full founder portrait and clear signed-out entry */
 .founder-img{width:auto;max-width:100%;height:auto;max-height:570px;object-fit:contain;object-position:top center;justify-self:center}.account-menu #accountLabel{max-width:145px}@media(max-width:760px){.founder-img{max-height:460px;width:auto;max-width:100%}.account-menu #accountLabel{max-width:105px;font-size:11px}}
+
+/* Personal details view/edit state */
+.profile-toolbar{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:22px}.profile-toolbar h3{margin:0 0 4px}.profile-toolbar p{margin:0}.profile-toolbar .btn{min-height:42px;padding:9px 16px;white-space:nowrap}.profile-toolbar svg{width:17px;height:17px}.profile-readonly{max-width:650px}.profile-readonly input[readonly]{background:#f7f8f2;color:#36453b;cursor:default;border-color:#d9e2d8}.profile-readonly input[readonly]:focus{outline:2px solid #c7a35c}@media(max-width:480px){.profile-toolbar .btn{padding:8px 11px}.profile-toolbar h3{font-size:21px}}
