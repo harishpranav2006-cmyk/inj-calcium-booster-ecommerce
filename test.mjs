@@ -8,7 +8,7 @@ for(let i=0;i<50&&!logs.includes('local demo');i++)await new Promise(r=>setTimeo
 async function call(path,data,cookie){const r=await fetch(base+'/api/'+path,{headers:{...(data!==undefined?{'Content-Type':'application/json',Origin:base}:{}),...(cookie?{Cookie:cookie}:{})},...(data!==undefined?{method:'POST',body:JSON.stringify(data)}:{})});return {status:r.status,body:await r.json(),cookie:r.headers.get('set-cookie')?.split(';')[0]}}
 const p=await call('product');assert.equal(p.body.price,49900);
 assert.equal((await call('admin/dashboard')).status,401);
-const reg=await call('register',{name:'Test Buyer',email:'buyer@example.test',password:'TestPassword123!',confirm:'TestPassword123!',terms:true});assert.equal(reg.status,200);await new Promise(r=>setTimeout(r,100));const ver=logs.match(/#verify\?token=([a-f0-9]{64})/)[1];assert.equal((await call('verify',{token:ver})).status,200);assert.equal((await call('verify',{token:ver})).status,400);
+const reg=await call('register',{name:'Test Buyer',displayName:'Buyer',email:'buyer@example.test',password:'TestPassword123!',confirm:'TestPassword123!',terms:true});assert.equal(reg.status,200);await new Promise(r=>setTimeout(r,100));const ver=logs.match(/#verify\?token=([a-f0-9]{64})/)[1];assert.equal((await call('verify',{token:ver})).status,200);assert.equal((await call('verify',{token:ver})).status,400);
 const login=await call('login',{email:'buyer@example.test',password:'TestPassword123!',guestQty:2});assert.equal(login.status,200);assert.equal(login.body.cart,2);const c=login.cookie;assert.equal((await call('admin/dashboard',undefined,c)).status,401);
 const a={recipient:'Test Buyer',phone:'9999999999',line:'Test Street',city:'Vellore',state:'Tamil Nadu',pin:'632114'};assert.equal((await call('addresses',a,c)).status,200);assert.equal((await call('addresses',undefined,c)).body.length,1);
 const order=await call('checkout',{...a,email:'buyer@example.test',qty:2,total:1},c);assert.equal(order.status,200);assert.equal(order.body.total,99800);assert.equal((await call('orders',undefined,c)).body.length,1);assert.equal((await call('product')).body.stock,48);
@@ -27,14 +27,14 @@ assert.equal((await call('admin/order',{id:mixed.body.id,status:'cancelled'},sc)
 assert.equal((await call('product')).body.packs.find(x=>x.key===draft.key).stock,8);
 assert.equal((await call('admin/pack',{name:'Unauthorized',price:1,stock:1,reason:'QA'},c)).status,401);
 assert.equal((await call('admin/review/nutrition-en.webp')).status,401);
-const newAccount={name:'Activation QA',email:'activation@example.test',password:'ActivationTest123!',confirm:'ActivationTest123!',terms:true};
+const newAccount={name:'Activation QA',displayName:'QA',email:'activation@example.test',password:'ActivationTest123!',confirm:'ActivationTest123!',terms:true};
 assert.equal((await call('register',{...newAccount,terms:false})).status,400);
 const fresh=await call('register',newAccount);assert.equal(fresh.status,200);assert.ok(fresh.body.activationUrl);
 const duplicate=await call('register',newAccount);assert.equal(duplicate.status,200);assert.ok(duplicate.body.activationUrl);assert.equal((await call('register',{...newAccount,password:'DifferentPass123!',confirm:'DifferentPass123!'})).status,400);
 assert.equal((await call('login',{email:newAccount.email,password:'WrongPassword123!'})).status,401);
 const unverified=await call('login',{email:newAccount.email,password:newAccount.password});assert.equal(unverified.status,200);assert.ok(unverified.body.activationUrl);assert.equal(unverified.cookie,undefined);
 const activationToken=unverified.body.activationUrl.split('token=')[1];assert.equal((await call('verify',{token:activationToken})).status,200);
-const signedIn=await call('login',{email:newAccount.email,password:newAccount.password,guestQty:0});assert.equal(signedIn.status,200);assert.equal(signedIn.body.user.email,newAccount.email);assert.ok(signedIn.cookie);
+const signedIn=await call('login',{email:newAccount.email,password:newAccount.password,guestQty:0});assert.equal(signedIn.status,200);assert.equal(signedIn.body.user.email,newAccount.email);assert.equal(signedIn.body.user.displayName,'QA');const changed=await call('profile',{name:'Activation QA',displayName:'Preferred Name',phone:''},signedIn.cookie);assert.equal(changed.body.user.displayName,'Preferred Name');assert.equal((await call('me',undefined,signedIn.cookie)).body.user.displayName,'Preferred Name');assert.ok(signedIn.cookie);
 assert.equal((await call('contact',{name:'Test',email:'test@example.test',division:'Education',message:'Demo'})).status,200);
 assert.equal((await fetch(base+'/')).status,200);assert.equal((await fetch(base+'/images/logo.webp')).status,200);
 }finally{if(s){s.kill();await new Promise(r=>s.on('exit',r))}rmSync(dir,{recursive:true,force:true})}
