@@ -32,3 +32,5 @@ No actual approval, payment, sale or shipment is represented in this local proje
 - Single-product pack options with draft/published status, add/edit forms, independent stock and price, multi-line shopping bag and order snapshots; cancellation restores each pack quantity. No live payment or commercial order enabled.
 
 - Staff-only CRM sidebar. Signed-in customers retain public storefront navigation, return to shopping after login, resume checkout when signing in from checkout, and access their order history through My Orders in the header.
+
+- Local account activation accessible from successful signup or correct password for an inactive account. Restricted to unproxied loopback non-production requests; actual email ownership verification remains required before production. Profile view uses non-editable display elements.

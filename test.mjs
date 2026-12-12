@@ -27,6 +27,12 @@ assert.equal((await call('admin/order',{id:mixed.body.id,status:'cancelled'},sc)
 assert.equal((await call('product')).body.packs.find(x=>x.key===draft.key).stock,8);
 assert.equal((await call('admin/pack',{name:'Unauthorized',price:1,stock:1,reason:'QA'},c)).status,401);
 assert.equal((await call('admin/review/nutrition-en.webp')).status,401);
+const newAccount={name:'Activation QA',email:'activation@example.test',password:'ActivationTest123!',confirm:'ActivationTest123!',terms:true};
+const fresh=await call('register',newAccount);assert.equal(fresh.status,200);assert.ok(fresh.body.activationUrl);
+assert.equal((await call('login',{email:newAccount.email,password:'WrongPassword123!'})).status,401);
+const unverified=await call('login',{email:newAccount.email,password:newAccount.password});assert.equal(unverified.status,200);assert.ok(unverified.body.activationUrl);assert.equal(unverified.cookie,undefined);
+const activationToken=unverified.body.activationUrl.split('token=')[1];assert.equal((await call('verify',{token:activationToken})).status,200);
+const signedIn=await call('login',{email:newAccount.email,password:newAccount.password,guestQty:0});assert.equal(signedIn.status,200);assert.equal(signedIn.body.user.email,newAccount.email);assert.ok(signedIn.cookie);
 assert.equal((await call('contact',{name:'Test',email:'test@example.test',division:'Education',message:'Demo'})).status,200);
 assert.equal((await fetch(base+'/')).status,200);assert.equal((await fetch(base+'/images/logo.webp')).status,200);
 }finally{if(s){s.kill();await new Promise(r=>s.on('exit',r))}rmSync(dir,{recursive:true,force:true})}

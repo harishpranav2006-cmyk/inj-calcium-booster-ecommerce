@@ -37,3 +37,5 @@
 
 /* Personal details view/edit state */
 .profile-toolbar{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:22px}.profile-toolbar h3{margin:0 0 4px}.profile-toolbar p{margin:0}.profile-toolbar .btn{min-height:42px;padding:9px 16px;white-space:nowrap}.profile-toolbar svg{width:17px;height:17px}.profile-readonly{max-width:650px}.profile-readonly input[readonly]{background:#f7f8f2;color:#36453b;cursor:default;border-color:#d9e2d8}.profile-readonly input[readonly]:focus{outline:2px solid #c7a35c}@media(max-width:480px){.profile-toolbar .btn{padding:8px 11px}.profile-toolbar h3{font-size:21px}}
+
+.profile-static{display:grid;gap:9px;max-width:650px}.profile-static>div{min-height:46px;padding:10px 12px;border:1px solid #d9e2d8;border-radius:5px;background:#f7f8f2;color:#36453b;font-size:15px;margin-bottom:10px;overflow-wrap:anywhere;cursor:default}.profile-static label{font-size:13px;font-weight:650;color:#123b2a}
