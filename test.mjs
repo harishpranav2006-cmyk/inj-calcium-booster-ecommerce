@@ -28,7 +28,9 @@ assert.equal((await call('product')).body.packs.find(x=>x.key===draft.key).stock
 assert.equal((await call('admin/pack',{name:'Unauthorized',price:1,stock:1,reason:'QA'},c)).status,401);
 assert.equal((await call('admin/review/nutrition-en.webp')).status,401);
 const newAccount={name:'Activation QA',email:'activation@example.test',password:'ActivationTest123!',confirm:'ActivationTest123!',terms:true};
+assert.equal((await call('register',{...newAccount,terms:false})).status,400);
 const fresh=await call('register',newAccount);assert.equal(fresh.status,200);assert.ok(fresh.body.activationUrl);
+const duplicate=await call('register',newAccount);assert.equal(duplicate.status,200);assert.ok(duplicate.body.activationUrl);assert.equal((await call('register',{...newAccount,password:'DifferentPass123!',confirm:'DifferentPass123!'})).status,400);
 assert.equal((await call('login',{email:newAccount.email,password:'WrongPassword123!'})).status,401);
 const unverified=await call('login',{email:newAccount.email,password:newAccount.password});assert.equal(unverified.status,200);assert.ok(unverified.body.activationUrl);assert.equal(unverified.cookie,undefined);
 const activationToken=unverified.body.activationUrl.split('token=')[1];assert.equal((await call('verify',{token:activationToken})).status,200);
