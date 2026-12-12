@@ -34,3 +34,5 @@ No actual approval, payment, sale or shipment is represented in this local proje
 - Staff-only CRM sidebar. Signed-in customers retain public storefront navigation, return to shopping after login, resume checkout when signing in from checkout, and access their order history through My Orders in the header.
 
 - Local account activation accessible from successful signup or correct password for an inactive account. Restricted to unproxied loopback non-production requests; actual email ownership verification remains required before production. Profile view uses non-editable display elements.
+
+- Original interactive division cards open accessible detail dialogs. Order confirmation, customer history and authorized staff expose a downloadable pro forma invoice with itemized server-side totals, actual payment and order status, and no invented tax/registration details. Guest downloads use a random capability token stored only as a hash.
