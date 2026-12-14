@@ -327,3 +327,21 @@ h1,h2,h3,h4,.review-dialog-head h2{font-family:var(--sans);font-weight:700;lette
 @media(max-width:560px){.division-discovery-grid{grid-template-columns:1fr;gap:16px}.division-discovery-card{aspect-ratio:5/4;min-height:300px}.division-discovery-copy h3{font-size:25px}}
 @media(hover:none),(pointer:coarse){.division-discovery-reveal{grid-template-rows:1fr 43px;opacity:1;visibility:visible;transform:none}.division-discovery-video{filter:brightness(.78)}}
 @media(prefers-reduced-motion:reduce){.division-discovery-card,.division-discovery-video,.division-discovery-reveal{transition:none!important;transform:none!important}}
+
+/* Portrait division films and extended hover details */
+.division-intro-wrap{width:100%;text-align:center}
+.division-intro{font-size:clamp(.95rem,1.25vw,1.1rem);line-height:1.6;max-width:690px;margin:12px auto 28px;text-align:center;opacity:.82}
+.division-discovery-card{aspect-ratio:4/5;min-height:352px}
+.division-discovery-video{object-fit:cover;object-position:center center}
+.division-discovery-shade{background:linear-gradient(180deg,transparent 15%,rgba(3,17,15,.12) 43%,rgba(3,17,15,.94) 100%)}
+.division-discovery-card:hover .division-discovery-shade,.division-discovery-card:focus-within .division-discovery-shade{background:linear-gradient(180deg,rgba(3,17,15,.08),rgba(3,17,15,.96) 88%)}
+.division-discovery-reveal{display:flex;flex-direction:column;gap:9px;max-height:0;opacity:0;visibility:hidden;overflow:hidden;transform:translateY(12px);transition:max-height .45s ease,opacity .32s ease,transform .4s ease,visibility .4s}
+.division-discovery-card:hover .division-discovery-reveal,.division-discovery-card:focus-within .division-discovery-reveal{max-height:340px;opacity:1;visibility:visible;transform:none}
+.division-discovery-reveal p{line-height:1.45;margin:0;font-size:clamp(.85rem,1vw,1rem)}
+.division-discovery-focus{display:flex;flex-wrap:wrap;gap:5px}
+.division-discovery-focus span{font-size:.71rem;line-height:1.25;padding:4px 7px;border:1px solid rgba(255,255,255,.34);border-radius:999px;color:#f3f7ef}
+.division-discovery-link{align-self:flex-start;min-height:38px}
+@media(max-width:1060px){.division-discovery-card{aspect-ratio:4/5;min-height:352px}}
+@media(max-width:560px){.division-discovery-card{aspect-ratio:4/5;min-height:370px}}
+@media(hover:none),(pointer:coarse){.division-discovery-card .division-discovery-reveal{max-height:340px;opacity:1;visibility:visible;transform:none}.division-discovery-card .division-discovery-shade{background:linear-gradient(180deg,transparent,rgba(3,17,15,.96) 88%)}}
+@media(prefers-reduced-motion:reduce){.division-discovery-reveal{transition:none}}
