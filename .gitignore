@@ -2,11 +2,3 @@ data/
 .env
 node_modules/
 *.log
-
-public/images/founder.webp
-public/images/logo.webp
-public/images/brand.webp
-public/images/product-light.webp
-public/images/product-dark.webp
-public/images/hero-landscape.webm
-public/images/hero-landscape-poster.webp
