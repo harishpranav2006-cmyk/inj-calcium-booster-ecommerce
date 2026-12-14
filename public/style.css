@@ -361,3 +361,6 @@ h1,h2,h3,h4,.review-dialog-head h2{font-family:var(--sans);font-weight:700;lette
 .division-slide-arrow:hover{background:#164d35;color:white}
 @media(max-width:850px){.division-slider .division-discovery-card{flex-basis:calc((100% - clamp(12px,1.8vw,26px))/2)}}
 @media(max-width:560px){.division-slider{padding:0 34px}.division-slide-arrow{width:30px;height:30px;font-size:15px}.division-slider .division-discovery-card{flex-basis:100%}.nutrition-film-action{align-items:flex-start;flex-direction:column}.nutrition-film-action .btns{flex-wrap:wrap}}
+.checkout-order-heading{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.clear-cart-button{background:none;border:1px solid #d9e2d4;border-radius:7px;color:#9b3030;padding:8px 12px;font-weight:650;cursor:pointer;white-space:nowrap}
+.clear-cart-button:hover{background:#fff1f1}
