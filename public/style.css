@@ -345,3 +345,19 @@ h1,h2,h3,h4,.review-dialog-head h2{font-family:var(--sans);font-weight:700;lette
 @media(max-width:560px){.division-discovery-card{aspect-ratio:4/5;min-height:370px}}
 @media(hover:none),(pointer:coarse){.division-discovery-card .division-discovery-reveal{max-height:340px;opacity:1;visibility:visible;transform:none}.division-discovery-card .division-discovery-shade{background:linear-gradient(180deg,transparent,rgba(3,17,15,.96) 88%)}}
 @media(prefers-reduced-motion:reduce){.division-discovery-reveal{transition:none}}
+
+/* Nutrition film first, followed by a three-card division slider. */
+.nutrition-film-hero{background:#09271d;display:block;min-height:0;height:auto;padding:0;overflow:hidden}
+.nutrition-film-hero .review-hero-video{position:relative;inset:auto;display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;object-position:center;opacity:1}
+.nutrition-film-action{max-width:1500px;margin:auto;padding:16px clamp(20px,5vw,90px);display:flex;align-items:center;justify-content:space-between;gap:16px;color:white}
+.nutrition-film-caption{display:flex;flex-direction:column;gap:5px}.nutrition-film-caption small{color:#d9e5d7;font-size:12px}
+.nutrition-film-action .btns{margin:0}
+.division-slider{position:relative;padding:0 44px}
+.division-slider .division-discovery-grid{display:flex;gap:clamp(12px,1.8vw,26px);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:0 0 12px;position:relative}
+.division-slider .division-discovery-grid::-webkit-scrollbar{display:none}
+.division-slider .division-discovery-card{flex:0 0 calc((100% - 2 * clamp(12px,1.8vw,26px))/3);min-width:0;scroll-snap-align:start;aspect-ratio:4/5;min-height:0}
+.division-slide-arrow{position:absolute;top:50%;transform:translateY(-50%);border:1px solid #b6c6b8;border-radius:50%;width:40px;height:40px;background:#fff;color:#164d35;font-size:20px;display:grid;place-items:center;z-index:2;cursor:pointer;box-shadow:0 4px 14px #142b2220}
+.division-slide-arrow[hidden]{display:none}.division-prev{left:0}.division-next{right:0}
+.division-slide-arrow:hover{background:#164d35;color:white}
+@media(max-width:850px){.division-slider .division-discovery-card{flex-basis:calc((100% - clamp(12px,1.8vw,26px))/2)}}
+@media(max-width:560px){.division-slider{padding:0 34px}.division-slide-arrow{width:30px;height:30px;font-size:15px}.division-slider .division-discovery-card{flex-basis:100%}.nutrition-film-action{align-items:flex-start;flex-direction:column}.nutrition-film-action .btns{flex-wrap:wrap}}
