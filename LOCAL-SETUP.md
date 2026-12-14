@@ -34,3 +34,5 @@ Original founder and logo assets are intentionally excluded from Git. Copy the a
 Optional local assets: brand.webp in public/images; benefits.webp, nutrition-en.webp and nutrition-ta.webp in data/review-images (admin-only draft gallery).
 
 Copy supplied product-light.webp into public/images for the product photo.
+
+Local review media: product-light.webp, product-dark.webp, hero-landscape.webm and hero-landscape-poster.webp belong in public/images; invoice-logo.jpg belongs in data/. Supplied/derived media are intentionally excluded from Git.

@@ -34,3 +34,5 @@ No actual approval, payment, sale or shipment is represented in this local proje
 - Staff-only CRM sidebar. Signed-in customers retain public storefront navigation, return to shopping after login, resume checkout when signing in from checkout, and access their order history through My Orders in the header.
 
 - Local account activation accessible from successful signup or correct password for an inactive account. Restricted to unproxied loopback non-production requests; actual email ownership verification remains required before production. Profile view uses non-editable display elements.
+
+- Review checklist: FAQ removed from header; product photos and hero video; all four interactive divisions; Discover Calcium Booster modal; no homepage philosophy section; illustrative preparation graphics pending approved directions; protected pro forma invoice downloads after checkout, in customer history and staff orders. Real payment, seller tax details and final label approval remain pending.
