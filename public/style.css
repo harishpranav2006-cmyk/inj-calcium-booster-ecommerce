@@ -364,3 +364,206 @@ h1,h2,h3,h4,.review-dialog-head h2{font-family:var(--sans);font-weight:700;lette
 .checkout-order-heading{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .clear-cart-button{background:none;border:1px solid #d9e2d4;border-radius:7px;color:#9b3030;padding:8px 12px;font-weight:650;cursor:pointer;white-space:nowrap}
 .clear-cart-button:hover{background:#fff1f1}
+
+/* Keep purchase and discovery visible over the film, not beneath it. */
+.nutrition-film-hero{position:relative;background:#09271d;isolation:isolate}
+.nutrition-film-hero .review-hero-video{width:100%;height:min(56.25vw,calc(100svh - 96px));min-height:0;aspect-ratio:auto;object-fit:contain;background:#09271d}
+.nutrition-film-hero .nutrition-film-action{position:absolute;top:clamp(12px,2.2vw,32px);right:clamp(12px,3vw,58px);z-index:4;width:auto;max-width:none;padding:8px;margin:0;display:block;background:rgba(7,30,21,.84);border:1px solid rgba(235,211,155,.5);border-radius:12px;box-shadow:0 10px 32px #0005;backdrop-filter:blur(12px)}
+.nutrition-film-hero .nutrition-film-action .btns{display:flex;flex-wrap:nowrap;gap:8px;margin:0}
+.nutrition-film-hero .nutrition-film-action .btn{white-space:nowrap;min-height:44px;padding:10px 18px;border-radius:7px;font-size:14px;line-height:1.15}
+.nutrition-film-hero .nutrition-film-action .btn.outline{border-color:#eddbaf;color:#fff;background:#163b2c}
+.nutrition-film-hero .nutrition-film-caption{position:static;padding:8px 18px;color:#d9e5d7;text-align:center;font-size:12px;background:#09271d}
+.nutrition-film-hero .nutrition-film-caption strong{display:none}
+@media(max-width:560px){.nutrition-film-hero .nutrition-film-action{top:7px;right:7px;padding:4px;border-radius:9px}.nutrition-film-hero .nutrition-film-action .btns{gap:4px}.nutrition-film-hero .nutrition-film-action .btn{font-size:11px;padding:7px 9px;min-height:34px}.nutrition-film-hero .nutrition-film-caption{padding:6px 10px}.nutrition-film-hero .review-hero-video{height:56.25vw}}
+@media(prefers-reduced-motion:reduce){.nutrition-film-hero{background:#09271d url('/images/INJ-Calcium-Booster-Nutrition-Motion-Ad.webp') center top/contain no-repeat;padding-top:min(56.25vw,calc(100svh - 96px))}.nutrition-film-hero .review-hero-video{display:none}}
+
+/* Final editorial refinements: full-width film, integrated controls and compact page sections. */
+.nutrition-film-hero{min-height:0;height:auto;background:#071f17;position:relative}
+.nutrition-film-hero .review-hero-video{display:block;position:relative;inset:auto;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;object-position:center;background:#071f17;opacity:1}
+.nutrition-film-hero .nutrition-film-action{top:clamp(15px,2.5vw,42px);right:clamp(16px,4.5vw,86px);padding:0;background:none;border:0;box-shadow:none;backdrop-filter:none}
+.nutrition-film-hero .nutrition-film-action .btns{gap:12px}
+.nutrition-film-hero .nutrition-film-action .btn{border-radius:5px;min-height:44px;font-weight:700;box-shadow:0 5px 18px #061c159c}
+.nutrition-film-hero .nutrition-film-action .btn.gold{background:#ead39b;color:#0e3222;border:1px solid #ead39b}
+.nutrition-film-hero .nutrition-film-action .btn.outline{background:#0b3025d9;color:#fff;border:1px solid #e9d39d}
+.nutrition-film-hero .nutrition-film-caption{font-size:11px;padding:5px 16px}
+.compact-heading{border-bottom:1px solid #d7dfd3;padding:0 0 13px;margin:0 0 20px}
+.compact-heading h1{font-size:clamp(28px,3vw,48px);line-height:1.1;letter-spacing:-.035em;margin:0}
+.compact-heading p{font-size:15px;margin:6px 0 0;color:var(--muted)}
+.division-page-compact,.about-founder-compact,.contact-page-compact{padding:clamp(22px,3vw,40px) 0}
+.about-founder-compact .split{gap:clamp(24px,4vw,60px);align-items:center}
+.about-founder-compact .founder-img{width:100%;max-height:510px;object-fit:contain;object-position:center;border-radius:10px;background:#e7ece1}
+.about-founder-compact .split h2{font-size:clamp(29px,3.2vw,47px);line-height:1.12;margin:8px 0 12px}
+.about-founder-compact .split h3{margin:9px 0 4px}
+.about-founder-compact .quote{font-size:clamp(17px,1.5vw,23px);line-height:1.45;margin:16px 0 0;padding:8px 0 8px 18px}
+.about-purpose-compact{padding:clamp(20px,3vw,38px) 0}
+.about-purpose-compact .split{gap:18px;align-items:stretch}
+.about-purpose-compact .split>div{padding:clamp(18px,2vw,28px);background:#fff9;border:1px solid #d6dfd1;border-radius:12px}
+.about-purpose-compact .split h2{font-size:clamp(24px,2.5vw,36px);line-height:1.2;margin:6px 0 11px}
+.about-purpose-compact .split p:last-child{margin:0}
+.about-commitment-compact{padding:22px 0 36px}
+.about-commitment-compact h2{font-size:clamp(25px,2.8vw,38px);margin:0 0 8px}
+.about-commitment-compact p{margin:0}
+.contact-page-compact .review-contact{gap:24px;align-items:stretch}
+.contact-page-compact .review-contact-art{padding:24px;display:flex;flex-direction:column;justify-content:center}
+.contact-page-compact .review-contact-art h2{font-size:clamp(25px,2.8vw,38px);margin:0 0 8px}
+.contact-page-compact .review-contact-art svg{display:none}
+.contact-page-compact .review-contact-art p{margin:6px 0}
+.product-commercial{max-width:1160px;margin:clamp(25px,3.5vw,48px) auto 0}
+.product-commercial-head{align-items:center;margin-bottom:12px;gap:20px}
+.product-commercial-head h2{font-size:clamp(26px,3vw,42px);margin:0;line-height:1.15}
+.product-commercial-head>p{font-size:14px;max-width:350px}
+.product-commercial-media{aspect-ratio:16/9;width:100%;height:auto;overflow:hidden;border-radius:12px;box-shadow:0 7px 22px #173c2718;background:#071f17}
+.product-commercial-media video{width:100%;height:100%;display:block;object-fit:contain;object-position:center;max-width:100%;background:#071f17}
+.product-commercial-note{margin:8px 0 0;font-size:12px}
+@media(max-width:560px){.nutrition-film-hero .nutrition-film-action{top:8px;right:8px}.nutrition-film-hero .nutrition-film-action .btns{gap:5px}.nutrition-film-hero .nutrition-film-action .btn{min-height:34px;font-size:11px;padding:7px 9px}.compact-heading{margin-bottom:14px}.product-commercial-head{align-items:flex-start}.about-purpose-compact .split{gap:10px}}
+@media(prefers-reduced-motion:reduce){.nutrition-film-hero{padding-top:56.25vw;background:#071f17 url('/images/INJ-Calcium-Booster-Nutrition-Motion-Ad.webp') center top/100% auto no-repeat}.nutrition-film-hero .review-hero-video{display:none}}
+
+/* Formal, interactive contact directory */
+.contact-page-compact .contact-directory{position:relative;isolation:isolate;overflow:hidden;padding:clamp(25px,3.2vw,50px);display:flex;flex-direction:column;justify-content:space-between;gap:24px;background:radial-gradient(ellipse at 100% 0%,#2b5944 0,transparent 48%),linear-gradient(145deg,#133d2c,#09291e);border:1px solid #41644b;border-radius:14px;box-shadow:0 10px 30px #143c261b}
+.contact-directory::before{content:"";position:absolute;z-index:-1;pointer-events:none;top:-105px;right:-100px;width:360px;height:360px;border:1px solid #d4bb7d38;border-radius:50%;box-shadow:0 0 0 36px #d4bb7d0c,0 0 0 72px #d4bb7d08}
+.contact-directory-kicker{font-size:11px;font-weight:700;letter-spacing:.18em;color:#eed49a;display:flex;align-items:center;gap:10px}
+.contact-directory-kicker::before{content:"";display:block;width:26px;height:1px;background:#e2c37e}
+.contact-page-compact .contact-directory h2{font-size:clamp(29px,3.5vw,51px);line-height:1.03;letter-spacing:-.04em;margin:14px 0 10px;color:#fff}
+.contact-page-compact .contact-directory p{color:#d7e4da;font-size:15px;line-height:1.55;margin:0}
+.contact-directory-list{display:grid;gap:7px}
+.contact-directory-choice{width:100%;display:grid;grid-template-columns:32px 1fr auto;align-items:center;gap:12px;background:#ffffff06;border:1px solid #e9d8ab32;border-radius:7px;padding:12px 13px;text-align:left;color:#fff;cursor:pointer;transition:background .2s,border-color .2s,transform .2s}
+.contact-directory-choice strong,.contact-directory-choice small{display:block;line-height:1.3}
+.contact-directory-choice strong{font-size:15px;font-weight:650}
+.contact-directory-choice small{font-size:11px;margin-top:3px;color:#c5d7c9}
+.contact-directory-index{font-size:12px;color:#e6c98b;font-weight:650;font-variant-numeric:tabular-nums}
+.contact-directory-arrow{font-size:19px;color:#e6c98b}
+.contact-directory-choice:hover,.contact-directory-choice:focus-visible,.contact-directory-choice[aria-pressed="true"]{border-color:#e3c78d;background:#d9c28517;outline:none}
+.contact-directory-choice:hover{transform:translateX(2px)}
+.contact-directory-location{display:flex;align-items:center;gap:12px;padding-top:14px;border-top:1px solid #b2c8b53b}
+.contact-location-dot{width:9px;height:9px;flex:0 0 9px;border-radius:50%;background:#e2c37e;box-shadow:0 0 0 5px #e2c37e22}
+.contact-directory-location strong,.contact-directory-location small{display:block}
+.contact-directory-location strong{font-size:13px;color:#f4efdf}.contact-directory-location small{font-size:11px;color:#c5d7c9;margin-top:3px}
+@media(max-width:760px){.contact-page-compact .contact-directory{padding:24px;gap:19px}.contact-directory-choice{padding:10px 12px}}
+@media(prefers-reduced-motion:reduce){.contact-directory-choice{transition:none}.contact-directory-choice:hover{transform:none}}
+
+/* Film CTA is only interactive during the actual final scene. */
+.film-click-stage{position:relative;aspect-ratio:16/9;width:100%}
+.product-commercial-media{position:relative}
+.film-explore-hotspot{position:absolute;z-index:5;left:5.55%;top:61.65%;width:25.85%;height:8.25%;border-radius:7px;display:block;cursor:pointer;transition:box-shadow .2s,background .2s}
+.film-explore-hotspot[hidden]{display:none}
+.film-explore-hotspot:hover,.film-explore-hotspot:focus-visible{background:#fff2;box-shadow:0 0 0 2px #fff3,0 0 21px #ead39b99;outline:2px solid #f8e6ba;outline-offset:2px}
+.nutrition-film-hero .nutrition-film-action .btn{position:relative;overflow:hidden;isolation:isolate;transition:background .28s,color .28s,box-shadow .28s,transform .28s,border-color .28s}
+.nutrition-film-hero .nutrition-film-action .btn::before{content:"";position:absolute;inset:0;z-index:-1;transform:translateX(-110%) skewX(-18deg);background:linear-gradient(90deg,transparent,#ffffff50,transparent);transition:transform .5s ease;pointer-events:none}
+.nutrition-film-hero .nutrition-film-action .btn:hover::before,.nutrition-film-hero .nutrition-film-action .btn:focus-visible::before{transform:translateX(110%) skewX(-18deg)}
+.nutrition-film-hero .nutrition-film-action .btn.gold:hover,.nutrition-film-hero .nutrition-film-action .btn.gold:focus-visible{background:#fff0bc;color:#103724;transform:translateY(-3px);box-shadow:0 8px 26px #e9d29966;border-color:#fff4d7}
+.nutrition-film-hero .nutrition-film-action .btn.outline:hover,.nutrition-film-hero .nutrition-film-action .btn.outline:focus-visible{background:#ead39b;color:#123b2a;transform:translateY(-3px);box-shadow:0 8px 25px #e9d29955;border-color:#ead39b}
+.nutrition-film-hero .nutrition-film-action .btn:active{transform:translateY(0)}
+/* Enquiry journey: original abstract message illustration instead of redundant division choices. */
+.contact-journey{display:grid;gap:22px;align-items:center}
+.contact-orbit-art{height:clamp(138px,13vw,218px);position:relative;display:grid;place-items:center;overflow:hidden}
+.contact-orbit-ring{position:absolute;width:138px;height:138px;border-radius:50%;border:1px solid #e1c88850}
+.contact-orbit-ring.orbit-outer{width:198px;height:198px;border-style:dashed;animation:contact-orbit 32s linear infinite}
+.contact-orbit-ring.orbit-inner{transform:rotate(-20deg) scaleX(1.43);border-color:#d9bb784a}
+.contact-orbit-center{width:92px;height:92px;display:grid;place-items:center;border:1px solid #e4c98980;background:linear-gradient(145deg,#365a4060,#0c2d2440);border-radius:24px;box-shadow:0 0 48px #e1c88918;transform:rotate(-7deg)}
+.contact-page-compact .contact-orbit-center svg{display:block;width:51px;height:51px;color:#ead39b;stroke:none;transform:rotate(7deg)}
+.contact-orbit-node{position:absolute;width:9px;height:9px;background:#ead39b;border-radius:50%;box-shadow:0 0 13px #e8ca81}
+.contact-orbit-node.node-one{transform:translate(-94px,-31px)}.contact-orbit-node.node-two{transform:translate(93px,39px)}.contact-orbit-node.node-three{width:5px;height:5px;transform:translate(27px,-94px)}
+.contact-journey-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.contact-journey-steps>div{padding:12px 8px;border-top:1px solid #ddc58a60;display:flex;flex-direction:column;gap:7px}
+.contact-journey-steps span{font-size:12px;color:#e7ca8a;letter-spacing:.1em}
+.contact-journey-steps strong{font-size:clamp(11px,1.05vw,14px);color:#f4f7f0;line-height:1.35;font-weight:600}
+@keyframes contact-orbit{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.contact-orbit-ring.orbit-outer{animation:none}.nutrition-film-hero .nutrition-film-action .btn,.nutrition-film-hero .nutrition-film-action .btn::before{transition:none}.film-click-stage{display:none}}
+
+/* Distinct purchase interaction, leaving the Explore button unchanged. */
+.product-film-play{color:#fff!important}
+.product-film-play svg{color:#fff;fill:currentColor}
+.nutrition-film-hero .nutrition-film-action .hero-buy-now{background:linear-gradient(115deg,#f5e6af 0%,#e9cc83 52%,#f4dfa2 100%);border:1px solid #f4dfa2;box-shadow:0 5px 17px #0004;transition:background .25s,color .25s,box-shadow .25s,transform .25s,border-color .25s}
+.nutrition-film-hero .nutrition-film-action .hero-buy-now span{display:inline-block;transition:transform .25s ease}
+.nutrition-film-hero .nutrition-film-action .hero-buy-now:hover,.nutrition-film-hero .nutrition-film-action .hero-buy-now:focus-visible{background:#fdf4d7;color:#103724;border-color:#fff3ce;transform:translateY(-3px) scale(1.045);box-shadow:0 0 0 4px #f3d79a40,0 9px 24px #e8c77c70}
+.nutrition-film-hero .nutrition-film-action .hero-buy-now:hover span,.nutrition-film-hero .nutrition-film-action .hero-buy-now:focus-visible span{transform:translateX(4px)}
+.nutrition-film-hero .nutrition-film-action .hero-buy-now:active{transform:translateY(0) scale(1)}
+@media(prefers-reduced-motion:reduce){.nutrition-film-hero .nutrition-film-action .hero-buy-now,.nutrition-film-hero .nutrition-film-action .hero-buy-now span{transition:none}.nutrition-film-hero .nutrition-film-action .hero-buy-now:hover{transform:none}}
+
+/* Balanced product gallery information panel */
+.product-guide{margin:clamp(16px,2.3vw,30px) 0 0;padding:clamp(18px,2.5vw,30px);border:1px solid #d2ddce;border-radius:13px;background:linear-gradient(135deg,#fdfef9,#e9f0e3);box-shadow:0 7px 24px #173c270b}
+.product-guide-kicker{display:flex;align-items:center;gap:8px;font-size:10px;font-weight:700;letter-spacing:.16em;color:#37634b}
+.product-guide-kicker::before{content:"";width:23px;height:1px;background:#b79d57}
+.product-guide h3{font-size:clamp(21px,2vw,29px);line-height:1.15;color:#123b2a;letter-spacing:-.025em;margin:8px 0 6px}
+.product-guide-head p{font-size:13px;color:#50675a;line-height:1.45;margin:0 0 14px}
+.product-guide-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.product-guide-options button{background:#ffffffb8;border:1px solid #d4dfcf;border-radius:8px;color:#18462f;padding:11px;display:flex;align-items:flex-start;flex-direction:column;gap:7px;text-align:left;position:relative;transition:transform .2s,border-color .2s,box-shadow .2s;cursor:pointer}
+.product-guide-icon{display:grid;place-items:center;width:32px;height:32px;border-radius:7px;background:#e2ebda;color:#24543a}
+.product-guide-icon svg{width:20px;height:20px}
+.product-guide-options strong,.product-guide-options small{display:block;line-height:1.35}
+.product-guide-options strong{font-size:12px;font-weight:700}
+.product-guide-options small{font-size:10px;color:#607367;margin-top:3px}
+.product-guide-arrow{position:absolute;top:12px;right:10px;color:#436d51;font-size:15px}
+.product-guide-options button:hover,.product-guide-options button:focus-visible{border-color:#b39b5b;box-shadow:0 5px 12px #143c2614;transform:translateY(-2px);outline:2px solid transparent}
+.product-guide-options button:focus-visible{outline-color:#18462f;outline-offset:2px}
+@media(max-width:560px){.product-guide-options{grid-template-columns:1fr;gap:6px}.product-guide-options button{flex-direction:row;align-items:center;padding:10px 34px 10px 10px}.product-guide-icon{flex:0 0 32px}.product-guide-arrow{top:50%;transform:translateY(-50%)}}
+@media(prefers-reduced-motion:reduce){.product-guide-options button{transition:none}.product-guide-options button:hover{transform:none}}
+
+/* Buy Now: deep burnished gold hover, with refined sweep and moving chevron. */
+.nutrition-film-hero .nutrition-film-action .hero-buy-now{background:linear-gradient(115deg,#f5dfaa,#e6c37a);color:#163628;min-width:128px;border-color:#e9ce90;transition:background .3s,color .3s,box-shadow .3s,transform .3s,border-color .3s}
+.nutrition-film-hero .nutrition-film-action .hero-buy-now:hover,.nutrition-film-hero .nutrition-film-action .hero-buy-now:focus-visible{background:linear-gradient(120deg,#bc852e 0%,#f2ce76 50%,#c89b46 100%);color:#102d20;border-color:#f4d98f;transform:translateY(-2px);box-shadow:0 0 0 2px #edcd8240,0 8px 22px #0a241b9c}
+.nutrition-film-hero .nutrition-film-action .hero-buy-now::before{background:linear-gradient(100deg,transparent,#fff8d77a,transparent)}
+.nutrition-film-hero .nutrition-film-action .hero-buy-now:hover span,.nutrition-film-hero .nutrition-film-action .hero-buy-now:focus-visible span{transform:translateX(5px)}
+.nutrition-film-hero .nutrition-film-action .hero-buy-now:focus-visible{outline:2px solid #ffedbb;outline-offset:3px}
+@media(max-width:560px){.nutrition-film-hero .nutrition-film-action .hero-buy-now{min-width:0}}
+@media(prefers-reduced-motion:reduce){.nutrition-film-hero .nutrition-film-action .hero-buy-now{transition:none}.nutrition-film-hero .nutrition-film-action .hero-buy-now:hover{transform:none}}
+
+/* Editorial product purchase card — clear hierarchy and consistent spacing. */
+.product-purchase-card{display:flex;flex-direction:column;gap:0;padding:clamp(22px,2.8vw,42px);border:1px solid #d8dfd2;border-radius:16px;background:#fff;box-shadow:0 12px 35px #103c2010}
+.product-purchase-card>.eyebrow{font-size:11px;letter-spacing:.18em;font-weight:700;margin:0 0 12px;color:#35664d}
+.product-purchase-card h1{font-family:var(--sans);font-size:clamp(29px,3vw,45px);font-weight:700;letter-spacing:-.047em;line-height:1.11;margin:0 0 12px;color:#123b2a}
+.product-purchase-card>p:not(.eyebrow){font-size:clamp(14px,1.1vw,16px);line-height:1.58;margin:0 0 14px;color:#4e6357}
+.product-purchase-card .notice{font-size:12px;line-height:1.5;padding:10px 13px;margin:0 0 19px;border-radius:7px;border:1px solid #dbcba5;background:#faf5e7;color:#66502f}
+.product-purchase-card .pack-choice{display:grid;gap:7px;margin:0 0 15px;font-size:13px;font-weight:650;color:#234a36}
+.product-purchase-card .pack-choice select{font-size:15px;min-height:46px;padding:11px 12px;margin:0;border-radius:8px;background:#f6f8f2;border:1px solid #d7dfd0;color:#1e412e}
+.purchase-price-band{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:15px 0 16px;border-top:1px solid #e2e9de;border-bottom:1px solid #e2e9de;margin-bottom:14px}
+.product-purchase-card .purchase-price-band .price{margin:0;font-size:clamp(29px,3vw,43px);font-weight:750;line-height:1.05;font-variant-numeric:tabular-nums;letter-spacing:-.045em;display:flex;flex-direction:column;gap:4px}
+.product-purchase-card .purchase-price-band .price span{font-size:12px;font-weight:450;line-height:1.4;letter-spacing:0;margin:0;color:#6b796f}
+.product-purchase-card .purchase-price-band .pill{font-size:11px;font-weight:650;white-space:nowrap;margin:0;display:inline-flex;align-items:center;gap:6px;padding:6px 9px;border-radius:5px;background:#e7efdf;color:#24503a}
+.product-purchase-card .purchase-price-band .pill::before{content:"";height:6px;width:6px;border-radius:50%;background:#527b4b}
+.product-purchase-card .qty{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 15px}
+.product-purchase-card .qty>label{font-size:14px;font-weight:650;color:#234a36;margin:0}
+.purchase-stepper{display:flex;align-items:center;border:1px solid #d8e2d4;border-radius:8px;overflow:hidden;background:#f8faf6}
+.product-purchase-card .purchase-stepper button,.product-purchase-card .purchase-stepper input{border:0;border-radius:0;margin:0;background:transparent;height:40px;min-height:40px;width:42px;padding:0;text-align:center;color:#153e2a;font-size:16px}
+.product-purchase-card .purchase-stepper input{width:50px;appearance:textfield;border-left:1px solid #e0e8db;border-right:1px solid #e0e8db;font-weight:650}
+.product-purchase-card .purchase-stepper input::-webkit-inner-spin-button,.product-purchase-card .purchase-stepper input::-webkit-outer-spin-button{appearance:none;margin:0}
+.product-purchase-card .purchase-stepper button:hover{background:#e2ebda}
+.product-purchase-card .btns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 20px}
+.product-purchase-card .btns .btn{width:100%;min-width:0;min-height:46px;padding:12px 10px;font-size:14px;border-radius:7px}
+.product-purchase-card .btns .btn[data-act="buy"]{background:#ead39b;color:#143b2a;border-color:#d4b87a}
+.product-purchase-card .btns .btn[data-act="buy"]:hover{background:#dbba72;color:#143b2a}
+.purchase-information-label{font-size:10px;letter-spacing:.14em;font-weight:700;margin:0 0 4px;color:#6a796b}
+.product-purchase-card details{border-top:1px solid #e1e8dd;margin:0;padding:11px 0}
+.product-purchase-card details:last-child{padding-bottom:0}
+.product-purchase-card details summary{font-size:13px;line-height:1.45;font-weight:650;color:#234a36}
+.product-purchase-card details p{font-size:13px;line-height:1.5;margin:8px 0 0}
+@media(max-width:560px){.product-purchase-card{padding:20px}.purchase-price-band{gap:8px}.product-purchase-card .purchase-price-band .pill{font-size:10px;padding:5px 7px}}
+
+/* Balance both product columns and remove the dead space before the video. */
+.premium-product-layout{align-items:stretch;gap:clamp(20px,3.2vw,48px)}
+.premium-product-layout>.product-studio-media{display:flex;flex-direction:column;min-width:0}
+.premium-product-layout>.product-purchase-card{align-self:stretch;justify-content:space-between;min-height:0}
+.premium-product-layout .product-guide{margin-top:clamp(12px,1.6vw,20px);padding:clamp(16px,1.8vw,24px)}
+.product-purchase-card .purchase-information-label{padding-top:4px}
+.product-purchase-card details{padding:12px 0;border-top:1px solid #dce4d8}
+.product-purchase-card details:last-child{border-bottom:0;padding-bottom:0}
+.product-purchase-card details summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;font-family:var(--sans);font-weight:650;letter-spacing:0}
+.product-purchase-card details summary::-webkit-details-marker{display:none}
+.product-purchase-card details summary::after{content:"+";flex:0 0 18px;text-align:center;font-size:19px;font-weight:500;color:#52765d;line-height:1}
+.product-purchase-card details[open] summary::after{content:"−"}
+.product-commercial{margin-top:clamp(17px,2.2vw,30px)}
+.product-commercial-head{margin-bottom:10px}
+.product-commercial-head h2{font-family:var(--sans);font-weight:700;font-size:clamp(24px,2.7vw,38px);letter-spacing:-.035em;color:#123b2a}
+@media(max-width:760px){.premium-product-layout{align-items:start;gap:18px}.premium-product-layout>.product-purchase-card{justify-content:flex-start}.product-commercial{margin-top:20px}}
+
+/* Branded product introduction: restrained botanical motif with contemporary Manrope type. */
+.purchase-intro{position:relative;isolation:isolate;overflow:hidden;margin:-8px -8px 15px;padding:12px 8px 0}
+.purchase-intro-mark{position:absolute;right:-7px;top:-5px;width:110px;height:110px;color:#72916b;opacity:.19;pointer-events:none;z-index:-1}
+.purchase-intro-mark svg{display:block;width:100%;height:100%}
+.purchase-intro .eyebrow{font-family:var(--sans);font-size:10px;letter-spacing:.17em;font-weight:750;color:#42664c;margin:0 0 12px}
+.product-purchase-card .purchase-intro h1{font-family:var(--sans);font-size:clamp(32px,3.2vw,47px);line-height:1.06;letter-spacing:-.043em;font-weight:750;color:#123b2a;margin:0 0 9px;max-width:90%}
+.purchase-intro h1 span{color:#265b3d}
+.purchase-intro-rule{width:46px;height:3px;background:linear-gradient(90deg,#b79856,#e8d5a0);border-radius:2px;margin:14px 0 12px}
+.purchase-intro>p:last-child{font-family:var(--sans);font-size:clamp(13px,1.05vw,15px);line-height:1.6;color:#506458;margin:0}
+.product-purchase-card .notice{position:relative;border:0;border-left:3px solid #b99a56;border-radius:0 8px 8px 0;padding:12px 14px;background:#f8f3e5;color:#65522f;font-size:12px;line-height:1.5}
+@media(max-width:560px){.purchase-intro-mark{width:80px;height:80px}.purchase-intro{margin:0 0 12px;padding:0}.product-purchase-card .purchase-intro h1{max-width:90%}}
