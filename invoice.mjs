@@ -19,7 +19,7 @@ for(let page=0;page<chunks.length;page++){
  const txt=(x,y,t,size=10,bold=false,color=ink)=>c.push('BT /F'+(bold?2:1)+' '+size+' Tf '+color+' rg 1 0 0 1 '+x+' '+(842-y)+' Tm ('+esc(t)+') Tj ET');
  const para=(x,y,t,n=43)=>wrap(t,n).forEach((v,i)=>txt(x,y+i*13,v,9,false,grey));
  if(logoId)c.push('q 105 0 0 70 40 742 cm /Logo Do Q');else txt(40,55,'INJ EXPORTS',22,true,green);
- txt(350,48,'PRO FORMA INVOICE',19,true,green);txt(350,67,'Invoice: INV-'+o.id.replace(/^INJ-/,''),9);txt(350,81,'Order: '+o.id,9);txt(350,95,'Date: '+String(o.created||'').slice(0,10),9);
+ txt(350,48,'INVOICE',19,true,green);txt(350,67,'Invoice: INV-'+o.id.replace(/^INJ-/,''),9);txt(350,81,'Order: '+o.id,9);txt(350,95,'Date: '+String(o.created||'').slice(0,10),9);
  txt(40,113,'GLOBAL QUALITY. GLOBAL TRUST.',9,true,green);
  rect(40,127,515,56,pale);txt(52,145,'INJ EXPORTS',13,true,green);txt(52,159,'Global Business & Development Group',10);txt(52,174,'Vellore, Tamil Nadu, India | Seller tax details pending confirmation',9,false,grey);
  rect(40,195,248,105,pale);rect(307,195,248,105,pale);txt(52,212,'Customer details',12,true,green);txt(52,229,o.name,10,true);para(52,243,o.email,44);txt(52,276,o.phone||'',9);

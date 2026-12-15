@@ -567,3 +567,102 @@ h1,h2,h3,h4,.review-dialog-head h2{font-family:var(--sans);font-weight:700;lette
 .purchase-intro>p:last-child{font-family:var(--sans);font-size:clamp(13px,1.05vw,15px);line-height:1.6;color:#506458;margin:0}
 .product-purchase-card .notice{position:relative;border:0;border-left:3px solid #b99a56;border-radius:0 8px 8px 0;padding:12px 14px;background:#f8f3e5;color:#65522f;font-size:12px;line-height:1.5}
 @media(max-width:560px){.purchase-intro-mark{width:80px;height:80px}.purchase-intro{margin:0 0 12px;padding:0}.product-purchase-card .purchase-intro h1{max-width:90%}}
+
+/* Compact editorial division pages, without redundant full-width title banners. */
+.division-detail-compact{padding:clamp(22px,3.3vw,44px) 0}
+.division-editorial{display:grid;grid-template-columns:minmax(220px,340px) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:stretch;background:#fff;border:1px solid #dbe3d7;border-radius:15px;overflow:hidden;padding:clamp(14px,2vw,22px);box-shadow:0 10px 34px #123b2a12}
+.division-editorial-art{border-radius:10px;overflow:hidden;background:#102a24;aspect-ratio:4/5;align-self:center;width:100%;position:relative}
+.division-editorial-1 .division-editorial-art{background:#1c1420}.division-editorial-2 .division-editorial-art{background:#0b1935}.division-editorial-3 .division-editorial-art{background:#08262b}
+.division-editorial-art video{width:100%;height:100%;object-fit:cover;display:block}
+.division-editorial-body{min-width:0;padding:clamp(9px,1.8vw,25px) clamp(9px,2vw,24px) clamp(9px,1.8vw,25px) 0;display:flex;flex-direction:column;justify-content:center}
+.division-editorial-category{display:flex;align-items:center;gap:9px;color:#37674f;text-transform:uppercase;font:700 11px/1.4 var(--sans);letter-spacing:.16em;margin-bottom:11px}
+.division-editorial-category::before{content:"";width:27px;height:1px;background:#b79a5d}
+.division-editorial-body h1{font-family:var(--sans);font-size:clamp(30px,3.6vw,48px);font-weight:750;letter-spacing:-.045em;line-height:1.12;color:#123b2a;margin:0 0 12px}
+.division-editorial-description{font:450 clamp(15px,1.35vw,18px)/1.55 var(--sans);color:#506458;margin:0 0 22px;max-width:660px}
+.division-editorial-focus{border-top:1px solid #e1e7df;border-bottom:1px solid #e1e7df;padding:13px 0 16px;margin:0 0 20px}
+.division-editorial-focus>p{font:700 10px/1.4 var(--sans);letter-spacing:.15em;color:#58745f;margin:0 0 10px}
+.division-editorial-focus ul{padding:0;margin:0;list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.division-editorial-focus li{display:flex;align-items:center;gap:9px;padding:9px 10px;border:1px solid #e3e8de;border-radius:6px;background:#f7f9f3;font-size:13px;font-weight:600;color:#234a36;line-height:1.35}
+.division-editorial-focus li span{width:6px;height:6px;border-radius:50%;background:#b79a5d;flex:0 0 6px}
+.division-editorial-actions{display:flex;gap:10px;flex-wrap:wrap}
+.division-editorial-actions .btn{font-size:13px;min-height:43px;padding:11px 16px;border-radius:6px}
+@media(max-width:760px){.division-editorial{grid-template-columns:1fr;gap:16px}.division-editorial-art{max-width:300px;justify-self:center}.division-editorial-body{padding:4px 6px 10px}}
+@media(max-width:420px){.division-editorial-focus ul{grid-template-columns:1fr}.division-editorial-actions .btn{flex:1;text-align:center}}
+@media(prefers-reduced-motion:reduce){.division-editorial-art video{visibility:hidden}.division-editorial-art{background-size:cover;background-position:center}.division-editorial-1 .division-editorial-art{background-image:url('/images/divisions/INJ-Apparels-Card.webp')}.division-editorial-2 .division-editorial-art{background-image:url('/images/divisions/INJ-Education-Card.webp')}.division-editorial-3 .division-editorial-art{background-image:url('/images/divisions/INJ-Leadership-Card.webp')}}
+
+/* Site-wide spacing rhythm: keep content near navigation, with restrained section gaps. */
+:root{--page-spacing:clamp(22px,2.7vw,40px);--section-spacing:clamp(22px,3vw,44px)}
+main>.page-head{padding:clamp(16px,2vw,30px) 0;background:#e8eee3}
+main>.page-head .crumb{font-size:11px;margin:0 0 6px}
+main>.page-head h1{font-family:var(--sans);font-size:clamp(28px,3vw,42px);line-height:1.12;letter-spacing:-.035em;margin:0}
+main>.page-head p{font-size:14px;line-height:1.5;margin:7px 0 0}
+main>.section.tight:not(.division-page-compact):not(.division-detail-compact):not(.about-founder-compact):not(.about-purpose-compact):not(.about-commitment-compact):not(.contact-page-compact):not(.auth-section){padding:var(--page-spacing) 0}
+main>.section:not(.tight):not(.review-divisions-section){padding:var(--section-spacing) 0}
+main>.page-head+.section.tight{padding-top:var(--page-spacing)}
+main>.division-page-compact,main>.division-detail-compact,main>.about-founder-compact,main>.contact-page-compact{padding:var(--page-spacing) 0}
+main>.review-divisions-section{padding:var(--section-spacing) 0}
+.review-divisions-section .section-head{margin-bottom:clamp(16px,2vw,25px)}
+.review-divisions-section .division-intro{margin:8px auto 0}
+.contact-page-compact .review-contact{gap:clamp(15px,2.2vw,30px)}
+.contact-page-compact .contact-directory{gap:clamp(16px,1.8vw,25px)}
+.contact-page-compact .contact-journey{gap:13px}
+.contact-page-compact .contact-orbit-art{height:clamp(140px,13vw,200px)}
+.contact-page-compact .review-contact>.panel{padding:clamp(18px,2.4vw,30px)}
+.contact-page-compact .review-contact>.panel h3{margin-top:0}
+main>.auth-section{padding:var(--page-spacing) 0;min-height:0}
+.auth-story,.auth-card{padding:clamp(23px,3vw,40px)}
+.auth-brand{margin-bottom:20px}
+.auth-card .form{margin-top:16px}
+.auth-benefits{margin:14px 0;gap:9px}
+.auth-back{margin-top:14px}
+.auth-links{margin-top:14px;padding-top:14px}
+.footer-grid{padding:clamp(24px,3vw,38px) 0;gap:clamp(16px,2.6vw,32px)}
+@media(max-width:760px){:root{--page-spacing:20px;--section-spacing:24px}.footer-grid{gap:18px}.auth-story,.auth-card{padding:22px}.contact-page-compact .contact-directory{padding:24px}.contact-page-compact .review-contact{gap:16px}}
+/* Specificity ensures compact sections override the original tight-section defaults. */
+main>.section.tight.division-page-compact,main>.section.tight.division-detail-compact,main>.section.tight.about-founder-compact,main>.section.tight.contact-page-compact{padding:var(--page-spacing) 0}
+main>.section.tight.about-purpose-compact,main>.section.tight.about-commitment-compact{padding:clamp(18px,2.2vw,30px) 0}
+/* Keep both hero actions reachable throughout the advertisement, bounded by the video. */
+.nutrition-film-hero .nutrition-film-action{will-change:transform;z-index:12}
+
+/* Give the visible, baked-in video CTA a real pointer target. */
+.film-explore-hotspot{pointer-events:auto;touch-action:manipulation;z-index:10}
+.film-explore-hotspot:hover{cursor:pointer}
+
+/* Final visual audit: prioritize actionable content on smaller screens. */
+@media(min-width:761px){
+ .checkout-order-panel{position:sticky;top:118px;align-self:start}
+ .auth-layout{align-items:stretch}
+ .auth-card{padding:clamp(24px,3vw,40px)}
+}
+@media(max-width:760px){
+ .auth-layout{border-radius:12px}
+ .auth-layout>.auth-card{order:-1;padding:22px}
+ .auth-layout>.auth-story{padding:22px;gap:4px}
+ .auth-story .auth-brand{width:100px;margin-bottom:10px}
+ .auth-story h1{font-size:27px;line-height:1.15;margin:7px 0}
+ .auth-story p{font-size:13px;line-height:1.5;margin:4px 0}
+ .auth-story .auth-benefits{gap:5px;margin:10px 0;font-size:12px}
+ .auth-story .auth-back{margin:8px 0 0}
+ .contact-page-compact .review-contact>.panel{order:-1}
+ .contact-page-compact .contact-directory{gap:14px;padding:22px}
+ .contact-page-compact .contact-orbit-art{height:145px}
+ .contact-page-compact .contact-directory h2{font-size:32px}
+ .premium-product-layout>.product-studio-media{display:contents}
+ .premium-product-layout .product-studio-stage{order:0}
+ .premium-product-layout .product-studio-thumbs{order:1;margin:0}
+ .premium-product-layout .nutrition-full{order:2}
+ .premium-product-layout>.product-purchase-card{order:3}
+ .premium-product-layout .product-guide{order:4;margin:0}
+ .premium-product-layout{gap:14px}
+ .checkout-order-panel{order:-1}
+ .division-detail-compact .division-editorial-art{max-width:250px}
+ .division-editorial-focus ul{gap:6px}
+ .division-editorial-focus li{padding:8px 10px}
+ .division-editorial-body{padding:2px 6px 8px}
+ .footer-grid{gap:16px;padding:22px 0}
+ .footer-grid .footer-logo{width:104px}
+}
+@media(prefers-reduced-motion:no-preference){
+ .division-editorial,.contact-directory,.about-founder-compact .split,.auth-layout,.product-purchase-card{animation:refined-page-appearance .32s ease-out both}
+ @keyframes refined-page-appearance{from{opacity:.7;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+}
