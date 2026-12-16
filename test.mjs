@@ -36,6 +36,9 @@ assert.equal((await call('login',{email:newAccount.email,password:'WrongPassword
 const unverified=await call('login',{email:newAccount.email,password:newAccount.password});assert.equal(unverified.status,200);assert.ok(unverified.body.activationUrl);assert.equal(unverified.cookie,undefined);
 const activationToken=unverified.body.activationUrl.split('token=')[1];assert.equal((await call('verify',{token:activationToken})).status,200);
 const signedIn=await call('login',{email:newAccount.email,password:newAccount.password,guestQty:0});assert.equal(signedIn.status,200);assert.equal(signedIn.body.user.email,newAccount.email);assert.equal(signedIn.body.user.displayName,'QA');const changed=await call('profile',{name:'Activation QA',displayName:'Preferred Name',phone:''},signedIn.cookie);assert.equal(changed.body.user.displayName,'Preferred Name');assert.equal((await call('me',undefined,signedIn.cookie)).body.user.displayName,'Preferred Name');assert.ok(signedIn.cookie);
+const feedback={name:'Test',email:'test@example.test',topic:'Review',company:'Sample',message:'Product feedback'};
+assert.equal((await call('contact',{...feedback,message:''})).status,400);
+assert.equal((await call('contact',feedback)).status,200);
 assert.equal((await call('contact',{name:'Test',email:'test@example.test',division:'Education',message:'Demo'})).status,200);
 assert.equal((await fetch(base+'/')).status,200);assert.equal((await fetch(base+'/images/logo.webp')).status,200);
 }finally{if(s){s.kill();await new Promise(r=>s.on('exit',r))}rmSync(dir,{recursive:true,force:true})}

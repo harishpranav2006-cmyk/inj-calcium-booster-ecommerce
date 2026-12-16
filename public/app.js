@@ -63,12 +63,20 @@ function initDivisionShowcase(){
   prev.onclick=()=>move(-1);next.onclick=()=>move(1);
   root.addEventListener('scroll',sync,{passive:true});
   const resize=new ResizeObserver(sync);resize.observe(root);sync();
-  let observer;const play=v=>{if(!reduced.matches&&!document.hidden){v.muted=true;v.play().catch(()=>{})}};
+  let observer;const play=playVisible;
   if('IntersectionObserver' in window){observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)play(e.target);else e.target.pause()}),{threshold:.12});videos.forEach(v=>observer.observe(v))}
   else videos.forEach(play);
   const visibility=()=>{if(document.hidden)videos.forEach(v=>v.pause());else videos.forEach(v=>{const r=v.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight)play(v)})};
   document.addEventListener('visibilitychange',visibility);
-  divisionCarouselCleanup=()=>{resize.disconnect();root.removeEventListener('scroll',sync);observer?.disconnect();document.removeEventListener('visibilitychange',visibility);videos.forEach(v=>v.pause())};
+  
+  let paused=reduced.matches;
+  
+  
+  const timer=setInterval(()=>{
+    if(paused||document.hidden||slider.matches(':hover,:focus-within')||slider.getBoundingClientRect().bottom<0)return;
+    if(next.hidden)root.scrollTo({left:0,behavior:'smooth'});else move(1);
+  },4200);
+  divisionCarouselCleanup=()=>{clearInterval(timer);resize.disconnect();root.removeEventListener('scroll',sync);observer?.disconnect();document.removeEventListener('visibilitychange',visibility);videos.forEach(v=>v.pause())};
 }
 const divcard=(d,i)=>`<article class="division review-division dynamic-division" data-division-index="${i}"><div class="division-front"><span class="num">0${i+1} / ${d[1]}</span><div class="division-picture division-picture-${i}">${i===0?'<img src="/images/product-light.webp" alt="INJ Calcium Booster">':'<svg viewBox="0 0 24 24" aria-hidden="true">'+icons[i]+'</svg>'}</div><h3>${d[0]}</h3><p>${d[2]}</p></div><div class="division-back" aria-hidden="true"><span class="num">0${i+1} · ${h(d[1])}</span><div class="division-back-icon"><svg viewBox="0 0 24 24">${icons[i]}</svg></div><h3>${h(d[0])}</h3><ul>${d[3].slice(0,3).map(v=>'<li>'+h(v)+'</li>').join('')}</ul></div><button class="division-trigger" data-act="division-details" data-division="${i}" aria-label="Explore ${h(d[0])}"><span>Discover more</span><span aria-hidden="true">↗</span></button></article>`;
 
@@ -85,13 +93,164 @@ const productArt=(gallery=false)=>`<div class="review-product-media product-stud
 </div>`;
 
 const founder=(showLink=true)=>`<div class="split"><img class="founder-img" src="/images/founder.webp" alt="Jaisankar S, founder of INJ Exports" loading="lazy"><div><p class="eyebrow">The founder's vision</p><h2>Build people.<br>Build business.<br>Build future.</h2><h3>Jaisankar S</h3><p class="muted">Founder – INJ Exports · Entrepreneur · Business builder</p><p>With 20 years of garment industry experience, 3 years in exports, 4 years in marketing and a Diploma in Apparel Manufacturing Technology, Jaisankar S brings practical industry knowledge and entrepreneurial vision to the group.</p><blockquote class="quote">“Success is not just about building a business. It is about building people who can build businesses and create a better future.”</blockquote>${showLink?btn('Meet our founder','founder','outline'):''}</div></div>`;
-const faqs=[['What is INJ Exports?','A diversified business and development group focused on health and nutrition, fashion and textiles, education and skill development, and leadership and business development.'],['Can I purchase INJ Calcium Booster now?','This storefront is a pre-launch previewnstration. Final product classification, pack details, pricing, ingredient information, claims and fulfilment must be approved before real sales begin.'],['Do I need an account?','No. The demonstration supports guest checkout as well as customer accounts.'],['What payment options are available?','No payment is collected in this version. A one-time Razorpay checkout is planned after merchant integration is approved.'],['How can I enquire about apparel or training?','Use the enquiry form and select the relevant business division. Enquiries are saved locally during this demo.']];
+const faqs=[['Can I order today?','This is a pre-launch preview. Use Buy now to try the shopping bag and checkout. Test orders are unpaid and no deliveries are made.'],['Do I need an account?','You can explore all four divisions and send a test enquiry without signing in.'],['Where is INJ Exports based?','Vellore, Tamil Nadu, India.']];
 const faqList=()=>faqs.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('');
-function home(){const featured=product.packs.find(p=>p.enabled&&p.stock)||product.packs[0];const available=Math.max(0,Math.min(20,featured.enabled?featured.stock:0)-(basket.find(i=>i.key===featured.key)?.qty||0));return `<section class="hero review-hero nutrition-film-hero"><div class="film-click-stage"><video id="reviewHeroVideo" class="review-hero-video" autoplay muted loop playsinline preload="auto" poster="/images/INJ-Calcium-Booster-Nutrition-Motion-Ad.webp" aria-label="Animated INJ Calcium Booster product presentation"><source src="/images/INJ-Calcium-Booster-Nutrition-Motion-Ad.mp4" type="video/mp4"></video><a class="film-explore-hotspot" data-film-explore="home" href="/products/inj-calcium-booster" aria-label="Explore INJ Calcium Booster" hidden></a></div><div class="nutrition-film-action"><div class="btns"><button class="btn gold hero-buy-now" type="button" data-act="featured-buy" data-key="${h(featured.key)}" ${available?'':'disabled'}>Buy Now <span aria-hidden="true">&#8594;</span></button>${btn('Explore our divisions','divisions','outline')}</div></div><div class="nutrition-film-caption"><strong>INJ Calcium Booster</strong><small>Illustrative product animation; draft nutrition values pending verification.</small></div></section><section class="section review-divisions-section" id="our-divisions"><div class="wrap"><div class="section-head"><div><div class="division-intro-wrap"><h2>Discover our divisions</h2><p class="division-intro">Explore our work across health and nutrition, fashion, education and leadership.</p></div></div></div>${divisionShowcase()}</div></section>`}
+const jar='/images/product-studio-light.webp';
+function buyControl(p=product.packs.find(x=>x.enabled&&x.stock)){
+ return `<button type="button" class="btn instant" data-act="featured-add" data-key="${h(p?.key||'')}" ${p?.enabled&&p.stock?'':'disabled'}>${p?.enabled&&p.stock?'Buy now':'Out of stock'} <span>→</span></button>`
+}
+function boneArt(strong){
+ const id=strong?'mineral':'sparse';
+ return `<svg viewBox="0 0 160 160" fill="none" aria-hidden="true">
+ <defs><pattern id="${id}" patternUnits="userSpaceOnUse" width="${strong?14:27}" height="${strong?14:27}" viewBox="0 0 24 24"><path d="M0 6L9 0M9 0L17 9 8 19 0 6M17 9L24 6M8 19L9 24" stroke="currentColor" stroke-width="${strong?4:1.5}" stroke-linejoin="round"/></pattern></defs>
+ <circle cx="80" cy="80" r="74" stroke="currentColor" opacity=".4"/><circle cx="80" cy="80" r="66" stroke="currentColor" stroke-dasharray="1 5"/>
+ <g transform="rotate(-43 80 80)"><path d="M49 63C36 39 9 61 26 80C9 99 36 121 49 97Q80 91 111 97C124 121 151 99 134 80C151 61 124 39 111 63Q80 69 49 63Z" fill="url(#${id})" stroke="currentColor" stroke-width="4"/></g>
+ <path d="M120 26v18m-9-9h18M41 119v12m-6-6h12" stroke="currentColor" stroke-width="2"/></svg>`
+}
+function setupRetail(){
+ window.retailCleanup?.()
+ const abort=new AbortController(), options={signal:abort.signal}
+ window.retailCleanup=()=>abort.abort()
+ const jumps=main.querySelector('.divisionJump')
+ if(jumps){
+  const rows=[...main.querySelectorAll('.directory .story')]
+  const header=document.querySelector('body>header')
+  const buttons=[...jumps.children]
+  const measure=()=>jumps.parentElement.style.setProperty('--navH',header.offsetHeight+'px')
+  const update=()=>{
+   const line=header.offsetHeight+jumps.offsetHeight+innerHeight*.25
+   const index=Math.max(0,rows.findLastIndex(row=>row.getBoundingClientRect().top<=line))
+   buttons.forEach((button,i)=>{
+    const next=i===index?'true':'false'
+    if(button.getAttribute('aria-current')!==next)button.setAttribute('aria-current',next)
+   })
+  }
+  buttons.forEach((button,i)=>button.onclick=()=>rows[i].scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'}))
+  const sizing=new ResizeObserver(()=>{measure();update()})
+  sizing.observe(header)
+  abort.signal.addEventListener('abort',()=>sizing.disconnect())
+  window.addEventListener('scroll',update,{...options,passive:true})
+  measure();update()
+ }
+ const bar=main.querySelector('.quickBuy')
+ if(bar){
+  const actions=main.querySelector('.retailIntro .btns'),footer=document.querySelector('footer')
+  function showBar(){
+   bar.hidden=actions.getBoundingClientRect().bottom>0 || footer?.getBoundingClientRect().top<innerHeight
+  }
+  window.addEventListener('scroll',showBar,{...options,passive:true})
+  window.addEventListener('resize',showBar,options)
+  showBar()
+ }
+ const message=main.querySelector('.reach textarea')
+ if(message&&message.maxLength>0){
+  const counter=document.createElement('small')
+  counter.className='letterCount'
+  message.after(counter)
+  message.oninput=()=>counter.textContent=message.value.length+' / '+message.maxLength
+  message.oninput()
+ }
+ const questions=main.querySelectorAll('.questions details')
+ if(questions.length>2){
+  const search=document.createElement('input'),status=document.createElement('p')
+  search.type='search'
+  search.placeholder='Search questions'
+  search.setAttribute('aria-label',search.placeholder)
+  status.setAttribute('role','status')
+  questions[0].before(search,status)
+  search.oninput=()=>{
+   let count=0
+   for(const q of questions){
+    q.hidden=!q.textContent.toLowerCase().includes(search.value.trim().toLowerCase())
+    if(!q.hidden)count++
+   }
+   status.textContent=count?'':'No matches. Try another keyword.'
+  }
+ }
+}
+function home(){
+ const pack=product.packs.find(p=>p.enabled&&p.stock)||product.packs[0]
+ return `<section class="shopHero"><div class="wrap retailGrid">
+ <div class="retailIntro"><p class="eyebrow">INJ Health & Nutrition</p>
+ <h1>INJ Calcium<br><em>Booster</em></h1>
+ <p>A food-based nutrition powder. Take a closer look at the pack and see how the drink comes together.</p>
+ <div class="offerLine"><strong>${pack?money(pack.price):''}</strong> ${h(pack?.name||'')} · Pre-launch price</div>
+ <div class="btns">${buyControl(pack)}${btn('View product','product','outline')}</div>
+ <small>Preview only · No payments or deliveries</small></div>
+ <a class="heroRitual" href="#product" aria-label="View INJ Calcium Booster"><video muted autoplay loop playsinline poster="/images/morning.webp" src="/images/ritual-v2.mp4" aria-label="Illustration of opening the jar, pouring and sipping"></video></a></div></section>
+ <aside class="quickBuy" hidden><strong>INJ Calcium Booster</strong><span>${pack?money(pack.price):''}</span>${buyControl(pack)}</aside>
+ <section class="wrap movement" aria-labelledby="boneTitle">
+  <p class="eyebrow">Calcium &amp; bone health</p><h2 id="boneTitle">Your daily routine</h2><p class="sceneNote">These scenes are illustrative. They do not show actual customer results.</p>
+  <div class="movePair">
+  <figure><img src="/images/movement.webp" loading="lazy" alt="An older man seated with his hands on his knee"><figcaption><h3>Before using INJ Calcium Booster</h3>Check the ingredients and serving instructions on the pack. If knee pain is affecting your walks, ask a healthcare professional about the cause.</figcaption></figure>
+  <figure><img src="/images/movement.webp" loading="lazy" alt="The same man smiling on a morning walk"><figcaption><h3>After using INJ Calcium Booster</h3>Reseal the jar and carry on with your morning. If you enjoy walking, choose a route and pace that feel comfortable for you.</figcaption></figure>
+  </div><small><a href="https://ods.od.nih.gov/factsheets/Calcium-Consumer/">Calcium guide ↗</a></small></section>
+  <section class="section review-divisions-section" id="our-divisions"><div class="wrap"><div class="line-title"><h2>Our divisions</h2></div>${divisionShowcase()}</div></section>
+ <section class="wrap feedback"><p class="eyebrow">INJ Exports</p><h2>Sample feedback</h2><p>These examples use fictional names and comments.</p>
+<div class="voices">
+<figure><blockquote>“I wanted to read the nutrition label before choosing a pack. I liked being able to open it right beside the product photo.”</blockquote><figcaption><b aria-hidden="true">KM</b> Kavitha Murugan</figcaption></figure>
+<figure><blockquote>“I added a second jar for my parents. The total changed straight away, so I could check the price without leaving the page.”</blockquote><figcaption><b aria-hidden="true">AS</b> Aravind Selvam</figcaption></figure>
+<figure><blockquote>“The video made the preparation easy to follow. I’d love to see the steps in Tamil as well.”</blockquote><figcaption><b aria-hidden="true">TN</b> Thenmozhi Natarajan</figcaption></figure>
+</div>${btn('Share feedback','contact?topic=review','outline')}</section>`
+}
+function divisionOverview(){
+ return `<section class="wrap directory"><p class="eyebrow">Our divisions</p><h1>A brighter future beyond boundaries</h1>
+ <div class="divisionJump" role="group" aria-label="Jump to division">${['Nutrition','Apparels','Education','Leadership'].map((label,i)=>`<button type="button" aria-controls="divisionRow${i}"><span>0${i+1}</span>${label}</button>`).join('')}</div>
+ ${divisions.map(([name,category,desc,areas],i)=>`
+ <article class="story" id="divisionRow${i}"><img src="${divisionMedia[i]}.webp" alt=""><div><p class="eyebrow">0${i+1} · ${category}</p><h2>${name}</h2><p>${desc}</p><ul class="areaList">${areas.slice(0,3).map(area=>`<li>${h(area)}</li>`).join('')}</ul>${btn(i?'Explore division':'View product',i?'division-'+i:'product','outline')}</div></article>`).join('')}</section>`
+}
+function aboutStory(){
+ const parts=[
+ ['Lid','A jar you can close again','The wide lid gives you room to reach the powder with a spoon. After measuring, close the jar and follow the storage instructions on the pack.'],
+ ['Label','The product at a glance','The green front panel puts the product name above a glass of milk. The nutrition panel is where you can check the listed nutrients and quantities.'],
+ ['Powder','A drink you prepare yourself','Calcium Booster comes as a powder. The preparation illustration shows it mixed with milk. Check the approved label for serving amounts and directions.']
+ ];
+ return `<div class="packStory">
+ <section class="packOpening"><video muted loop playsinline aria-hidden="true" src="/images/eco-loop.webm"></video>
+ <div class="wrap packSpread"><div><p class="eyebrow">About INJ Exports</p><h1>The story behind<br><em>Calcium Booster</em></h1>
+ <p>Our nutrition range begins with one product. INJ Calcium Booster is a food-based powder designed to be mixed with milk.</p>
+ <button class="btn gold" id="tourStart">Explore the design <span aria-hidden="true">↓</span></button></div>
+ <div class="packPortrait"><img src="/images/product-studio-light.webp" alt="INJ Calcium Booster jar with a silver lid and green label"><small>Packaging preview</small></div></div></section>
+ <section class="wrap packBrief"><p class="eyebrow">The design idea</p><h2>What makes a product easy to use every day?</h2>
+ <p>For Calcium Booster, the answer starts with three familiar actions. Open the jar, measure the powder and stir it into milk. The packaging brings those steps together in a single, resealable container.</p></section>
+ <section class="wrap packSpread packTour" id="packTour" tabindex="-1" aria-label="Interactive packaging tour">
+ <div class="packDiagram"><img loading="lazy" src="/images/product-studio-light.webp" alt="Select a numbered part of the jar to learn more">
+ ${parts.map(([label],i)=>`<button type="button" data-part="${i}" aria-pressed="${i===0}" aria-controls="partCopy"><span>0${i+1}</span> ${label}</button>`).join('')}</div>
+ <div><p class="eyebrow">Explore the pack</p><div id="partCopy" aria-live="polite">${parts.map(([,title,copy],i)=>`<article ${i?'hidden':''}><h2>${title}</h2><p>${copy}</p></article>`).join('')}</div>
+ <div class="partNav"><button data-offset="-1" aria-label="Previous feature">←</button><span id="partCount">01 / 03</span><button data-offset="1" aria-label="Next feature">→</button></div></div>
+ </section>
+ <section class="wrap packSpread packUse"><div><p class="eyebrow">From jar to cup</p><h2>See how it’s prepared</h2><p>Watch the powder go from the jar into a cup. The animation illustrates the routine. Serving directions and nutrition values are pending final approval.</p>${btn('View product details','product','outline')}</div>
+ <video muted loop playsinline poster="/images/ritual-before.webp" src="/images/ritual-v2.mp4" aria-label="Illustration of opening the jar, pouring the powder and drinking from a cup"></video></section>
+ <section class="packCompany"><video class="companyWeave" muted loop playsinline preload="none" aria-hidden="true" poster="/images/emerald-weave.webp" src="/images/emerald-weave.mp4"></video><div class="wrap packSpread"><img src="/images/founder.webp" loading="lazy" alt="Jaisankar S, founder of INJ Exports"><div><p class="eyebrow">The company behind the product</p><h2>INJ Exports, Vellore</h2><p>Jaisankar S founded INJ Exports in Vellore, Tamil Nadu. His background includes two decades in the garment industry, along with experience in exports and marketing.</p><p>Calcium Booster is the focus of our Health &amp; Nutrition division. Our other teams work in apparel, practical education and leadership development.</p>${btn('Meet our divisions','divisions','gold')}</div></div></section>
+ <section class="wrap packClose"><div><p class="eyebrow">INJ Calcium Booster</p><h2>Take a closer look</h2><p>Explore pack options or ask our team a question.</p></div><div class="btns">${buyControl()}${btn('Contact us','contact','outline')}</div></section></div>`
+}
+main.addEventListener('click',e=>{
+ const tour=main.querySelector('#packTour');if(!tour)return;
+ if(e.target.closest('#tourStart')){tour.focus({preventScroll:true});tour.scrollIntoView({block:'center',behavior:calm.matches?'instant':'smooth'});return}
+ const choice=e.target.closest('[data-part],[data-offset]');if(!choice)return;
+ const buttons=[...tour.querySelectorAll('[data-part]')],current=buttons.findIndex(b=>b.getAttribute('aria-pressed')==='true');
+ const next=choice.dataset.part!==undefined?Number(choice.dataset.part):(current+Number(choice.dataset.offset)+buttons.length)%buttons.length;
+ buttons.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===next)));
+ tour.querySelectorAll('article').forEach((a,i)=>a.hidden=i!==next);
+ tour.querySelector('#partCount').textContent='0'+(next+1)+' / 03'
+});
+function contactPage(query){
+ const params=new URLSearchParams(query),topic=params.get('topic'),review=topic==='review';
+ return section(`<div class="two-cols reach"><aside><p class="eyebrow">INJ Exports</p><h1>Get in touch</h1>
+ <p>For product questions, sourcing and training, choose a team on the enquiry form.</p>
+ <dl><dt>Location</dt><dd>Vellore, Tamil Nadu, India</dd><dt>Email enquiries</dt><dd>Include your email in the form.</dd><dt>Phone & WhatsApp</dt><dd>Direct lines are not listed.</dd></dl>
+ </aside>
+ <div class="panel"><h2>${review?'Share a review':'Business enquiry'}</h2>
+ ${form('contact',field('name','Full name','text',me?.name||'','required maxlength="120"')+field('company','Company (optional)','text','','maxlength="100"')+field('email','Email address','email',me?.email||'','required')+
+ '<label>Division<select name="division">'+divisions.map((d,i)=>'<option '+(String(i)===params.get('division')?'selected':'')+'>'+h(d[0])+'</option>').join('')+'</select></label>'+
+ '<input type="hidden" name="topic" value="'+(review?'Review':'Enquiry')+'"><label>Message<textarea name="message" required maxlength="1700"></textarea></label>',review?'Submit feedback':'Submit enquiry')}
+ <p class="small" role="status">Preview only. Use test details. Messages are stored locally. No email is sent and reviews are not posted publicly.</p></div></div><div class="questions"><h2>Frequently asked questions</h2>${faqList()}</div>`)
+}
+
 
 const packByKey=k=>product.packs.find(p=>p.key===k),buyLines=()=>basket.map(i=>({...i,pack:packByKey(i.key)})),subtotal=()=>buyLines().reduce((n,i)=>n+(i.pack?.price||0)*i.qty,0);
 const lineSummary=items=>items.map(i=>`<div class="row-item"><div><strong>INJ Calcium Booster</strong><p class="muted">${h(i.name||i.pack?.name||'Pack unavailable')} · Qty ${i.qty}</p></div><strong>${money((i.price??i.pack?.price??0)*i.qty)}</strong></div>`).join('');
-function productPage(){const p=packByKey(selectedPack)||product.packs[0];selectedPack=p.key;return section(`<div class="split review-single-product premium-product-layout">${productArt(true)}<div class="product-purchase-card"><header class="purchase-intro"><div class="purchase-intro-mark" aria-hidden="true"><svg viewBox="0 0 100 100" fill="none"><circle cx="50" cy="50" r="42" stroke="currentColor" stroke-width="1"/><circle cx="50" cy="50" r="34" stroke="currentColor" stroke-width=".7" stroke-dasharray="2 5"/><path d="M50 75V43M50 58C28 59 22 43 22 30c19-1 28 9 28 28ZM50 48c0-19 11-29 28-30 1 19-10 30-28 30Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><p class="eyebrow">INJ Health & Nutrition</p><h1>INJ <span>Calcium Booster</span></h1><div class="purchase-intro-rule" aria-hidden="true"></div><p>Food-based nutrition product. Final label and verified nutritional information are pending approval.</p></header>${demo()}<label class="pack-choice">Select pack<select id="packSelect">${product.packs.map(v=>`<option value="${h(v.key)}" ${v.key===p.key?'selected':''}>${h(v.name)} — ${money(v.price)}${!v.enabled||!v.stock?' (Unavailable)':''}</option>`).join('')}</select></label><div class="purchase-price-band"><div class="price">${money(p.price)} <span class="small muted">Indicative price</span></div><span class="pill">${p.enabled&&p.stock?'Available for testing':'Unavailable'}</span></div><div class="qty"><label for="quantity">Quantity</label><div class="purchase-stepper"><button data-act="minus" aria-label="Decrease quantity">−</button><input id="quantity" type="number" min="1" max="20" value="1"><button data-act="plus" aria-label="Increase quantity">+</button></div></div><div class="btns"><button class="btn" data-act="add" ${!p.enabled||!p.stock?'disabled':''}>Add to cart</button><button class="btn outline" data-act="buy" ${!p.enabled||!p.stock?'disabled':''}>Buy now</button></div><div class="purchase-information-label">PRODUCT INFORMATION</div><details><summary>Ingredients & nutritional information</summary><p>Awaiting verified formulation, laboratory evidence and approved product label.</p></details><details><summary>Preparation, directions & warnings</summary><div class="prep-preview"><p class="small muted">Illustrative preparation concept only — not approved directions for use. Final quantities, preparation and suitability must be confirmed from the approved product label.</p><div class="prep-grid"><figure><svg viewBox="0 0 100 90" role="img" aria-label="Illustration of a scoop and powder jar"><rect x="16" y="44" width="38" height="35" rx="7" fill="#dce9ce" stroke="#1f5a3d" stroke-width="2"/><path d="M15 44h40v-9H15z" fill="#849d76"/><ellipse cx="67" cy="28" rx="18" ry="11" fill="#b6ca96" stroke="#1f5a3d" stroke-width="2"/><path d="m78 23 15-12" stroke="#1f5a3d" stroke-width="5" stroke-linecap="round"/></svg><figcaption>Measure powder</figcaption></figure><figure><svg viewBox="0 0 100 90" role="img" aria-label="Illustration of powder and a glass of milk"><path d="M30 30h40l-6 49H36z" fill="#fff" stroke="#1f5a3d" stroke-width="2"/><path d="M34 49h32l-4 27H38z" fill="#e8e7d8"/><g fill="#85a554"><circle cx="37" cy="21" r="3"/><circle cx="49" cy="25" r="3"/><circle cx="60" cy="17" r="3"/></g></svg><figcaption>Mix with milk</figcaption></figure><figure><svg viewBox="0 0 100 90" role="img" aria-label="Illustration of stirring a drink"><path d="M27 30h46l-7 49H34z" fill="#fff" stroke="#1f5a3d" stroke-width="2"/><path d="M32 46h36l-5 30H37z" fill="#c6d6a5"/><path d="m64 9-17 55" stroke="#53645a" stroke-width="5" stroke-linecap="round"/><path d="M18 22c4-10 17-14 27-6M18 22l-3-9M18 22l10-2" fill="none" stroke="#c7a35c" stroke-width="3"/></svg><figcaption>Stir thoroughly</figcaption></figure></div></div></details><details><summary>Shipping & delivery</summary><p>PIN code coverage, shipping fees and dispatch schedules are not confirmed.</p></details></div></div><section class="product-commercial" id="productCommercial" aria-labelledby="productCommercialTitle"><div class="product-commercial-head"><h2 id="productCommercialTitle">Powder to product</h2></div><div class="product-commercial-media"><video id="productCommercialVideo" class="product-commercial-video" autoplay muted loop playsinline preload="metadata" poster="/images/INJ-Calcium-Booster-Nutrition-Motion-Ad.webp" aria-label="INJ Calcium Booster product film with illustrative powder fill and draft nutrition information"><source src="/images/INJ-Calcium-Booster-Nutrition-Motion-Ad.mp4" type="video/mp4"></video><a class="film-explore-hotspot" data-film-explore="product" href="/products/inj-calcium-booster" aria-label="Explore product purchase options" hidden></a></div><p class="product-commercial-note">Illustrative animation, not manufacturing footage. The nutrition values shown come from supplied draft artwork; final label and serving basis remain subject to verification.</p></section>`)}
+function productPage(){const p=packByKey(selectedPack)||product.packs[0];selectedPack=p.key;return section(`<div class="split review-single-product premium-product-layout">${productArt(true)}<div class="product-purchase-card"><header class="purchase-intro"><div class="purchase-intro-mark" aria-hidden="true"><svg viewBox="0 0 100 100" fill="none"><circle cx="50" cy="50" r="42" stroke="currentColor" stroke-width="1"/><circle cx="50" cy="50" r="34" stroke="currentColor" stroke-width=".7" stroke-dasharray="2 5"/><path d="M50 75V43M50 58C28 59 22 43 22 30c19-1 28 9 28 28ZM50 48c0-19 11-29 28-30 1 19-10 30-28 30Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><p class="eyebrow">INJ Health & Nutrition</p><h1>INJ <span>Calcium Booster</span></h1><div class="purchase-intro-rule" aria-hidden="true"></div><p>Food-based nutrition product. Final label and verified nutritional information are pending approval.</p></header>${demo()}<label class="pack-choice">Select pack<select id="packSelect">${product.packs.map(v=>`<option value="${h(v.key)}" ${v.key===p.key?'selected':''}>${h(v.name)} — ${money(v.price)}${!v.enabled||!v.stock?' (Unavailable)':''}</option>`).join('')}</select></label><div class="purchase-price-band"><div class="price">${money(p.price)} <span class="small muted">Indicative price</span></div><span class="pill">${p.enabled&&p.stock?'Available for testing':'Unavailable'}</span></div><div class="btns">${buyControl(p)}</div><div class="purchase-information-label">PRODUCT INFORMATION</div><details><summary>Ingredients & nutritional information</summary><p>Awaiting verified formulation, laboratory evidence and approved product label.</p></details><details><summary>Preparation, directions & warnings</summary><div class="prep-preview"><p class="small muted">Illustrative preparation concept only — not approved directions for use. Final quantities, preparation and suitability must be confirmed from the approved product label.</p><div class="prep-grid"><figure><svg viewBox="0 0 100 90" role="img" aria-label="Illustration of a scoop and powder jar"><rect x="16" y="44" width="38" height="35" rx="7" fill="#dce9ce" stroke="#1f5a3d" stroke-width="2"/><path d="M15 44h40v-9H15z" fill="#849d76"/><ellipse cx="67" cy="28" rx="18" ry="11" fill="#b6ca96" stroke="#1f5a3d" stroke-width="2"/><path d="m78 23 15-12" stroke="#1f5a3d" stroke-width="5" stroke-linecap="round"/></svg><figcaption>Measure powder</figcaption></figure><figure><svg viewBox="0 0 100 90" role="img" aria-label="Illustration of powder and a glass of milk"><path d="M30 30h40l-6 49H36z" fill="#fff" stroke="#1f5a3d" stroke-width="2"/><path d="M34 49h32l-4 27H38z" fill="#e8e7d8"/><g fill="#85a554"><circle cx="37" cy="21" r="3"/><circle cx="49" cy="25" r="3"/><circle cx="60" cy="17" r="3"/></g></svg><figcaption>Mix with milk</figcaption></figure><figure><svg viewBox="0 0 100 90" role="img" aria-label="Illustration of stirring a drink"><path d="M27 30h46l-7 49H34z" fill="#fff" stroke="#1f5a3d" stroke-width="2"/><path d="M32 46h36l-5 30H37z" fill="#c6d6a5"/><path d="m64 9-17 55" stroke="#53645a" stroke-width="5" stroke-linecap="round"/><path d="M18 22c4-10 17-14 27-6M18 22l-3-9M18 22l10-2" fill="none" stroke="#c7a35c" stroke-width="3"/></svg><figcaption>Stir thoroughly</figcaption></figure></div></div></details><details><summary>Shipping & delivery</summary><p>PIN code coverage, shipping fees and dispatch schedules are not confirmed.</p></details></div></div><section class="product-commercial" id="productCommercial" aria-labelledby="productCommercialTitle"><div class="product-commercial-head"><h2 id="productCommercialTitle">Powder to product</h2></div><div class="product-commercial-media"><video id="productCommercialVideo" class="product-commercial-video" autoplay muted loop playsinline preload="metadata" poster="/images/INJ-Calcium-Booster-Nutrition-Motion-Ad.webp" aria-label="INJ Calcium Booster product film with illustrative powder fill and draft nutrition information"><source src="/images/INJ-Calcium-Booster-Nutrition-Motion-Ad.mp4" type="video/mp4"></video><a class="film-explore-hotspot" data-film-explore="product" href="/products/inj-calcium-booster" aria-label="Explore product purchase options" hidden></a></div><p class="product-commercial-note">Illustrative animation, not manufacturing footage. The nutrition values shown come from supplied draft artwork; final label and serving basis remain subject to verification.</p></section>`)}
 const field=(name,label,type='text',value='',extra='')=>`<label>${label}<input name="${name}" type="${type}" value="${h(value)}" ${extra}></label>`;
 const form=(id,fields,label)=>`<form class="form" data-form="${id}">${fields}<p class="error" role="alert" hidden></p><button class="btn" type="submit">${label}</button></form>`;
 const addrFields=(v={})=>field('recipient','Recipient name','text',v.recipient||me?.name||'','required')+field('phone','Mobile number','tel',v.phone||me?.phone||'','required')+field('line','Street / house number','text',v.line||'','required')+`<div class="form-grid">${field('city','City','text',v.city||'','required')}${field('state','State','text',v.state||'','required')}</div>`+field('pin','6-digit PIN code','text',v.pin||'','required pattern="[0-9]{6}" inputmode="numeric"');
@@ -103,7 +262,7 @@ if(register)fields+='<label class="inline"><input type="checkbox" name="terms" r
 const title=admin?'Staff sign in':register?'Create your account':forgot?'Reset your password':reset?'Choose a new password':'Welcome back';
 return `<section class="auth-section"><div class="wrap auth-layout"><aside class="auth-story"><div class="auth-brand"><img src="/images/logo.webp" alt="INJ Exports company logo"></div><p class="eyebrow">Global quality. Global trust.</p><h1>${admin?'Professional access.':'Welcome to INJ Exports.'}</h1><p>${admin?'Manage orders, inventory and customer enquiries securely from your staff dashboard.':'Your account brings together your shopping bag, delivery addresses and order history in one place.'}</p><div class="auth-benefits"><span>✦ ${admin?'Role-protected staff workspace':'Convenient shopping account'}</span><span>✦ ${admin?'Order and inventory management':'Saved addresses and order history'}</span><span>✦ Separate, secure sign-in</span></div><a href="#home" class="auth-back">← Back to INJ Exports</a></aside><div class="auth-card"><p class="eyebrow">${admin?'STAFF PORTAL':'CUSTOMER ACCOUNT'}</p><h2>${title}</h2><p class="muted">${admin?'Authorized staff only.':register?'Register to create your customer account.':forgot?'Enter your registered email address.':reset?'Choose a secure new password.':'Sign in with your registered email and password.'}</p>${form(mode,fields,admin?'Staff sign in':register?'Create account':forgot?'Send reset link':reset?'Update password':'Sign in')}${!forgot?'<button type="button" class="password-toggle" data-act="toggle-password" aria-pressed="false">Show passwords</button>':''}<div class="auth-links">${admin?'<a href="#login">Customer sign in</a>':register?'<a href="#login">Already registered? Sign in</a>':forgot||reset?'<a href="#login">Back to sign in</a>':'<a href="#forgot-password">Forgot password?</a><p>New to INJ? <a href="#register">Create an account</a></p>'}</div><p class="auth-note">Local preview · No real payments · Use test details only</p></div></div></section>`}
 
-function cartPage(){return head('Your shopping bag')+section(cart?`<div class="two-cols"><div class="panel">${buyLines().map(i=>`<div class="row-item"><div><h3>INJ Calcium Booster</h3><p>${h(i.pack?.name||'Pack unavailable')} · ${i.pack?money(i.pack.price):'Unavailable'}</p></div><div><div class="qty"><button data-act="cart-minus" data-key="${h(i.key)}" aria-label="Decrease quantity">−</button><strong>${i.qty}</strong><button data-act="cart-plus" data-key="${h(i.key)}" aria-label="Increase quantity">+</button></div><button class="btn outline" data-act="remove" data-key="${h(i.key)}">Remove</button></div></div>`).join('')}</div><div class="panel"><h3>Order summary</h3>${demo()}<div class="row-item"><span>Subtotal</span><strong>${money(subtotal())}</strong></div><p class="small muted">Shipping and taxes not configured.</p>${btn('Proceed to checkout','checkout')}</div></div>`:`<div class="panel narrow"><h3>Your bag is empty</h3><p>Explore INJ Calcium Booster.</p>${btn('Explore product','product')}</div>`)}
+function cartPage(){return head('Your shopping bag')+section(cart?`<div class="two-cols"><div class="panel">${buyLines().map(i=>`<div class="row-item"><div><h3>INJ Calcium Booster</h3><p>${h(i.pack?.name||'Pack unavailable')} · ${i.pack?money(i.pack.price):'Unavailable'}</p></div><div><div class="qty"><button data-act="cart-minus" data-key="${h(i.key)}" aria-label="Decrease quantity">−</button><strong>${i.qty}</strong><button data-act="cart-plus" data-key="${h(i.key)}" aria-label="Increase quantity">+</button></div><button class="btn outline" data-act="remove" data-key="${h(i.key)}">Remove</button></div></div>`).join('')}</div><div class="panel"><h3>Order summary</h3>${demo()}<div class="row-item"><span>Subtotal</span><strong>${money(subtotal())}</strong></div><p class="small muted">Shipping and taxes not configured.</p>${btn('View product','product')}</div></div>`:`<div class="panel narrow"><h3>Your bag is empty</h3><p>Explore INJ Calcium Booster.</p>${btn('Explore product','product')}</div>`)}
 
 const checkoutQuantitySummary=()=>`<div class="checkout-quantity-items">${buyLines().map(i=>`<div class="checkout-product-row"><div><strong>INJ Calcium Booster</strong><p class="muted">${h(i.pack?.name||'Pack unavailable')} &middot; ${i.pack?money(i.pack.price)+' each':'Unavailable'}</p><div class="qty checkout-qty"><button type="button" data-act="checkout-qty-minus" data-key="${h(i.key)}" aria-label="Decrease quantity of ${h(i.pack?.name||'product')}" ${i.qty<=1?'disabled':''}>&minus;</button><strong class="checkout-qty-value" aria-live="polite">${i.qty}</strong><button type="button" data-act="checkout-qty-plus" data-key="${h(i.key)}" aria-label="Increase quantity of ${h(i.pack?.name||'product')}" ${!i.pack?.enabled||i.qty>=Math.min(20,i.pack?.stock||0)?'disabled':''}>+</button></div></div><strong>${money((i.pack?.price||0)*i.qty)}</strong></div>`).join('')}</div><div class="row-item checkout-subtotal"><strong>Subtotal</strong><strong aria-live="polite">${money(subtotal())}</strong></div>${demo()}`;
 async function checkout(){if(!cart)return cartPage();const addresses=me?await api('addresses'):[];return head('Checkout','Guest and member checkout are supported.')+section(`<div class="two-cols"><div class="panel"><h3>Delivery information</h3>${!me?'<p>Already registered? <a class="link" href="#login?next=checkout">Sign in</a> or continue as guest below.</p>':''}${form('checkout',field('email','Email address','email',me?.email||'','required')+addrFields(addresses.find(x=>x.is_default)||addresses[0]||{})+'<label class="inline"><input name="confirmPreview" type="checkbox" required> I understand this is a test order and no payment will be taken.</label>','Place order')}</div><div class="panel checkout-order-panel"><div class="checkout-order-heading"><h3>Items in your order</h3><button type="button" class="clear-cart-button" data-act="checkout-clear">Clear cart</button></div><div id="checkoutQuantitySummary">${checkoutQuantitySummary()}</div></div></div>`)}
@@ -128,18 +287,77 @@ else if(tab==='settings')body='<div class="portal-card"><h3>Integration status</
 return portal('Management workspace',staff.name,nav,'admin',tab,body,'stafflogout')}
 
 let confirmation=null, routeVersion=0;
+let filmObserver,revealObserver;
+const calm=matchMedia('(prefers-reduced-motion: reduce)');
+function preparePage(html){
+ const template=document.createElement('template');
+ template.innerHTML=html;
+ template.content.querySelectorAll('video').forEach(v=>{
+  const src=v.getAttribute('src')||v.querySelector('source')?.getAttribute('src');
+  if(!src)return;
+  v.dataset.clip=src;v.removeAttribute('src');v.querySelectorAll('source').forEach(x=>x.remove());
+  v.autoplay=false;v.preload='none'
+ });
+ main.replaceChildren(template.content)
+}
+function playVisible(v){
+ if(!v.isConnected||document.hidden||calm.matches)return;
+ if(v.dataset.clip&&!v.hasAttribute('src'))v.src=v.dataset.clip;
+ v.muted=true;v.play().catch(()=>{})
+}
+function mountFilms(route){
+ filmObserver?.disconnect();revealObserver?.disconnect();
+ if(route.startsWith('admin')){document.querySelector('footer video')?.pause();return}
+ const titles={divisions:['Our divisions','From nutrition to leadership',2],product:['Health & nutrition','Inside INJ Calcium Booster',0],contact:['Contact INJ','Let’s start a conversation',3],faq:['Customer care','Questions & answers',2],login:['Customer access','Welcome back',3],register:['Customer access','Join INJ',3],founder:['Our founder','Meet Jaisankar S',1],policies:['Customer care','Launch information',2],'forgot-password':['Customer access','Account recovery',2],'reset-password':['Customer access','Account security',2]};
+ const info=['product','divisions','contact','login','register'].includes(route)?null:titles[route];
+ if(info){
+ main.insertAdjacentHTML('afterbegin',`<section class="screenBand"><div class="wrap"><p class="eyebrow">${info[0]}</p><h2>${info[1]}</h2></div></section>`);
+ if(['faq','founder','policies'].includes(route))main.children[1]?.remove()
+ }
+ main.querySelectorAll('.directory article img').forEach((img,i)=>{img.outerHTML=`<video class="storyArt" muted loop playsinline aria-hidden="true" poster="${divisionMedia[i]}.webp" data-clip="${divisionMedia[i]}.mp4"></video>`});
+ const scenes={screenBand:info?.[2],origins:1,'about-founder-compact':3,feedback:3,boneGuide:0,questions:2,'review-divisions-section':2,approachSteps:3,'division-detail-compact':Number(route.slice(-1)),morning:0};
+ main.querySelectorAll('.screenBand,.origins,.about-founder-compact,.feedback,.boneGuide,.questions,.reach aside,.review-divisions-section,.purposePair article,.approachSteps,.morning,.division-detail-compact,.premium-product-layout,.auth-story').forEach((el,i)=>{
+ const idx=scenes[Object.keys(scenes).find(c=>el.classList.contains(c))]??(i%4);
+ el.classList.add('cinematic');
+ el.insertAdjacentHTML('afterbegin',`<video class="ambient" preload="none" muted loop playsinline aria-hidden="true" poster="${divisionMedia[idx]}.webp" data-clip="${divisionMedia[idx]}.mp4"></video>`)
+ });
+ filmObserver=new IntersectionObserver(entries=>entries.forEach(({target:v,isIntersecting})=>{
+ if(!isIntersecting||calm.matches||document.hidden)v.pause();else playVisible(v)
+ }));
+ document.querySelectorAll('main video:not(.division-discovery-video),footer video').forEach(v=>filmObserver.observe(v));
+ if(calm.matches)return;
+ revealObserver=new IntersectionObserver((entries,observer)=>entries.forEach(({target:el,isIntersecting})=>{
+ if(!isIntersecting)return;
+ el.classList.remove('arrivalPending');observer.unobserve(el)
+ }),{rootMargin:'200px 0px 220px 0px'});
+ main.querySelectorAll('.packBrief,.packTour,.packUse,.packCompany,.packClose,.origins>div,.about-founder-compact,.purposePair article,.approachSteps,.feedback,.boneGuide,.questions,.review-divisions-section,.directory article,.division-detail-compact,.premium-product-layout,#productCommercial,.reach,.voices figure').forEach(el=>{
+ if(el.getBoundingClientRect().top+window.scrollY<innerHeight*.9)return;
+ el.classList.add('arrival','arrivalPending');revealObserver.observe(el)
+ })
+}
+function refreshMotion(){
+ document.querySelectorAll('main video,footer video').forEach(v=>{
+ const r=v.getBoundingClientRect();
+ if(calm.matches||document.hidden||r.bottom<=0||r.top>=innerHeight||r.left>=innerWidth||r.right<=0||!r.width)v.pause();
+ else playVisible(v)
+ });
+ if(calm.matches)document.querySelectorAll('.arrivalPending').forEach(x=>x.classList.remove('arrivalPending'))
+}
+calm.addEventListener('change',refreshMotion);
+document.addEventListener('visibilitychange',refreshMotion);
+main.addEventListener('focusin',e=>{for(let p=e.target;p&&p!==main;p=p.parentElement)p.classList.remove('arrivalPending')});
 async function render(){const version=++routeVersion;const state=routeState();const canonical=routeUrl(state);if(knownRoute(new URL(canonical,location.origin).pathname)&&(location.pathname+location.search!==canonical||location.hash))history.replaceState(null,'',canonical);const [route,query='']=state.split('?');let output;try{
 if(route==='home')output=home();
-else if(route==='divisions')output=section(divisionShowcase(),'division-page-compact');
-else if(/^division-[1-3]$/.test(route)){const i=Number(route.slice(-1)),d=divisions[i];output=section('<div class="division-editorial division-editorial-'+i+'"><div class="division-editorial-art"><video autoplay muted loop playsinline preload="metadata" poster="'+divisionMedia[i]+'.webp" aria-label="'+h(d[0])+' animated illustration"><source src="'+divisionMedia[i]+'.mp4" type="video/mp4"></video></div><div class="division-editorial-body"><div class="division-editorial-category">'+h(d[1])+'</div><h1>'+h(d[0])+'</h1><p class="division-editorial-description">'+h(d[2])+'</p><div class="division-editorial-focus"><p>AREAS OF FOCUS</p><ul>'+d[3].map(x=>'<li><span aria-hidden="true"></span>'+h(x)+'</li>').join('')+'</ul></div><div class="division-editorial-actions">'+btn('Make a business enquiry','contact')+btn('All divisions','divisions','outline')+'</div></div></div>','division-detail-compact')}
+else if(route==='divisions')output=divisionOverview();
+else if(/^division-[1-3]$/.test(route)){const i=Number(route.slice(-1)),d=divisions[i];output=section('<div class="division-editorial division-editorial-'+i+'"><div class="division-editorial-art"><video autoplay muted loop playsinline preload="metadata" poster="'+divisionMedia[i]+'.webp" aria-label="'+h(d[0])+' animated illustration"><source src="'+divisionMedia[i]+'.mp4" type="video/mp4"></video></div><div class="division-editorial-body"><div class="division-editorial-category">'+h(d[1])+'</div><h1>'+h(d[0])+'</h1><p class="division-editorial-description">'+h(d[2])+'</p><div class="division-editorial-focus"><p>AREAS OF FOCUS</p><ul>'+d[3].map(x=>'<li><span aria-hidden="true"></span>'+h(x)+'</li>').join('')+'</ul></div><div class="division-editorial-actions">'+btn('Make a business enquiry','contact?division='+i)+btn('All divisions','divisions','outline')+'</div></div></div>','division-detail-compact')}
 else if(route==='product')output=productPage();
-else if(route==='cart')output=cartPage();
-else if(route==='checkout')output=await checkout();
+else if(route==='cart'||route==='checkout'){output=home();history.replaceState(null,'','/');setTimeout(openReviewCart,0)}
+
 else if(route==='confirmation')output=head('Order confirmation')+section('<div class="panel narrow"><h3>Thank you.</h3>'+(confirmation?'<p>Reference: <strong>'+h(confirmation.id)+'</strong></p><p>total: '+money(confirmation.total)+'</p>'+lineSummary(confirmation.items)+invoiceLink(confirmation.id,confirmation.receiptToken)+'<p class="pill">NOT PAID · TEST ORDER</p>':'<p>No current confirmation.</p>')+'<p>No real payment or delivery has been initiated.</p>'+(me?btn('View my orders','account/orders')+' ': '')+btn('Continue shopping','home','outline')+'</div>');
 else if(route==='founder')output=head('Meet our founder','Jaisankar S · Founder, INJ Exports')+section(founder(false))+section('<div class="panel"><h3>Industry experience</h3><div class="portal-metrics"><div><span>Garment industry</span><strong>20 years</strong></div><div><span>Export experience</span><strong>3 years</strong></div><div><span>Marketing experience</span><strong>4 years</strong></div></div><p>Diploma in Apparel Manufacturing Technology. His vision is to empower people through quality products, practical education, entrepreneurship and leadership.</p>'+btn('Explore our business divisions','divisions')+' '+btn('Back to About','about','outline')+'</div>');
-else if(route==='about')output=section(founder(false),'about-founder-compact')+section('<div class="split"><div><p class="eyebrow">Vision</p><h2>Global quality. Global trust.</h2><p>To become a trusted and respected business group that contributes to healthier living, professional growth, entrepreneurship and global business development.</p></div><div><p class="eyebrow">Mission</p><h2>Our mission</h2><p>To empower people through quality products, practical education, business development and effective leadership.</p></div></div>','feature about-purpose-compact')+section('<h2>Our commitment</h2><p>At INJ Exports, we believe business is also about creating opportunities, developing people and building a better future. Our core values are quality, trust, integrity, innovation, commitment, excellence and leadership.</p>','about-commitment-compact');
+else if(route==='about')output=aboutStory();
 else if(route==='faq')output=head('Frequently asked questions')+section('<div class="panel narrow">'+faqList()+'</div>');
-else if(route==='contact')output=section('<div class="two-cols review-contact"><div class="review-contact-art contact-directory"><div class="contact-directory-top"><span class="contact-directory-kicker">INJ EXPORTS</span><h2>Let’s build<br>together.</h2><p>Connect with the right team for your business enquiry.</p></div><div class="contact-journey"><div class="contact-orbit-art" aria-hidden="true"><span class="contact-orbit-ring orbit-outer"></span><span class="contact-orbit-ring orbit-inner"></span><span class="contact-orbit-node node-one"></span><span class="contact-orbit-node node-two"></span><span class="contact-orbit-node node-three"></span><span class="contact-orbit-center"><svg viewBox="0 0 64 64" fill="none"><path d="M10 13h34a8 8 0 0 1 8 8v15a8 8 0 0 1-8 8H27L16 53v-9h-6a8 8 0 0 1-8-8V21a8 8 0 0 1 8-8Z" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/><path d="M16 24h25M16 32h18" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><path d="M53 25a8 8 0 0 1 8 8v10a8 8 0 0 1-8 8h-4v7l-9-7h-7" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div><div class="contact-journey-steps"><div><span>01</span><strong>Choose your topic</strong></div><div><span>02</span><strong>Share your enquiry</strong></div><div><span>03</span><strong>Submit your message</strong></div></div></div><div class="contact-directory-location"><span class="contact-location-dot"></span><span><strong>Based in Vellore</strong><small>Tamil Nadu, India</small></span></div></div><div class="panel"><h3>Start a conversation</h3>'+form('contact',field('name','Full name','text',me?.name||'','required')+field('email','Email address','email',me?.email||'','required')+'<label>Division<select name="division">'+divisions.map(d=>'<option>'+h(d[0])+'</option>').join('')+'</select></label><label>Message<textarea name="message" required maxlength="2000"></textarea></label>','Submit enquiry')+'<p class="small muted">Enquiries are saved locally for this review; external email delivery is not enabled.</p></div></div>','contact-page-compact');
+else if(route==='contact')output=contactPage(query);
 
 else if(route==='policies')output=head('Policies & launch information')+section('<div class="panel"><h3>Pre-launch notice</h3><p>This site is not accepting real orders. Use synthetic test details only. The pre-launch preview stores account, address and order information in its local database; no external email or payment integration is enabled.</p><h3>Privacy, terms, shipping and returns</h3><p>Final privacy policy, terms of sale, refund/cancellation, shipping and grievance policy are pending business and professional review.</p><h3>Product and business verification</h3><p>Product classification, approved label, legal selling entity and applicable registrations must be confirmed before publication.</p></div>');
 else if(['login','register','forgot-password','reset-password'].includes(route))output=auth(route);
@@ -147,11 +365,74 @@ else if(route==='verify'){const token=new URLSearchParams(query).get('token');ou
 else if(route.startsWith('account'))output=await account(route.split('/')[1]||'dashboard');
 else if(route==='admin'||route.startsWith('admin/'))output=await adminPage(route.split('/')[1]||'dashboard');else output=head('Page not found')+section(btn('Back to home','home'));
 }catch(e){output=head('Something went wrong')+section('<div class="panel"><p class="error">'+h(e.message)+'</p>'+btn('Return to home','home')+'</div>')}
-if(version!==routeVersion)return;divisionCarouselCleanup();main.innerHTML=output;initDivisionShowcase();scheduleHeroActions();const video=$('#reviewHeroVideo');if(video){video.muted=true;if(matchMedia('(prefers-reduced-motion: reduce)').matches){video.autoplay=false;video.pause();$('.review-hero')?.classList.add('review-motion-reduced')}else video.play().catch(()=>$('.review-hero')?.classList.add('review-motion-reduced'))}const commercial=$('#productCommercialVideo');if(commercial){commercial.muted=true;if(matchMedia('(prefers-reduced-motion: reduce)').matches){commercial.autoplay=false;commercial.pause()}else commercial.play().catch(()=>{})}const registration=main.querySelector('form[data-form=register]');if(registration){const terms=registration.elements.terms,submit=registration.querySelector('button[type=submit]');const sync=()=>{const f=registration.elements;submit.disabled=!(terms.checked&&f.name.value.trim()&&f.displayName.value.trim()&&f.email.validity.valid&&f.email.value.trim()&&f.password.value.length>=12&&f.password.value.length<=128&&f.password.value===f.confirm.value&&registration.checkValidity())};registration.addEventListener('input',sync);registration.addEventListener('change',sync);sync()}document.body.classList.toggle('portal-active',!!main.querySelector('.portal-shell'));const search=$('#orderSearch');if(search)search.addEventListener('input',()=>{main.querySelectorAll('#portalOrders tbody tr').forEach(tr=>tr.hidden=!tr.textContent.toLowerCase().includes(search.value.toLowerCase()))});main.querySelectorAll('img').forEach(img=>{img.addEventListener('error',()=>{img.hidden=true;img.closest('.brand-showcase')?.classList.add('asset-missing')})});document.querySelector('.account-menu')?.removeAttribute('open');window.scrollTo({top:0,behavior:'instant'});$('#nav').classList.remove('open');$('#menu').setAttribute('aria-expanded','false');document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('active',routeUrl(a.getAttribute('href'))===routeUrl(route)||(route.startsWith('division-')&&routeUrl(a.getAttribute('href'))==='/divisions')));updateHeader();normalizeRouteLinks();}
-function updateHeader(){const accountControl=document.querySelector('.account-menu summary');accountControl.onclick=e=>{if(!me){e.preventDefault();document.querySelector('.account-menu').removeAttribute('open');go('login')}};$('#customerOrdersNav').hidden=!me;$('#count').textContent=cart;const first=(me?.displayName||me?.name||'').trim();$('#accountLabel').textContent=me?'Hi, '+first:'Login / Sign Up';$('#accountLabel').title=me?'Hi, '+first:'Login / Sign Up';document.querySelector('.account-menu summary').setAttribute('aria-label',me?'Account menu for '+first:'Login or sign up');$('#accountMenu').innerHTML=me?'<a href="#account/dashboard">My Account</a><a href="#account/orders">My Orders</a><a href="#account/addresses">Addresses</a><a href="#account/security">Security</a><button id="headerLogout">Logout</button>':'';const l=$('#headerLogout');if(l)l.onclick=async()=>{await api('logout',{});me=null;clearBasket();go('login');render()};$('#accountMenu').querySelectorAll('a').forEach(a=>a.onclick=()=>document.querySelector('.account-menu').removeAttribute('open'))}
+if(version!==routeVersion)return;divisionCarouselCleanup();preparePage(output);mountFilms(route);initDivisionShowcase();setupRetail();
+
+if(matchMedia('(prefers-reduced-motion: reduce)').matches)document.querySelectorAll('.morning video,.filmBand video,footer video').forEach(v=>v.pause());
+scheduleHeroActions();const registration=main.querySelector('form[data-form=register]');if(registration){const terms=registration.elements.terms,submit=registration.querySelector('button[type=submit]');const sync=()=>{const f=registration.elements;submit.disabled=!(terms.checked&&f.name.value.trim()&&f.displayName.value.trim()&&f.email.validity.valid&&f.email.value.trim()&&f.password.value.length>=12&&f.password.value.length<=128&&f.password.value===f.confirm.value&&registration.checkValidity())};registration.addEventListener('input',sync);registration.addEventListener('change',sync);sync()}document.body.classList.toggle('portal-active',!!main.querySelector('.portal-shell'));const search=$('#orderSearch');if(search)search.addEventListener('input',()=>{main.querySelectorAll('#portalOrders tbody tr').forEach(tr=>tr.hidden=!tr.textContent.toLowerCase().includes(search.value.toLowerCase()))});main.querySelectorAll('img').forEach(img=>{img.addEventListener('error',()=>{img.hidden=true;img.closest('.brand-showcase')?.classList.add('asset-missing')})});document.querySelector('.account-menu')?.removeAttribute('open');window.scrollTo({top:0,behavior:'instant'});$('#nav').classList.remove('open');$('#menu').setAttribute('aria-expanded','false');document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('active',routeUrl(a.getAttribute('href'))===routeUrl(route)||(route.startsWith('division-')&&routeUrl(a.getAttribute('href'))==='/divisions')));updateHeader();normalizeRouteLinks();}
+function updateHeader(){$('#bagCount').textContent=cart;const accountControl=document.querySelector('.account-menu summary');accountControl.onclick=e=>{if(!me){e.preventDefault();document.querySelector('.account-menu').removeAttribute('open');go('login')}};$('#customerOrdersNav').hidden=!me;const first=(me?.displayName||me?.name||'').trim();$('#accountLabel').textContent=me?'Hi, '+first:'Login / Sign Up';$('#accountLabel').title=me?'Hi, '+first:'Login / Sign Up';document.querySelector('.account-menu summary').setAttribute('aria-label',me?'Account menu for '+first:'Login or sign up');$('#accountMenu').innerHTML=me?'<a href="#account/dashboard">My Account</a><a href="#account/orders">My Orders</a><a href="#account/addresses">Addresses</a><a href="#account/security">Security</a><button id="headerLogout">Logout</button>':'';const l=$('#headerLogout');if(l)l.onclick=async()=>{await api('logout',{});me=null;clearBasket();go('login');render()};$('#accountMenu').querySelectorAll('a').forEach(a=>a.onclick=()=>document.querySelector('.account-menu').removeAttribute('open'))}
 async function saveBasket(){cart=basket.reduce((n,i)=>n+i.qty,0);if(me)await api('cart',{items:basket});else localStorage.setItem('inj-guest-items',JSON.stringify(basket));updateHeader()}
-function openReviewCart(){const d=$('#cartPreview'),lines=buyLines();$('#cartPreviewBody').innerHTML=lines.length?`<div class="review-cart-items">${lines.map(i=>`<div class="review-cart-item"><img src="/images/product-light.webp" alt="Calcium Booster"><div><strong>INJ Calcium Booster</strong><p>${h(i.pack?.name||'Pack unavailable')}</p><span>${money(i.pack?.price||0)}</span><div class="review-cart-qty"><button data-cart-act="minus" data-cart-key="${h(i.key)}" aria-label="Decrease quantity">−</button><span>${i.qty}</span><button data-cart-act="plus" data-cart-key="${h(i.key)}" aria-label="Increase quantity" ${i.qty>=Math.min(20,i.pack?.stock||0)?'disabled':''}>+</button><button data-cart-act="remove" data-cart-key="${h(i.key)}">Remove</button></div></div><strong>${money((i.pack?.price||0)*i.qty)}</strong></div>`).join('')}</div><div class="review-cart-bottom"><div class="row-item"><span>Subtotal</span><strong>${money(subtotal())}</strong></div>${btn('Proceed to checkout','checkout')}${btn('View cart','cart','outline')}<p class="small muted">No real payment or delivery is enabled for this review.</p></div>`:`<div class="review-cart-empty"><h3>Your shopping bag is empty</h3>${btn('Shop now','product')}</div>`;if(!d.open)d.showModal()}
-$('#closeCartPreview').addEventListener('click',()=>$('#cartPreview').close());$('#closeDivisionDialog').addEventListener('click',()=>$('#divisionDialog').close());document.querySelector('.bag').addEventListener('click',e=>{e.preventDefault();openReviewCart()});
+const drawer=$('#cartPreview'),content=$('#cartPreviewBody');
+let draft={},processing=false;
+drawer.addEventListener('cancel',e=>{if(processing)e.preventDefault()});
+drawer.addEventListener('close',()=>{if(!processing)draft={}});
+function stage(title,body){
+ $('#cartPreviewTitle').textContent=title;
+ content.innerHTML=body;drawer.scrollTop=0;
+ content.querySelector('input,button')?.focus({preventScroll:true})
+}
+function delivery(){
+ stage('Delivery details',`<p class="tip">Pre-launch preview · Use test details only</p>${form('shipping',field('email','Email address','email',draft.email||me?.email||'','required')+addrFields(draft),'Review payment →')}<button class="backBag">← Edit shopping bag</button>`)
+}
+function payment(){
+ stage('Review & payment',`<div class="shipSummary"><strong>${h(draft.recipient)}</strong><p>${h([draft.line,draft.city,draft.state,draft.pin].join(', '))}</p><button class="editAddress">Edit address</button></div>
+ ${buyLines().map(l=>`<div class="row-item"><span>${h(l.pack.name)} × ${l.qty}</span><strong>${money(l.qty*l.pack.price)}</strong></div>`).join('')}
+ <div class="row-item"><strong>Total</strong><strong>${money(subtotal())}</strong></div>
+ <p class="tip">Test checkout only. No money will be collected or products delivered.</p>
+ ${form('pay','<label class="inline"><input type="checkbox" required> I understand this is a test order.</label>',product.gateway?'Open Razorpay test checkout':'Place unpaid test order')}
+ <button class="backBag">← Edit shopping bag</button>`)
+}
+drawer.addEventListener('click',async e=>{
+ if(processing)return;
+ const t=e.target;
+ if(t.closest('.emptyBag')){basket=[];await saveBasket();openReviewCart()}
+ if(t.closest('.proceed,.editAddress'))delivery();
+ if(t.closest('.backBag')){
+ const f=content.querySelector('[data-form=shipping]');if(f)draft=Object.fromEntries(new FormData(f));openReviewCart()
+ }
+});
+async function gateway(){
+ if(!window.Razorpay)await new Promise((resolve,reject)=>{
+ const tag=document.createElement('script');tag.src='https://checkout.razorpay.com/v1/checkout.js';tag.onload=resolve;tag.onerror=()=>reject(Error('Could not load Razorpay. Please retry.'));document.head.append(tag)
+ });
+ const order=await api('payment/start',{...draft,items:basket});
+ return new Promise((resolve,reject)=>{
+ const widget=new window.Razorpay({key:order.key,order_id:order.id,currency:'INR',amount:order.amount,name:'INJ Exports',prefill:{name:draft.recipient,email:draft.email,contact:draft.phone},handler:resolve,modal:{ondismiss:()=>reject(Error('Payment cancelled. Your bag is saved.'))}});
+ drawer.close();widget.open()
+ })
+}
+drawer.addEventListener('submit',async e=>{
+ e.preventDefault();if(processing)return;
+ const f=e.target;
+ if(f.dataset.form==='shipping'){draft=Object.fromEntries(new FormData(f));payment();return}
+ if(f.dataset.form!=='pay')return;
+ processing=true;$('#closeCartPreview').disabled=true;content.querySelectorAll('button').forEach(b=>b.disabled=true);
+ try{
+ const proof=product.gateway?await gateway():null;
+ const result=await api('checkout',{...draft,items:basket,proof});
+ clearBasket();updateHeader();draft={};
+ if(!drawer.open)drawer.showModal();
+ stage('Test order received',`<div class="receipt"><p>Reference · ${h(result.id)}</p><h2>${money(result.total)}</h2><p>No real payment or delivery. This invoice is for your records.</p>${invoiceLink(result.id,result.receiptToken)}<button class="done">Continue browsing</button></div>`);
+ content.querySelector('.done').onclick=()=>drawer.close();
+ api('product').then(p=>product=p).catch(()=>{})
+ }catch(err){
+ if(!drawer.open)drawer.showModal();
+ const error=f.querySelector('.error');error.hidden=false;error.textContent=err.message;
+ content.querySelectorAll('button').forEach(b=>b.disabled=false)
+ }finally{processing=false;$('#closeCartPreview').disabled=false}
+});
+
+function openReviewCart(){$('#cartPreviewTitle').textContent='Shopping bag · '+cart;const d=$('#cartPreview'),lines=buyLines();$('#cartPreviewBody').innerHTML=lines.length?`<div class="review-cart-items">${lines.map(i=>`<div class="review-cart-item"><img src="/images/product-light.webp" alt="Calcium Booster"><div><strong>INJ Calcium Booster</strong><p>${h(i.pack?.name||'Pack unavailable')}</p><span>${money(i.pack?.price||0)}</span><div class="review-cart-qty"><button data-cart-act="minus" data-cart-key="${h(i.key)}" aria-label="Decrease quantity">−</button><span>${i.qty}</span><button data-cart-act="plus" data-cart-key="${h(i.key)}" aria-label="Increase quantity" ${i.qty>=Math.min(20,i.pack?.stock||0)?'disabled':''}>+</button><button data-cart-act="remove" data-cart-key="${h(i.key)}">Remove</button></div></div><strong>${money((i.pack?.price||0)*i.qty)}</strong></div>`).join('')}</div><div class="review-cart-bottom"><div class="row-item"><span>Subtotal</span><strong>${money(subtotal())}</strong></div><button class="btn proceed" type="button">Continue to checkout →</button><button class="emptyBag" type="button">Clear cart</button><p class="small muted">No real payment or delivery is enabled for this review.</p></div>`:`<div class="review-cart-empty"><h3>Your shopping bag is empty</h3>${btn('Shop now','product')}</div>`;if(!d.open)d.showModal();d.scrollTop=0}
+$('#closeCartPreview').addEventListener('click',()=>$('#cartPreview').close());$('#closeDivisionDialog').addEventListener('click',()=>$('#divisionDialog').close());document.querySelector('.bag')?.addEventListener('click',e=>{e.preventDefault();openReviewCart()});
 $('#cartPreview').addEventListener('click',async e=>{if(e.target.closest('a')){$('#cartPreview').close();return}const b=e.target.closest('button[data-cart-act]');if(!b)return;const k=b.dataset.cartKey,i=basket.find(x=>x.key===k);if(!i)return;const p=packByKey(k),n=b.dataset.cartAct==='remove'?0:i.qty+(b.dataset.cartAct==='plus'?1:-1);try{if(b.dataset.cartAct==='plus'&&n>Math.min(20,p?.stock||0))throw Error('Available stock reached.');await setPack(k,n);openReviewCart();if(['cart','checkout'].includes(routeState().split('?')[0]))render()}catch(err){toast(err.message)}});
 $('#divisionDialog').addEventListener('close',()=>{const dialog=$('#divisionDialog');dialog.classList.remove('discover-product-modal');dialog.querySelector('video')?.pause()});$('#divisionDialog').addEventListener('click',e=>{if(e.target.closest('a'))$('#divisionDialog').close()});window.addEventListener('routechange',()=>{for(const id of ['cartPreview','divisionDialog']){const d=document.getElementById(id);if(d?.open)d.close()}});
 async function setPack(key,n){basket=basket.filter(i=>i.key!==key);if(n>0)basket.push({key,qty:Math.min(20,n)});await saveBasket()}
@@ -173,9 +454,9 @@ const act=b.dataset.act;if(!act)return;if(act==='discover-product'){
       <p class="discover-disclaimer">Final label and product claims are subject to approval.</p>
     </div></div>`;
   dialog.showModal();if(matchMedia('(prefers-reduced-motion: reduce)').matches){const v=dialog.querySelector('video');v.autoplay=false;v.pause()}return}
-if(act==='watch-product-film'){const v=$('#productCommercialVideo');$('#productCommercial')?.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});if(v&&!matchMedia('(prefers-reduced-motion: reduce)').matches){v.currentTime=0;v.play().catch(()=>{})}return}if(act==='photo'){const name=b.dataset.photo;if(!['light','dark','nutrition'].includes(name))return;const photo=$('#selectedProductPhoto'),art=photo.closest('.product-photo-art'),draft=name==='nutrition';photo.src=draft?'/images/product-nutrition.webp':'/images/product-studio-'+name+'.webp';art.dataset.view=name;photo.alt=draft?'Draft preparation and nutrition artwork':'INJ Calcium Booster packaging preview';art.classList.toggle('nutrition-art',draft);art.querySelector('.art-label').textContent=draft?'Draft artwork - not verified or approved; not for use as directions':'Packaging preview - final label subject to approval';const link=main.querySelector('.nutrition-full');if(link)link.hidden=!draft;main.querySelectorAll('.photo-choice').forEach(x=>{x.classList.toggle('active',x===b);x.setAttribute('aria-pressed',String(x===b))});return}if(act==='division-details'){const i=Number(b.dataset.division),d=divisions[i];if(!d)return;$('#divisionDialogTitle').textContent=d[0];$('#divisionDialogBody').innerHTML='<p class="eyebrow">'+h(d[1])+'</p><p>'+h(d[2])+'</p><ul>'+d[3].map(v=>'<li>'+h(v)+'</li>').join('')+'</ul>'+btn('View more details',i===0?'product':'division-'+i);$('#divisionDialog').showModal();return}if(act==='featured-add'||act==='featured-buy'){const p=packByKey(b.dataset.key),q=1;if(!Number.isInteger(q)||q<1||q>20)throw Error('Choose a valid quantity.');const n=(basket.find(i=>i.key===b.dataset.key)?.qty||0)+q;if(!p||!p.enabled||n>Math.min(20,p.stock))throw Error('Available stock reached.');await setPack(p.key,n);if(act==='featured-buy')go('checkout');else openReviewCart();return}if(act==='toggle-password'){const show=b.getAttribute('aria-pressed')!=='true';main.querySelectorAll('input[name=password],input[name=confirm]').forEach(i=>i.type=show?'text':'password');b.setAttribute('aria-pressed',String(show));b.textContent=show?'Hide passwords':'Show passwords';return}
+if(act==='watch-product-film'){const v=$('#productCommercialVideo');$('#productCommercial')?.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});if(v&&!matchMedia('(prefers-reduced-motion: reduce)').matches){v.currentTime=0;playVisible(v)}return}if(act==='photo'){const name=b.dataset.photo;if(!['light','dark','nutrition'].includes(name))return;const photo=$('#selectedProductPhoto'),art=photo.closest('.product-photo-art'),draft=name==='nutrition';photo.src=draft?'/images/product-nutrition.webp':'/images/product-studio-'+name+'.webp';art.dataset.view=name;photo.alt=draft?'Draft preparation and nutrition artwork':'INJ Calcium Booster packaging preview';art.classList.toggle('nutrition-art',draft);art.querySelector('.art-label').textContent=draft?'Draft artwork - not verified or approved; not for use as directions':'Packaging preview - final label subject to approval';const link=main.querySelector('.nutrition-full');if(link)link.hidden=!draft;main.querySelectorAll('.photo-choice').forEach(x=>{x.classList.toggle('active',x===b);x.setAttribute('aria-pressed',String(x===b))});return}if(act==='division-details'){const i=Number(b.dataset.division),d=divisions[i];if(!d)return;$('#divisionDialogTitle').textContent=d[0];$('#divisionDialogBody').innerHTML='<p class="eyebrow">'+h(d[1])+'</p><p>'+h(d[2])+'</p><ul>'+d[3].map(v=>'<li>'+h(v)+'</li>').join('')+'</ul>'+btn('View more details',i===0?'product':'division-'+i);$('#divisionDialog').showModal();return}if(act==='featured-add'||act==='featured-buy'){const p=packByKey(b.dataset.key),q=1;if(!Number.isInteger(q)||q<1||q>20)throw Error('Choose a valid quantity.');const n=(basket.find(i=>i.key===b.dataset.key)?.qty||0)+q;if(n>Math.min(20,p?.stock||0)&&cart){openReviewCart();return}if(!p||!p.enabled||n>Math.min(20,p.stock))throw Error('Available stock reached.');await setPack(p.key,n);openReviewCart();return}if(act==='toggle-password'){const show=b.getAttribute('aria-pressed')!=='true';main.querySelectorAll('input[name=password],input[name=confirm]').forEach(i=>i.type=show?'text':'password');b.setAttribute('aria-pressed',String(show));b.textContent=show?'Hide passwords':'Show passwords';return}
 if(act==='minus'||act==='plus'){const q=$('#quantity');q.value=Math.min(20,Math.max(1,(Number(q.value)||1)+(act==='plus'?1:-1)));return}
-if(act==='add'||act==='buy'){let q=Number($('#quantity').value);if(!Number.isInteger(q)||q<1||q>20)throw Error('Choose a valid quantity.');const p=packByKey(selectedPack),n=(basket.find(i=>i.key===selectedPack)?.qty||0)+q;if(!p||!p.enabled||n>Math.min(20,p.stock))throw Error('Available stock reached.');await setPack(selectedPack,n);if(act==='buy')go('checkout');else openReviewCart();return}
+if(act==='add'||act==='buy'){let q=Number($('#quantity').value);if(!Number.isInteger(q)||q<1||q>20)throw Error('Choose a valid quantity.');const p=packByKey(selectedPack),n=(basket.find(i=>i.key===selectedPack)?.qty||0)+q;if(!p||!p.enabled||n>Math.min(20,p.stock))throw Error('Available stock reached.');await setPack(selectedPack,n);openReviewCart();return}
 if(act==='checkout-clear'){if(!confirm('Remove all items from your cart?'))return;b.disabled=true;try{for(const item of [...basket])await setPack(item.key,0);go('cart');toast('Your cart is empty.')}finally{b.disabled=false}return}
 if(act==='checkout-qty-minus'||act==='checkout-qty-plus'){
  const k=b.dataset.key,i=basket.find(x=>x.key===k),p=packByKey(k);if(!i)return;
@@ -202,7 +483,7 @@ case'security':await api('security',b);me=null;clearBasket();go('login');toast('
 case'profile':if(new URLSearchParams(routeState().split('?')[1]||'').get('edit')!=='1')throw Error('Select Edit before making changes.');r=await api('profile',b);me=r.user;toast('Profile saved.');go('account/profile');break;
 case'address':await api('addresses',b);toast('Address saved.');render();break;
 case'checkout':confirmation=await api('checkout',{...b,items:basket});clearBasket();product=await api('product');go('confirmation');break;
-case'contact':r=await api('contact',b);toast(r.message);f.reset();break;
+case'contact':r=await api('contact',b);f.reset();f.nextElementSibling.textContent=r.message;toast(r.message);break;
 case'pack':await api('admin/pack',{...b,enabled:!!b.enabled});product=await api('product');toast('Pack saved.');render();break;
 case'inventory':await api('admin/product',{...b,enabled:!!b.enabled});product=await api('product');toast('Configuration saved.');render();break;
 case'order':await api('admin/order',b);product=await api('product');toast('Order status updated.');render();break;
