@@ -1411,3 +1411,15 @@ footer{padding:28px 0 18px}
 .lk-aud-grid,.lk-rev-grid{gap:16px}
 .lk-reviews-highlight{padding:22px 0}
 .lk-head,.lk-rev-head{margin-bottom:14px}
+
+/* === A-to-Z CSS Specificity Overrides (Header, Account Icon, Footer, No Overflow) === */
+html,body{overflow-x:hidden}
+.nav{min-height:64px}
+.nav nav a{padding:8px 0;font-size:14px;font-weight:500}
+.account-menu #accountLabel.sr-only{display:none!important}
+.account-menu summary{padding:6px 8px}
+.bag{position:relative;display:inline-flex;align-items:center;gap:4px}
+body>footer{background:#123b2a;padding:28px 0 18px}
+footer .footer-grid{padding:0 0 18px;gap:24px}
+footer .footer-grid a.footerShop{display:inline;background:transparent;color:#dceedb;font:500 14px/1.6 var(--sans);padding:0;border-radius:0;outline:0}
+footer .footer-grid a.footerShop:hover{color:#fff;background:transparent;outline:0}
