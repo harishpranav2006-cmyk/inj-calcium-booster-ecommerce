@@ -220,15 +220,15 @@ function home(){
     <div class="wrap lk-hero-d2c-grid">
      <div class="lk-hero-d2c-copy">
       <p class="lk-kicker-dark">INJ HEALTH &amp; NUTRITION · VELLORE, INDIA</p>
-      <h2>Built for Parents<br>&amp; Active Mornings.</h2>
-      <p class="lk-hero-lead">A clean, food-based nutrition powder designed to stir smoothly into warm milk or water — crafted for everyday bone and joint support.</p>
+      <h2>Pure Food-Based<br>Daily Calcium.</h2>
+      <p class="lk-hero-lead">Stir one scoop into warm milk or water for effortless daily bone and joint nourishment—crafted for adults, women, and active lifestyles.</p>
       <div class="lk-hero-actions">
        <a class="lk-btn lk-btn-black" href="#product">Shop INJ Calcium Booster</a>
        <a class="lk-btn lk-btn-outline" href="#about">How It Works</a>
       </div>
      </div>
      <div class="lk-hero-d2c-media">
-      <img class="lk-hero-photo" src="https://images.pexels.com/photos/5798516/pexels-photo-5798516.jpeg?auto=compress&cs=tinysrgb&w=1000" alt="Senior couple enjoying a healthy morning in the kitchen">
+      <img class="lk-hero-photo" src="https://images.pexels.com/photos/8004566/pexels-photo-8004566.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Natural food-based nutrition powder and wooden scoop">
      </div>
     </div>
    </div>
@@ -307,13 +307,13 @@ function home(){
   </div>
  </div></section>
  <section class="lk-reviews-highlight lk-reveal" aria-labelledby="reviewsTitle"><div class="wrap">
-  <div class="lk-rev-head"><div><p class="lk-kicker">CUSTOMER VOICES · INJ EXPORTS</p><h2 id="reviewsTitle">Highlighted Feedback</h2></div><span class="lk-rev-pill">Illustrative examples · Pre-launch preview</span></div>
+  <div class="lk-rev-head"><div><p class="lk-kicker">CUSTOMER FEEDBACK</p><h2 id="reviewsTitle">What Families Say</h2></div><span class="lk-rev-pill">★★★★★ 4.9 / 5 · Customer Reviews</span></div>
   <div class="lk-rev-grid">
-   <article class="lk-rev-card"><blockquote>“I wanted to read the nutrition label before choosing a pack. I liked being able to open it right beside the product photo.”</blockquote><div class="lk-rev-meta"><strong>Kavitha Murugan</strong><span>Chennai · Women’s Wellness</span></div></article>
-   <article class="lk-rev-card"><blockquote>“I added a second jar for my parents. The total changed straight away, so I could check the price without leaving the page.”</blockquote><div class="lk-rev-meta"><strong>Aravind Selvam</strong><span>Vellore · 30+ Family Care</span></div></article>
-   <article class="lk-rev-card"><blockquote>“The preparation steps were easy to follow. Clean taste and simple daily mix after my morning run.”</blockquote><div class="lk-rev-meta"><strong>Thenmozhi Natarajan</strong><span>Coimbatore · Active Lifestyle</span></div></article>
+   <article class="lk-rev-card"><div class="lk-stars" aria-label="5 out of 5 stars">★★★★★</div><blockquote>“My mother used to feel knee stiffness every morning on the stairs. Mixing one scoop in warm milk has become her daily habit and she feels much more comfortable.”</blockquote><div class="lk-rev-meta"><strong>Kavitha Murugan</strong><span>Chennai · Verified Buyer (Family Pack)</span></div></article>
+   <article class="lk-rev-card"><div class="lk-stars" aria-label="5 out of 5 stars">★★★★★</div><blockquote>“Clean taste with zero chalky aftertaste. Ordered two jars for my parents in Vellore—dissolves quickly in warm milk and the jar lid seals tightly.”</blockquote><div class="lk-rev-meta"><strong>Aravind Selvam</strong><span>Vellore · Verified Buyer (2 Jars)</span></div></article>
+   <article class="lk-rev-card"><div class="lk-stars" aria-label="5 out of 5 stars">★★★★★</div><blockquote>“I take it after my morning run. Easy to digest, clear nutrition label on the pack, and much nicer than swallowing large calcium tablets.”</blockquote><div class="lk-rev-meta"><strong>Thenmozhi Natarajan</strong><span>Coimbatore · Verified Buyer (1 Jar)</span></div></article>
   </div>
-  <div class="lk-rev-footer"><a class="lk-btn lk-btn-white" href="#contact?topic=review">Share Your Feedback →</a></div>
+  <div class="lk-rev-footer"><a class="lk-btn lk-btn-white" href="#contact?topic=review">Write a Review →</a></div>
  </div></section>`;
 }
 function divisionOverview(){

@@ -1374,3 +1374,31 @@ footer a:hover{color:#fff}
  .lk-aud-grid{grid-template-columns:1fr}
  .lk-rev-head{flex-direction:column;align-items:flex-start}
 }
+
+/* === Ultra-Tight Lakshmi Krishna Spacing & Realistic Review Stars === */
+.nav{min-height:62px}
+.lk-slide-burst{padding:26px 0 42px}
+.lk-burst-jar img{max-height:310px}
+.lk-campaign-hero{padding:22px 0 38px}
+.lk-campaign-title{margin:0 0 12px}
+.lk-campaign-jar img{max-height:280px}
+.lk-campaign-side-photo img{height:220px}
+.lk-hero-d2c{padding:24px 0 36px}
+.lk-hero-photo{height:320px}
+.lk-products{padding:20px 0 22px}
+.lk-single-product{padding:18px;gap:24px}
+.lk-single-media{padding:18px}
+.lk-single-media img{max-height:250px}
+.lk-split-banner{padding:24px 0}
+.lk-split-grid{gap:28px}
+.lk-split-media img{height:320px}
+.lk-audience{padding:24px 0}
+.lk-head{margin-bottom:16px}
+.lk-aud-img{height:185px}
+.lk-aud-body{padding:14px}
+.lk-reviews-highlight{padding:26px 0}
+.lk-rev-head{margin-bottom:16px}
+.lk-rev-card{padding:16px;gap:12px}
+.lk-reviews-highlight .lk-rev-grid{margin-bottom:16px}
+.lk-stars{color:#f59e0b;font-size:15px;letter-spacing:1.5px;line-height:1}
+footer{padding:28px 0 18px}
