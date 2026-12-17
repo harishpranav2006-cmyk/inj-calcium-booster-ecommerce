@@ -135,11 +135,8 @@ function setupRetail(){
  const bar=main.querySelector('.quickBuy')
  if(bar){
   const actions=main.querySelector('.retailIntro .btns'),footer=document.querySelector('footer')
-  // The refreshed homepage no longer uses the old sticky retail purchase bar.
-  // Keep the legacy bar limited to the old layout instead of dereferencing a missing element.
-  if(!actions){bar.hidden=true;return}
   function showBar(){
-   bar.hidden=actions.getBoundingClientRect().bottom>0 || !!(footer&&footer.getBoundingClientRect().top<innerHeight)
+   bar.hidden=actions.getBoundingClientRect().bottom>0 || footer?.getBoundingClientRect().top<innerHeight
   }
   window.addEventListener('scroll',showBar,{...options,passive:true})
   window.addEventListener('resize',showBar,options)
@@ -172,61 +169,29 @@ function setupRetail(){
  }
 }
 function home(){
- const pack=product.packs.find(p=>p.enabled&&p.stock)||product.packs[0];
- const categoryCards=divisions.map((d,i)=>`<a class="home-category-card" href="${routeUrl(i===0?'product':'division-'+i)}">
-   <div class="home-category-image"><img src="${divisionMedia[i]}.webp" alt="" loading="lazy"></div>
-   <div class="home-category-copy"><span class="home-card-index">0${i+1} / ${h(d[1])}</span><h3>${h(d[0])}</h3><p>${h(d[2])}</p><span class="home-card-link">Explore <b aria-hidden="true">↗</b></span></div>
-  </a>`).join('');
- return `
- <section class="home-hero">
-  <div class="wrap home-hero-grid">
-   <div class="home-hero-copy">
-    <p class="eyebrow">INJ EXPORTS <span aria-hidden="true">/</span> HEALTH &amp; NUTRITION</p>
-    <p class="home-hero-kicker">A thoughtful start to everyday nutrition.</p>
-    <h1>Meet <span>INJ Calcium Booster</span></h1>
-    <p class="home-hero-description">Explore our food-based nutrition powder, take a closer look at the packaging and find the product information currently available.</p>
-    <div class="home-hero-actions">${btn('Explore the product','product')}${btn('Our story','about','outline')}</div>
-    <p class="home-preview-note"><span></span> Pre-launch preview · Payments and deliveries are not enabled</p>
-   </div>
-   <a class="home-hero-media" href="#product" aria-label="Explore INJ Calcium Booster">
-    <img src="/images/product-light.webp" alt="INJ Calcium Booster product pack preview" fetchpriority="high">
-    <span class="home-media-caption">INJ CALCIUM BOOSTER <b aria-hidden="true">↗</b></span>
-   </a>
-  </div>
- </section>
- <div class="home-category-bar"><div class="wrap"><span>EXPLORE INJ</span><a href="#product">Calcium Booster</a><a href="#divisions">Apparels</a><a href="#divisions">Education</a><a href="#divisions">Leadership</a><a href="#contact">Business enquiries</a></div></div>
- <section class="home-section home-categories" id="our-divisions">
-  <div class="wrap">
-   <div class="home-section-heading"><div><p class="eyebrow">MORE FROM INJ</p><h2>Explore our divisions</h2></div><a href="#divisions" class="home-text-link">View all divisions <span aria-hidden="true">↗</span></a></div>
-   <div class="home-category-grid">${categoryCards}</div>
-  </div>
- </section>
- <section class="home-product-section">
-  <div class="wrap home-product-layout">
-   <div class="home-product-image"><img src="/images/product-studio-light.webp" alt="INJ Calcium Booster packaging preview" loading="lazy"><span>PRODUCT PREVIEW</span></div>
-   <div class="home-product-copy">
-    <p class="eyebrow">THE HEALTH &amp; NUTRITION RANGE</p>
-    <h2>A closer look at<br>Calcium Booster.</h2>
-    <p>One product, with the important details brought together. Explore the pack preview, available pack options and the information that is ready to be shared.</p>
-    <div class="home-product-points"><span>Packaging gallery</span><span>Product information</span><span>Preparation concept</span></div>
-    <div class="home-hero-actions">${btn('View product details','product')}${btn('How it came together','about','outline')}</div>
-    <p class="home-small-note">Product label, nutritional details and serving information remain subject to final verification and approval.</p>
-   </div>
-  </div>
- </section>
- <section class="home-discover-section">
-  <div class="wrap">
-   <div class="home-section-heading"><div><p class="eyebrow">GET TO KNOW US</p><h2>More than a product page.</h2></div><p>Find out what sits behind the product and how to reach the INJ team.</p></div>
-   <div class="home-discover-grid">
-    <a class="home-discover-card" href="#about"><img src="/images/product-dark.webp" alt="INJ Calcium Booster packaging detail" loading="lazy"><div><span>01 / PRODUCT STORY</span><h3>Designed around the everyday.</h3><p>See the packaging concept and the product journey.</p><b>Read the story <span aria-hidden="true">↗</span></b></div></a>
-    <a class="home-discover-card" href="#founder"><img src="/images/founder.webp" alt="Jaisankar S, founder of INJ Exports" loading="lazy"><div><span>02 / OUR FOUNDER</span><h3>The people behind INJ.</h3><p>Learn about the experience and vision behind the group.</p><b>Meet the founder <span aria-hidden="true">↗</span></b></div></a>
-    <a class="home-discover-card home-contact-card" href="#contact"><div class="home-contact-art"><span>INJ</span><small>GLOBAL BUSINESS<br>&amp; DEVELOPMENT GROUP</small></div><div><span>03 / CONTACT</span><h3>Have a question?</h3><p>Send an enquiry to the relevant INJ division.</p><b>Get in touch <span aria-hidden="true">↗</span></b></div></a>
-   </div>
-  </div>
- </section>
- <section class="home-bottom-cta"><div class="wrap"><div><p class="eyebrow">INJ EXPORTS</p><h2>Start with a closer look.</h2><p>Explore Calcium Booster or connect with the team about our wider business.</p></div><div class="home-hero-actions">${btn('Explore Calcium Booster','product','gold')}${btn('Contact INJ','contact','outline')}</div></div></section>
+ const pack=product.packs.find(p=>p.enabled&&p.stock)||product.packs[0]
+ return `<section class="shopHero"><div class="wrap retailGrid">
+ <div class="retailIntro"><p class="eyebrow">INJ Health & Nutrition</p>
+ <h1>INJ Calcium<br><em>Booster</em></h1>
+ <p>A food-based nutrition powder. Take a closer look at the pack and see how the drink comes together.</p>
+ <div class="offerLine"><strong>${pack?money(pack.price):''}</strong> ${h(pack?.name||'')} · Pre-launch price</div>
+ <div class="btns">${buyControl(pack)}${btn('View product','product','outline')}</div>
+ <small>Preview only · No payments or deliveries</small></div>
+ <a class="heroRitual" href="#product" aria-label="View INJ Calcium Booster"><video muted autoplay loop playsinline poster="/images/morning.webp" src="/images/ritual-v2.mp4" aria-label="Illustration of opening the jar, pouring and sipping"></video></a></div></section>
  <aside class="quickBuy" hidden><strong>INJ Calcium Booster</strong><span>${pack?money(pack.price):''}</span>${buyControl(pack)}</aside>
- `;
+ <section class="wrap movement" aria-labelledby="boneTitle">
+  <p class="eyebrow">Calcium &amp; bone health</p><h2 id="boneTitle">Your daily routine</h2><p class="sceneNote">These scenes are illustrative. They do not show actual customer results.</p>
+  <div class="movePair">
+  <figure><img src="/images/movement.webp" loading="lazy" alt="An older man seated with his hands on his knee"><figcaption><h3>Before using INJ Calcium Booster</h3>Check the ingredients and serving instructions on the pack. If knee pain is affecting your walks, ask a healthcare professional about the cause.</figcaption></figure>
+  <figure><img src="/images/movement.webp" loading="lazy" alt="The same man smiling on a morning walk"><figcaption><h3>After using INJ Calcium Booster</h3>Reseal the jar and carry on with your morning. If you enjoy walking, choose a route and pace that feel comfortable for you.</figcaption></figure>
+  </div><small><a href="https://ods.od.nih.gov/factsheets/Calcium-Consumer/">Calcium guide ↗</a></small></section>
+  <section class="section review-divisions-section" id="our-divisions"><div class="wrap"><div class="line-title"><h2>Our divisions</h2></div>${divisionShowcase()}</div></section>
+ <section class="wrap feedback"><p class="eyebrow">INJ Exports</p><h2>Sample feedback</h2><p>These examples use fictional names and comments.</p>
+<div class="voices">
+<figure><blockquote>“I wanted to read the nutrition label before choosing a pack. I liked being able to open it right beside the product photo.”</blockquote><figcaption><b aria-hidden="true">KM</b> Kavitha Murugan</figcaption></figure>
+<figure><blockquote>“I added a second jar for my parents. The total changed straight away, so I could check the price without leaving the page.”</blockquote><figcaption><b aria-hidden="true">AS</b> Aravind Selvam</figcaption></figure>
+<figure><blockquote>“The video made the preparation easy to follow. I’d love to see the steps in Tamil as well.”</blockquote><figcaption><b aria-hidden="true">TN</b> Thenmozhi Natarajan</figcaption></figure>
+</div>${btn('Share feedback','contact?topic=review','outline')}</section>`
 }
 function divisionOverview(){
  return `<section class="wrap directory"><p class="eyebrow">Our divisions</p><h1>A brighter future beyond boundaries</h1>
