@@ -1402,3 +1402,12 @@ footer a:hover{color:#fff}
 .lk-reviews-highlight .lk-rev-grid{margin-bottom:16px}
 .lk-stars{color:#f59e0b;font-size:15px;letter-spacing:1.5px;line-height:1}
 footer{padding:28px 0 18px}
+
+/* === Lakshmi Krishna Full-Width Container & Tight Section Rhythm === */
+.wrap{width:min(1360px,calc(100% - 32px));margin:auto}
+.lk-products{padding:16px 0 18px}
+.lk-split-banner{padding:20px 0}
+.lk-audience{padding:20px 0}
+.lk-aud-grid,.lk-rev-grid{gap:16px}
+.lk-reviews-highlight{padding:22px 0}
+.lk-head,.lk-rev-head{margin-bottom:14px}

@@ -301,7 +301,7 @@ function home(){
     <div class="lk-aud-body"><span class="lk-aud-tag">Women’s Wellness</span><h3>Simple daily nourishment</h3><p>An easy warm-milk or water habit designed to support women’s daily nutrition without chalky tablets.</p></div>
    </article>
    <article class="lk-aud-card">
-    <div class="lk-aud-img"><img src="https://images.pexels.com/photos/15494488/pexels-photo-15494488.jpeg?auto=compress&cs=tinysrgb&w=800" loading="lazy" alt="Athlete jogging outdoors in a sunny park"></div>
+    <div class="lk-aud-img"><img src="https://images.pexels.com/photos/7903820/pexels-photo-7903820.jpeg?auto=compress&cs=tinysrgb&w=800" loading="lazy" alt="Man jogging outdoors in a sunny park"></div>
     <div class="lk-aud-body"><span class="lk-aud-tag">Sports &amp; Athletes</span><h3>Active joint &amp; recovery care</h3><p>Clean, food-based nutrition that pairs naturally with regular training, running, and outdoor movement.</p></div>
    </article>
   </div>
