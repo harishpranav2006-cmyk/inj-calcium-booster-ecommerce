@@ -1343,3 +1343,7 @@ footer a:hover{color:#fff}
  .lk-burst-grid{grid-template-columns:1fr;gap:20px}
  .lk-burst-jar img{max-height:240px}
 }
+
+@keyframes gentleFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+.lk-burst-jar img,.lk-campaign-jar img{animation:gentleFloat 4.2s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce){.lk-burst-jar img,.lk-campaign-jar img{animation:none}}

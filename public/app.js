@@ -243,12 +243,6 @@ function home(){
    <button type="button" id="lkNextSlide" class="lk-slide-arrow" aria-label="Next slide">›</button>
   </div>
  </section>
- <section class="lk-trust-bar" aria-label="Brand highlights"><div class="wrap lk-trust-grid">
-  <div><strong>100% Food-Based</strong><span>Clean daily nutrition formula</span></div>
-  <div><strong>Easy Warm-Milk Mix</strong><span>Dissolves smoothly in seconds</span></div>
-  <div><strong>Resealable Jar</strong><span>Wide-mouth food-grade pack</span></div>
-  <div><strong>Crafted in Vellore</strong><span>INJ Exports · Tamil Nadu</span></div>
- </div></section>
  <section class="lk-products lk-reveal" aria-labelledby="shopBestsellers"><div class="wrap">
   ${cards.length===1?`<div class="lk-single-product">
    <a class="lk-single-media" href="#product">
@@ -256,7 +250,7 @@ function home(){
     <img src="/images/product-studio-light.webp" loading="lazy" alt="${h(cards[0].name)}">
    </a>
    <div class="lk-single-copy">
-    <p class="lk-kicker-dark">SINGLE-PRODUCT FLAGSHIP</p>
+    <p class="lk-kicker-dark">FEATURED PRODUCT</p>
     <h2 id="shopBestsellers">INJ Calcium Booster — ${h(cards[0].name)}</h2>
     <p class="lk-single-desc">Formulated for adults and elders looking for a simple, reliable daily calcium habit without complicated pills or schedules.</p>
     <ul class="lk-single-list">
@@ -267,7 +261,7 @@ function home(){
     <div class="lk-single-price"><strong>${money(cards[0].price)}</strong><span>${cards[0].stock>0?cards[0].stock+' jars available':'Restocking'}</span></div>
     <div class="lk-single-actions">${buyControl(cards[0])}<a class="lk-btn lk-btn-outline" href="#product">Full Nutrition &amp; Gallery</a></div>
    </div>
-  </div>`:`<div class="lk-head"><div><p class="lk-kicker-dark">PACK OPTIONS</p><h2 id="shopBestsellers">INJ Calcium Booster</h2></div><a href="#product">Full Nutrition &amp; Details →</a></div>
+  </div>`:`<div class="lk-head"><div><p class="lk-kicker-dark">FEATURED PRODUCT</p><h2 id="shopBestsellers">INJ Calcium Booster</h2></div><a href="#product">Full Nutrition &amp; Details →</a></div>
   <div class="lk-prod-grid" style="grid-template-columns:repeat(${Math.min(cards.length,3)},1fr)">${cards.map((p,i)=>`<article class="lk-prod-card">
    <a class="lk-prod-media" href="#product">
     <span class="lk-badge">${p.stock>0?'PRE-LAUNCH':'OUT OF STOCK'}</span>
@@ -281,6 +275,20 @@ function home(){
    </div>
   </article>`).join('')}</div>`}
  </div></section>
+ <section class="lk-split-banner lk-reveal" aria-labelledby="whyUseTitle"><div class="wrap lk-split-grid">
+  <div class="lk-split-media"><img src="https://images.pexels.com/photos/11459334/pexels-photo-11459334.jpeg?auto=compress&cs=tinysrgb&w=900" loading="lazy" alt="Grandfather and grandson sharing a healthy morning meal"></div>
+  <div class="lk-split-copy">
+   <p class="lk-kicker-dark">WHY WE USE THIS PRODUCT</p>
+   <h2 id="whyUseTitle">Why families choose INJ Calcium Booster every day</h2>
+   <p class="lk-split-lead">Busy schedules and aging joints make it easy to miss daily calcium. One scoop in warm milk or water turns daily bone care into an effortless habit.</p>
+   <ol class="lk-steps">
+    <li><strong>Everyday Bone &amp; Joint Support:</strong> Helps fill daily calcium gaps with a food-based nutrition formula.</li>
+    <li><strong>Gentle &amp; Easy to Mix:</strong> Stir smoothly into warm milk or water without heavy chalky aftertaste.</li>
+    <li><strong>Made for Parents &amp; Elders:</strong> Wide-mouth resealable jar with clear serving guidance on the label.</li>
+   </ol>
+   <div class="lk-split-actions"><a class="lk-btn lk-btn-black" href="#product">Shop Now</a><a class="lk-link-inline" href="https://ods.od.nih.gov/factsheets/Calcium-Consumer/" target="_blank" rel="noopener">NIH Calcium Guide ↗</a></div>
+  </div>
+ </div></section>
  <section class="lk-collections lk-reveal" aria-label="Explore INJ Exports divisions"><div class="wrap">
   <div class="lk-head"><div><p class="lk-kicker-dark">INJ EXPORTS GROUP</p><h2>Our Four Divisions</h2></div><a href="#divisions">View All →</a></div>
   <div class="lk-col-grid">${divisions.map((d,i)=>`<a class="lk-col-card" href="${routeUrl(i===0?'product':'division-'+i)}">
@@ -288,20 +296,6 @@ function home(){
    <span>${h(d[0])}</span>
    <small>${h(d[1])}</small>
   </a>`).join('')}</div>
- </div></section>
- <section class="lk-split-banner lk-reveal" aria-labelledby="boneTitle"><div class="wrap lk-split-grid">
-  <div class="lk-split-media"><img src="https://images.pexels.com/photos/11459334/pexels-photo-11459334.jpeg?auto=compress&cs=tinysrgb&w=900" loading="lazy" alt="Grandfather and grandson sharing a healthy morning meal"></div>
-  <div class="lk-split-copy">
-   <p class="lk-kicker-dark">DAILY ROUTINE &amp; BONE CARE</p>
-   <h2 id="boneTitle">Simple daily nutrition for parents and families</h2>
-   <p class="lk-split-lead">A straightforward morning habit: check the ingredients on the pack, stir one serving into warm milk or water, and reseal the wide-mouth jar.</p>
-   <ol class="lk-steps">
-    <li><strong>Check the label:</strong> Review the ingredients and serving guidance before your first scoop.</li>
-    <li><strong>Mix smoothly:</strong> Stir into warm milk or water as part of your morning or evening routine.</li>
-    <li><strong>Reseal &amp; stay active:</strong> Keep the jar tightly closed and pair with comfortable daily walks.</li>
-   </ol>
-   <div class="lk-split-actions"><a class="lk-btn lk-btn-black" href="#product">Shop Now</a><a class="lk-link-inline" href="https://ods.od.nih.gov/factsheets/Calcium-Consumer/" target="_blank" rel="noopener">NIH Calcium Guide ↗</a></div>
-  </div>
  </div></section>
  <section class="lk-reviews lk-reveal" aria-labelledby="reviewsTitle"><div class="wrap">
   <div class="lk-head"><div><p class="lk-kicker-dark">INJ EXPORTS</p><h2 id="reviewsTitle">Sample feedback</h2></div><span class="lk-rating-summary">Illustrative examples · Pre-launch preview</span></div>
