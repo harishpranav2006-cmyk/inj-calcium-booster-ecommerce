@@ -1,7 +1,6 @@
 "use client";
 
 import { FormEvent, useEffect, useMemo, useState } from "react";
-import gsap from "gsap";
 
 type Pack = { key: string; name: string; price: number; stock: number; enabled: number };
 type ProductState = {
@@ -105,16 +104,6 @@ export function HomePage() {
       });
     return () => { active = false; };
   }, []);
-
-  useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const tween = gsap.fromTo(
-      ".hero-copy > *",
-      { y: 9, autoAlpha: 0 },
-      { y: 0, autoAlpha: 1, duration: 0.42, stagger: 0.055, ease: "power2.out", clearProps: "all" }
-    );
-    return () => tween.kill();
-  }, [heroSlide]);
 
   async function addToBag(packKey = selectedPack?.key || "base") {
     const pack = availablePacks.find((item) => item.key === packKey);
