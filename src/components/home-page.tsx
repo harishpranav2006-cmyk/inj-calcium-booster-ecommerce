@@ -94,6 +94,12 @@ export function HomePage() {
       const existing = next.find((item) => item.key === "base");
       const nextQuantity = (existing?.qty || 0) + 1;
       if (nextQuantity > 20) throw new Error("The maximum quantity per order is 20.");
+      if (productState !== "ready" || !product || product.enabled !== 1) {
+        throw new Error("Product availability is not confirmed yet.");
+      }
+      if (nextQuantity > (product.stock ?? 0)) {
+        throw new Error("The available stock has been reached.");
+      }
 
       if (account.user) {
         if (existing) existing.qty = nextQuantity;
@@ -233,7 +239,7 @@ export function HomePage() {
                 <div><strong>{productState === "ready" && product?.gateway ? "Order options available" : "Pre-launch preview"}</strong><small>{productState === "unavailable" ? "Live product data could not be loaded." : "Final price, label and fulfilment details are subject to approval."}</small></div>
               </div>
               <div className="product-actions">
-                <button type="button" className="button button-dark" onClick={addToBag} disabled={bagState === "adding"}>{bagState === "adding" ? "Adding…" : "Add to bag"} <span aria-hidden="true">→</span></button>
+                <button type="button" className="button button-dark" onClick={addToBag} disabled={bagState === "adding" || productState !== "ready" || !product || product.enabled !== 1 || (product.stock ?? 0) < 1}>{bagState === "adding" ? "Adding…" : "Add to bag"} <span aria-hidden="true">→</span></button>
                 <a href="/products/inj-calcium-booster" className="button button-outline">View product details</a>
                 <a href="/contact?topic=product" className="text-link">Ask the INJ team <span aria-hidden="true">↗</span></a>
               </div>

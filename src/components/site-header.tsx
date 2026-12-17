@@ -109,6 +109,7 @@ export function SiteHeader() {
             <a id="customerOrdersNav" href="/account/orders" hidden>My Orders</a>
             <a href="/" data-hard-nav="true">Home</a>
             <a href="/products/inj-calcium-booster">Product</a>
+            <a href="/divisions">Our Divisions</a>
             <a href="/about">About</a>
             <a href="/faq">FAQ</a>
             <a href="/contact">Contact</a>
