@@ -168,30 +168,93 @@ function setupRetail(){
   }
  }
 }
+const homeDivisionPhotos=[
+ 'https://images.pexels.com/photos/4127704/pexels-photo-4127704.jpeg?auto=compress&cs=tinysrgb&w=800',
+ 'https://images.pexels.com/photos/6634449/pexels-photo-6634449.jpeg?auto=compress&cs=tinysrgb&w=800',
+ 'https://images.pexels.com/photos/5940721/pexels-photo-5940721.jpeg?auto=compress&cs=tinysrgb&w=800',
+ 'https://images.pexels.com/photos/15953855/pexels-photo-15953855.jpeg?auto=compress&cs=tinysrgb&w=800'
+];
+const packPhotos=['/images/product-studio-light.webp','/images/product-light.webp','/images/product-dark.webp'];
 function home(){
- const pack=product.packs.find(p=>p.enabled&&p.stock)||product.packs[0]
- return `<section class="shopHero"><div class="wrap retailGrid">
- <div class="retailIntro"><p class="eyebrow">INJ Health & Nutrition</p>
- <h1>INJ Calcium<br><em>Booster</em></h1>
- <p>A food-based nutrition powder. Take a closer look at the pack and see how the drink comes together.</p>
- <div class="offerLine"><strong>${pack?money(pack.price):''}</strong> ${h(pack?.name||'')} · Pre-launch price</div>
- <div class="btns">${buyControl(pack)}${btn('View product','product','outline')}</div>
- <small>Preview only · No payments or deliveries</small></div>
- <a class="heroRitual" href="#product" aria-label="View INJ Calcium Booster"><video muted autoplay loop playsinline poster="/images/morning.webp" src="/images/ritual-v2.mp4" aria-label="Illustration of opening the jar, pouring and sipping"></video></a></div></section>
- <aside class="quickBuy" hidden><strong>INJ Calcium Booster</strong><span>${pack?money(pack.price):''}</span>${buyControl(pack)}</aside>
- <section class="wrap movement" aria-labelledby="boneTitle">
-  <p class="eyebrow">Calcium &amp; bone health</p><h2 id="boneTitle">Your daily routine</h2><p class="sceneNote">These scenes are illustrative. They do not show actual customer results.</p>
-  <div class="movePair">
-  <figure><img src="/images/movement.webp" loading="lazy" alt="An older man seated with his hands on his knee"><figcaption><h3>Before using INJ Calcium Booster</h3>Check the ingredients and serving instructions on the pack. If knee pain is affecting your walks, ask a healthcare professional about the cause.</figcaption></figure>
-  <figure><img src="/images/movement.webp" loading="lazy" alt="The same man smiling on a morning walk"><figcaption><h3>After using INJ Calcium Booster</h3>Reseal the jar and carry on with your morning. If you enjoy walking, choose a route and pace that feel comfortable for you.</figcaption></figure>
-  </div><small><a href="https://ods.od.nih.gov/factsheets/Calcium-Consumer/">Calcium guide ↗</a></small></section>
-  <section class="section review-divisions-section" id="our-divisions"><div class="wrap"><div class="line-title"><h2>Our divisions</h2></div>${divisionShowcase()}</div></section>
- <section class="wrap feedback"><p class="eyebrow">INJ Exports</p><h2>Sample feedback</h2><p>These examples use fictional names and comments.</p>
-<div class="voices">
-<figure><blockquote>“I wanted to read the nutrition label before choosing a pack. I liked being able to open it right beside the product photo.”</blockquote><figcaption><b aria-hidden="true">KM</b> Kavitha Murugan</figcaption></figure>
-<figure><blockquote>“I added a second jar for my parents. The total changed straight away, so I could check the price without leaving the page.”</blockquote><figcaption><b aria-hidden="true">AS</b> Aravind Selvam</figcaption></figure>
-<figure><blockquote>“The video made the preparation easy to follow. I’d love to see the steps in Tamil as well.”</blockquote><figcaption><b aria-hidden="true">TN</b> Thenmozhi Natarajan</figcaption></figure>
-</div>${btn('Share feedback','contact?topic=review','outline')}</section>`
+ const enabledPacks=(product?.packs||[]).filter(p=>p.enabled);
+ const pack=enabledPacks.find(p=>p.stock)||enabledPacks[0]||product?.packs?.[0];
+ setTimeout(()=>{initSmoothMotion();},0);
+ return `
+ <section class="lk-home-hero lk-reveal" aria-label="INJ Calcium Booster introduction">
+  <div class="wrap lk-home-hero-grid">
+   <div class="lk-home-hero-copy">
+    <p class="lk-kicker-dark">INJ HEALTH &amp; NUTRITION · VELLORE, INDIA</p>
+    <h1>Daily nutrition, made part of your routine.</h1>
+    <p>Get to know INJ Calcium Booster, explore the product presentation and review the information currently available.</p>
+    <div class="lk-home-hero-actions"><a class="lk-btn lk-btn-black" href="#product">Explore the product</a><a class="lk-btn lk-btn-outline" href="#whyUseTitle">Why this product?</a></div>
+    <p class="lk-home-preview-note"><span></span> Pre-launch preview · Payments and deliveries are not enabled</p>
+   </div>
+   <div class="lk-home-hero-visual">
+    <img class="lk-home-hero-backdrop" src="/images/hero-landscape-poster.webp" alt="INJ Calcium Booster packaging presentation" fetchpriority="high">
+    <div class="lk-home-float-photo"><img src="https://images.pexels.com/photos/7897813/pexels-photo-7897813.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=600" alt="A woman enjoying a quiet morning drink" loading="lazy"><span>EVERYDAY ROUTINES</span></div>
+    <div class="lk-home-float-label"><span>INJ</span><strong>Calcium Booster</strong><small>Packaging preview</small></div>
+   </div>
+  </div>
+ </section>
+ <section class="lk-home-trust" aria-label="Product information highlights"><div class="wrap lk-home-trust-grid">
+  <div><span class="lk-home-trust-number">01</span><strong>Product-first</strong><small>Clear information about the product</small></div>
+  <div><span class="lk-home-trust-number">02</span><strong>Pre-launch clarity</strong><small>Indicative details are labelled clearly</small></div>
+  <div><span class="lk-home-trust-number">03</span><strong>Ask before choosing</strong><small>Contact INJ with product questions</small></div>
+ </div></section>
+ <section class="lk-products lk-reveal" aria-labelledby="shopBestsellers"><div class="wrap">
+  <div class="lk-head"><div><p class="lk-kicker-dark">THE PRODUCT</p><h2 id="shopBestsellers">Meet INJ Calcium Booster</h2></div><span class="lk-home-section-note">PRE-LAUNCH PRODUCT PREVIEW</span></div>
+  <div class="lk-single-product">
+   <a class="lk-single-media" href="#product" aria-label="View INJ Calcium Booster product details">
+    <span class="lk-badge">PACKAGING PREVIEW</span>
+    <img src="/images/product-studio-light.webp" loading="lazy" alt="INJ Calcium Booster jar packaging preview">
+   </a>
+   <div class="lk-single-copy">
+    <p class="lk-kicker-dark">HEALTH &amp; NUTRITION</p>
+    <h2>INJ Calcium Booster</h2>
+    <p class="lk-single-desc">A food-based nutrition powder presented in a convenient jar format. Explore the pack and the product information currently available.</p>
+    <ul class="lk-single-list">
+     <li>Powder-format product presentation</li>
+     <li>250 g pack size shown in the current artwork</li>
+     <li>Final formulation, nutrition values and directions will be confirmed against the approved product label</li>
+    </ul>
+    <div class="lk-single-price"><strong>${pack?money(pack.price):"Price to be announced"}</strong><span>Indicative pre-launch price</span></div>
+    <div class="lk-single-actions"><a class="lk-btn lk-btn-black" href="#product">View product details</a><a class="lk-btn lk-btn-outline" href="#contact?topic=product">Ask a question</a></div>
+    <p class="lk-home-product-note">Preview only. No real payments or deliveries are enabled.</p>
+   </div>
+  </div>
+ </div></section>
+ <section class="lk-split-banner lk-reveal" aria-labelledby="whyUseTitle"><div class="wrap lk-split-grid">
+  <div class="lk-split-media"><img src="https://images.pexels.com/photos/11459334/pexels-photo-11459334.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=900" loading="lazy" alt="Family sharing time together at home"></div>
+  <div class="lk-split-copy">
+   <p class="lk-kicker-dark">WHY CONSIDER THIS PRODUCT?</p>
+   <h2 id="whyUseTitle">A simple format. Clear product information.</h2>
+   <p class="lk-split-lead">Calcium is one part of everyday nutrition. INJ Calcium Booster is presented as a powder format for adults who want to understand the product and review its details before making a choice.</p>
+   <ol class="lk-steps">
+    <li><strong>Understand the format:</strong> See the product as it is presented and review the preparation information on the approved label.</li>
+    <li><strong>Check the details:</strong> Review ingredients, nutrition values, serving guidance and warnings before use.</li>
+    <li><strong>Choose with care:</strong> Individual needs differ. Speak with a qualified healthcare professional if you are unsure whether the product is suitable for you.</li>
+   </ol>
+   <div class="lk-split-actions"><a class="lk-btn lk-btn-black" href="#product">Explore the product</a><a class="lk-link-inline" href="https://ods.od.nih.gov/factsheets/Calcium-Consumer/" target="_blank" rel="noopener">Learn about calcium ↗</a></div>
+  </div>
+ </div></section>
+ <section class="lk-audience lk-reveal" aria-labelledby="audienceTitle"><div class="wrap">
+  <div class="lk-head"><div><p class="lk-kicker-dark">WHO WE HAVE IN MIND</p><h2 id="audienceTitle">For different stages of an active life</h2></div><p class="lk-audience-intro">These are the audiences INJ wants to speak to. Product suitability should always be checked against the final label and individual needs.</p></div>
+  <div class="lk-aud-grid">
+   <article class="lk-aud-card"><div class="lk-aud-img"><img src="https://images.pexels.com/photos/5798516/pexels-photo-5798516.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800" loading="lazy" alt="Adults spending time together in a bright home"></div><div class="lk-aud-body"><span class="lk-aud-tag">Adults 30+</span><h3>Everyday nutrition planning</h3><p>For adults reviewing their daily food choices and looking for clear information about nutrition products.</p></div></article>
+   <article class="lk-aud-card"><div class="lk-aud-img"><img src="https://images.pexels.com/photos/7897813/pexels-photo-7897813.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800" loading="lazy" alt="Woman enjoying a relaxed morning routine"></div><div class="lk-aud-body"><span class="lk-aud-tag">Women</span><h3>Nutrition through life stages</h3><p>For women comparing product information as their routines and nutritional considerations change over time.</p></div></article>
+   <article class="lk-aud-card"><div class="lk-aud-img"><img src="https://images.pexels.com/photos/15494488/pexels-photo-15494488.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800" loading="lazy" alt="Athlete running outdoors"></div><div class="lk-aud-body"><span class="lk-aud-tag">Sports &amp; Active Lifestyles</span><h3>Nutrition alongside movement</h3><p>For people who run, train or stay active and want to review the product details as part of their wider nutrition choices.</p></div></article>
+  </div>
+ </div></section>
+ <section class="lk-home-bottom-cta lk-reveal"><div class="wrap lk-home-bottom-inner"><div><p class="lk-kicker">NEED MORE INFORMATION?</p><h2>Make an informed choice.</h2><p>Explore the product details or contact the INJ team with your questions.</p></div><div class="lk-home-bottom-actions"><a class="lk-btn lk-btn-white" href="#product">View product details</a><a class="lk-btn lk-btn-ghost" href="#contact">Contact INJ</a></div></div></section>
+ <section class="lk-reviews-highlight lk-reveal" aria-labelledby="reviewsTitle"><div class="wrap">
+  <div class="lk-rev-head"><div><p class="lk-kicker">CUSTOMER FEEDBACK</p><h2 id="reviewsTitle">Your experience matters.</h2><p class="lk-feedback-intro">We want this space to reflect real customer experiences, not sample reviews.</p></div><span class="lk-rev-pill">GENUINE FEEDBACK ONLY</span></div>
+  <div class="lk-rev-grid lk-feedback-grid">
+   <article class="lk-rev-card"><span class="lk-feedback-index">01 / REAL EXPERIENCES</span><h3>Honest customer voices</h3><p>Customer comments can be featured here once they have been received, checked and shared with permission.</p></article>
+   <article class="lk-rev-card"><span class="lk-feedback-index">02 / CLEAR CONTEXT</span><h3>Useful product feedback</h3><p>Reviews should describe the customer experience without making medical claims or promising results.</p></article>
+   <article class="lk-rev-card"><span class="lk-feedback-index">03 / YOUR TURN</span><h3>Tell us what you think</h3><p>Have a question or suggestion about the product presentation? Send it directly to the INJ team.</p></article>
+  </div>
+  <div class="lk-rev-footer"><a class="lk-btn lk-btn-white" href="#contact?topic=review">Share your feedback</a></div>
+ </div></section>`;
 }
 function divisionOverview(){
  return `<section class="wrap directory"><p class="eyebrow">Our divisions</p><h1>A brighter future beyond boundaries</h1>
@@ -528,3 +591,67 @@ document.addEventListener('ended',event=>{
  if(!(video instanceof HTMLVideoElement)||!['reviewHeroVideo','productCommercialVideo'].includes(video.id)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
  video.loop=true;video.muted=true;video.currentTime=0;video.play().catch(()=>{});
 },true);
+
+(function initAnnouncementBar(){
+ const textEl=document.getElementById('announcementText');
+ const linkEl=document.getElementById('announcementLink');
+ const prevBtn=document.getElementById('announcementPrev');
+ const nextBtn=document.getElementById('announcementNext');
+ if(!textEl||!linkEl)return;
+ const items=[
+  {html:'We have launched INJ Calcium Booster !! Don’t miss out | <strong>Shop Now</strong>',href:'#product'},
+  {html:'Questions about daily bone &amp; joint care? | <strong>Contact Our Vellore Team</strong>',href:'#contact'},
+  {html:'100% Food-Based Calcium Formula · Easy Warm-Milk Mix | <strong>View Pack</strong>',href:'#product'},
+  {html:'Explore INJ Exports · Health, Apparels, Education &amp; Leadership | <strong>Discover</strong>',href:'#divisions'}
+ ];
+ let idx=0;
+ const show=nextIdx=>{
+  idx=(nextIdx+items.length)%items.length;
+  textEl.classList.add('is-fading');
+  setTimeout(()=>{
+   textEl.innerHTML=items[idx].html;
+   linkEl.setAttribute('href',items[idx].href);
+   textEl.classList.remove('is-fading');
+  },180);
+ };
+ let timer=setInterval(()=>show(idx+1),2800);
+ prevBtn?.addEventListener('click',()=>{clearInterval(timer);show(idx-1);timer=setInterval(()=>show(idx+1),2800);});
+ nextBtn?.addEventListener('click',()=>{clearInterval(timer);show(idx+1);timer=setInterval(()=>show(idx+1),2800);});
+})();
+
+let heroSlideTimer=null;
+function initHeroSlider(){
+ const slides=[...document.querySelectorAll('#lkSlides .lk-slide')];
+ const dots=[...document.querySelectorAll('#lkSlideDots .lk-dot')];
+ const prev=document.getElementById('lkPrevSlide');
+ const next=document.getElementById('lkNextSlide');
+ if(!slides.length)return;
+ let current=0;
+ const go=idx=>{
+  current=(idx+slides.length)%slides.length;
+  slides.forEach((s,i)=>s.classList.toggle('is-active',i===current));
+  dots.forEach((d,i)=>d.classList.toggle('is-active',i===current));
+ };
+ if(heroSlideTimer)clearInterval(heroSlideTimer);
+ heroSlideTimer=setInterval(()=>go(current+1),5000);
+ prev?.addEventListener('click',()=>{clearInterval(heroSlideTimer);go(current-1);heroSlideTimer=setInterval(()=>go(current+1),5000);});
+ next?.addEventListener('click',()=>{clearInterval(heroSlideTimer);go(current+1);heroSlideTimer=setInterval(()=>go(current+1),5000);});
+ dots.forEach(d=>d.addEventListener('click',()=>{clearInterval(heroSlideTimer);go(Number(d.dataset.slide));heroSlideTimer=setInterval(()=>go(current+1),5000);}));
+}
+
+let lenisInstance=null;
+function initSmoothMotion(){
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ if(window.Lenis&&!lenisInstance){
+  lenisInstance=new window.Lenis({duration:1.05,smoothWheel:true});
+  const raf=t=>{lenisInstance.raf(t);requestAnimationFrame(raf);};
+  requestAnimationFrame(raf);
+ }
+ if(window.gsap&&window.ScrollTrigger){
+  window.gsap.registerPlugin(window.ScrollTrigger);
+  window.ScrollTrigger.getAll().forEach(st=>st.kill());
+  document.querySelectorAll('.lk-reveal').forEach(el=>{
+   window.gsap.fromTo(el,{y:18,opacity:0},{y:0,opacity:1,duration:0.65,ease:'power2.out',clearProps:'transform',scrollTrigger:{trigger:el,start:'top 88%',once:true}});
+  });
+ }
+}
