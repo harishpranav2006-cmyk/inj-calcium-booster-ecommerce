@@ -1347,3 +1347,30 @@ footer a:hover{color:#fff}
 @keyframes gentleFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
 .lk-burst-jar img,.lk-campaign-jar img{animation:gentleFloat 4.2s ease-in-out infinite}
 @media(prefers-reduced-motion:reduce){.lk-burst-jar img,.lk-campaign-jar img{animation:none}}
+
+/* === Tightened Spacing, Target Customers (30+, Women, Sports) & Highlighted Feedback === */
+.lk-products{padding:28px 0 32px}
+.lk-split-banner{padding:34px 0}
+.lk-audience{background:#fff;padding:34px 0}
+.lk-aud-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.lk-aud-card{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#f7f8f2;display:flex;flex-direction:column;transition:transform .2s ease,box-shadow .2s ease}
+.lk-aud-card:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+.lk-aud-img{height:210px;overflow:hidden;background:#dceedb}
+.lk-aud-img img{width:100%;height:100%;object-fit:cover;display:block}
+.lk-aud-body{padding:18px}
+.lk-aud-tag{display:inline-block;background:#1f5a3d;color:#fff;font-size:11px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;padding:4px 10px;border-radius:4px;margin-bottom:8px}
+.lk-aud-body h3{font-size:18px;font-weight:700;color:#123b2a;margin:0 0 6px}
+.lk-aud-body p{font-size:14px;line-height:1.55;color:#53645a;margin:0}
+
+/* Highlighted Feedback Band */
+.lk-reviews-highlight{background:#123b2a;padding:38px 0;color:#fff}
+.lk-rev-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:22px}
+.lk-rev-head h2{color:#fff;font-size:clamp(24px,2.8vw,32px);font-weight:700;margin:0}
+.lk-rev-pill{background:rgba(220,238,219,.16);border:1px solid rgba(220,238,219,.35);color:#dceedb;font-size:12.5px;font-weight:600;padding:6px 12px;border-radius:4px}
+.lk-reviews-highlight .lk-rev-card{border:0;border-top:4px solid #5d9b62;box-shadow:0 12px 28px rgba(0,0,0,.18)}
+.lk-reviews-highlight .lk-rev-grid{margin-bottom:22px}
+
+@media(max-width:900px){
+ .lk-aud-grid{grid-template-columns:1fr}
+ .lk-rev-head{flex-direction:column;align-items:flex-start}
+}

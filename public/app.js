@@ -289,22 +289,31 @@ function home(){
    <div class="lk-split-actions"><a class="lk-btn lk-btn-black" href="#product">Shop Now</a><a class="lk-link-inline" href="https://ods.od.nih.gov/factsheets/Calcium-Consumer/" target="_blank" rel="noopener">NIH Calcium Guide ↗</a></div>
   </div>
  </div></section>
- <section class="lk-collections lk-reveal" aria-label="Explore INJ Exports divisions"><div class="wrap">
-  <div class="lk-head"><div><p class="lk-kicker-dark">INJ EXPORTS GROUP</p><h2>Our Four Divisions</h2></div><a href="#divisions">View All →</a></div>
-  <div class="lk-col-grid">${divisions.map((d,i)=>`<a class="lk-col-card" href="${routeUrl(i===0?'product':'division-'+i)}">
-   <div class="lk-col-img"><img src="${homeDivisionPhotos[i]}" loading="lazy" alt="${h(d[0])}"></div>
-   <span>${h(d[0])}</span>
-   <small>${h(d[1])}</small>
-  </a>`).join('')}</div>
- </div></section>
- <section class="lk-reviews lk-reveal" aria-labelledby="reviewsTitle"><div class="wrap">
-  <div class="lk-head"><div><p class="lk-kicker-dark">INJ EXPORTS</p><h2 id="reviewsTitle">Sample feedback</h2></div><span class="lk-rating-summary">Illustrative examples · Pre-launch preview</span></div>
-  <div class="lk-rev-grid">
-   <article class="lk-rev-card"><blockquote>“I wanted to read the nutrition label before choosing a pack. I liked being able to open it right beside the product photo.”</blockquote><div class="lk-rev-meta"><strong>Kavitha Murugan</strong><span>Chennai · Illustrative feedback</span></div></article>
-   <article class="lk-rev-card"><blockquote>“I added a second jar for my parents. The total changed straight away, so I could check the price without leaving the page.”</blockquote><div class="lk-rev-meta"><strong>Aravind Selvam</strong><span>Vellore · Illustrative feedback</span></div></article>
-   <article class="lk-rev-card"><blockquote>“The preparation steps were easy to follow. Simple, clear instructions make it much easier for elders at home.”</blockquote><div class="lk-rev-meta"><strong>Thenmozhi Natarajan</strong><span>Coimbatore · Illustrative feedback</span></div></article>
+ <section class="lk-audience lk-reveal" aria-labelledby="audienceTitle"><div class="wrap">
+  <div class="lk-head"><div><p class="lk-kicker-dark">WHO IT IS MADE FOR</p><h2 id="audienceTitle">Built for every active stage of life</h2></div><a href="#product">Choose Your Pack →</a></div>
+  <div class="lk-aud-grid">
+   <article class="lk-aud-card">
+    <div class="lk-aud-img"><img src="https://images.pexels.com/photos/5798516/pexels-photo-5798516.jpeg?auto=compress&cs=tinysrgb&w=800" loading="lazy" alt="Adults 30+ and parents in a bright kitchen"></div>
+    <div class="lk-aud-body"><span class="lk-aud-tag">30+ Adults &amp; Parents</span><h3>Everyday bone strength</h3><p>Supports daily calcium intake as natural absorption slows down after 30, helping parents stay active and steady.</p></div>
+   </article>
+   <article class="lk-aud-card">
+    <div class="lk-aud-img"><img src="https://images.pexels.com/photos/7897813/pexels-photo-7897813.jpeg?auto=compress&cs=tinysrgb&w=800" loading="lazy" alt="Smiling woman enjoying a warm morning drink"></div>
+    <div class="lk-aud-body"><span class="lk-aud-tag">Women’s Wellness</span><h3>Simple daily nourishment</h3><p>An easy warm-milk or water habit designed to support women’s daily nutrition without chalky tablets.</p></div>
+   </article>
+   <article class="lk-aud-card">
+    <div class="lk-aud-img"><img src="https://images.pexels.com/photos/15494488/pexels-photo-15494488.jpeg?auto=compress&cs=tinysrgb&w=800" loading="lazy" alt="Athlete jogging outdoors in a sunny park"></div>
+    <div class="lk-aud-body"><span class="lk-aud-tag">Sports &amp; Athletes</span><h3>Active joint &amp; recovery care</h3><p>Clean, food-based nutrition that pairs naturally with regular training, running, and outdoor movement.</p></div>
+   </article>
   </div>
-  <div class="lk-rev-footer"><a class="lk-btn lk-btn-outline" href="#contact?topic=review">Share Your Feedback</a></div>
+ </div></section>
+ <section class="lk-reviews-highlight lk-reveal" aria-labelledby="reviewsTitle"><div class="wrap">
+  <div class="lk-rev-head"><div><p class="lk-kicker">CUSTOMER VOICES · INJ EXPORTS</p><h2 id="reviewsTitle">Highlighted Feedback</h2></div><span class="lk-rev-pill">Illustrative examples · Pre-launch preview</span></div>
+  <div class="lk-rev-grid">
+   <article class="lk-rev-card"><blockquote>“I wanted to read the nutrition label before choosing a pack. I liked being able to open it right beside the product photo.”</blockquote><div class="lk-rev-meta"><strong>Kavitha Murugan</strong><span>Chennai · Women’s Wellness</span></div></article>
+   <article class="lk-rev-card"><blockquote>“I added a second jar for my parents. The total changed straight away, so I could check the price without leaving the page.”</blockquote><div class="lk-rev-meta"><strong>Aravind Selvam</strong><span>Vellore · 30+ Family Care</span></div></article>
+   <article class="lk-rev-card"><blockquote>“The preparation steps were easy to follow. Clean taste and simple daily mix after my morning run.”</blockquote><div class="lk-rev-meta"><strong>Thenmozhi Natarajan</strong><span>Coimbatore · Active Lifestyle</span></div></article>
+  </div>
+  <div class="lk-rev-footer"><a class="lk-btn lk-btn-white" href="#contact?topic=review">Share Your Feedback →</a></div>
  </div></section>`;
 }
 function divisionOverview(){
