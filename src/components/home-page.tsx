@@ -1,39 +1,104 @@
 "use client";
 
-import { FormEvent, useEffect, useRef, useState } from "react";
+import { FormEvent, useEffect, useMemo, useState } from "react";
 import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import Lenis from "lenis";
 
+type Pack = { key: string; name: string; price: number; stock: number; enabled: number };
 type ProductState = {
-  name?: string;
-  preview?: boolean;
-  gateway?: boolean;
-  enabled?: number;
-  stock?: number;
-  packs?: { key: string; name: string; price: number; stock: number; enabled: number }[];
+  name?: string; price?: number; stock?: number; enabled?: number;
+  preview?: boolean; gateway?: boolean; packs?: Pack[];
 };
 
+const heroSlides = [
+  {
+    image: "/images/hero-commercial-4k-poster.webp",
+    alt: "INJ Calcium Booster product presentation",
+    eyebrow: "INJ HEALTH & NUTRITION",
+    title: "A thoughtful addition to your everyday routine.",
+    description: "Meet INJ Calcium Booster. Explore the product, review the available information and choose with confidence.",
+    primary: "Explore the product",
+    secondary: "Know more"
+  },
+  {
+    image: "https://images.pexels.com/photos/11459334/pexels-photo-11459334.jpeg?auto=compress&cs=tinysrgb&w=1800",
+    alt: "Family enjoying time together at home",
+    eyebrow: "EVERYDAY WELLNESS",
+    title: "Good choices start with clear information.",
+    description: "Get to know INJ Calcium Booster, understand the product details and stay updated on launch availability.",
+    primary: "Discover INJ",
+    secondary: "Product details"
+  }
+];
+
+const categories = [
+  {
+    title: "Daily nutrition",
+    description: "Explore the product information",
+    image: "https://images.pexels.com/photos/6803754/pexels-photo-6803754.jpeg?auto=compress&cs=tinysrgb&w=800",
+    alt: "Milk and nuts arranged on a table",
+    href: "#product"
+  },
+  {
+    title: "Active living",
+    description: "Nutrition alongside movement",
+    image: "https://images.pexels.com/photos/8939956/pexels-photo-8939956.jpeg?auto=compress&cs=tinysrgb&w=800",
+    alt: "Senior couple doing yoga outdoors",
+    href: "#product-info"
+  },
+  {
+    title: "Women & wellness",
+    description: "Read the product information",
+    image: "https://images.pexels.com/photos/7897813/pexels-photo-7897813.jpeg?auto=compress&cs=tinysrgb&w=800",
+    alt: "Woman enjoying a calm morning routine",
+    href: "#product-info"
+  },
+  {
+    title: "Family wellness",
+    description: "Make an informed choice",
+    image: "https://images.pexels.com/photos/5798516/pexels-photo-5798516.jpeg?auto=compress&cs=tinysrgb&w=800",
+    alt: "Family spending time together",
+    href: "#faqs"
+  }
+];
+
+function formatPrice(value?: number) {
+  if (typeof value !== "number" || !Number.isFinite(value) || value <= 0) return "Price to be confirmed";
+  return new Intl.NumberFormat("en-IN", {
+    style: "currency",
+    currency: "INR",
+    maximumFractionDigits: 0
+  }).format(value / 100);
+}
+
 export function HomePage() {
-  const rootRef = useRef<HTMLElement>(null);
   const [product, setProduct] = useState<ProductState | null>(null);
   const [productState, setProductState] = useState<"loading" | "ready" | "unavailable">("loading");
-  const [feedbackState, setFeedbackState] = useState<"idle" | "sending" | "sent" | "error">("idle");
-  const [feedbackMessage, setFeedbackMessage] = useState("");
+  const [selectedPackKey, setSelectedPackKey] = useState("base");
   const [bagState, setBagState] = useState<"idle" | "adding" | "added" | "error">("idle");
   const [bagMessage, setBagMessage] = useState("");
+  const [heroSlide, setHeroSlide] = useState(0);
+  const [feedbackState, setFeedbackState] = useState<"idle" | "sending" | "sent" | "error">("idle");
+  const [feedbackMessage, setFeedbackMessage] = useState("");
+
+  const availablePacks = useMemo(
+    () => (product?.packs || []).filter((pack) => Number(pack.enabled) === 1),
+    [product]
+  );
+  const selectedPack = availablePacks.find((pack) => pack.key === selectedPackKey) || availablePacks[0];
 
   useEffect(() => {
     let active = true;
     fetch("/api/product", { cache: "no-store" })
       .then(async (response) => {
-        if (!response.ok) throw new Error("Product information is not available yet.");
+        if (!response.ok) throw new Error("Product information is not available.");
         return response.json() as Promise<ProductState>;
       })
       .then((data) => {
         if (!active) return;
         setProduct(data);
         setProductState("ready");
+        const firstAvailable = (data.packs || []).find((pack) => Number(pack.enabled) === 1);
+        if (firstAvailable) setSelectedPackKey(firstAvailable.key);
       })
       .catch(() => {
         if (active) setProductState("unavailable");
@@ -42,98 +107,75 @@ export function HomePage() {
   }, []);
 
   useEffect(() => {
-    const root = rootRef.current;
-    if (!root || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const tween = gsap.fromTo(
+      ".hero-copy > *",
+      { y: 9, autoAlpha: 0 },
+      { y: 0, autoAlpha: 1, duration: 0.42, stagger: 0.055, ease: "power2.out", clearProps: "all" }
+    );
+    return () => tween.kill();
+  }, [heroSlide]);
 
-    gsap.registerPlugin(ScrollTrigger);
-    const lenis = new Lenis({ duration: 1.05, smoothWheel: true, anchors: true });
-    const onScroll = () => ScrollTrigger.update();
-    lenis.on("scroll", onScroll);
-    const ticker = (time: number) => lenis.raf(time * 1000);
-    gsap.ticker.add(ticker);
-    gsap.ticker.lagSmoothing(0);
+  async function addToBag(packKey = selectedPack?.key || "base") {
+    const pack = availablePacks.find((item) => item.key === packKey);
+    if (productState !== "ready" || !product || Number(product.enabled) !== 1 || !pack) {
+      setBagState("error");
+      setBagMessage("This pack is not available to add right now.");
+      return;
+    }
 
-    const context = gsap.context(() => {
-      gsap.utils.toArray<HTMLElement>("[data-reveal]").forEach((element) => {
-        gsap.fromTo(
-          element,
-          { y: 16, autoAlpha: 0 },
-          {
-            y: 0,
-            autoAlpha: 1,
-            duration: 0.55,
-            ease: "power2.out",
-            scrollTrigger: { trigger: element, start: "top 88%", once: true }
-          }
-        );
-      });
-      gsap.fromTo(
-        ".hero-floating-card",
-        { y: 0 },
-        { y: -7, duration: 4.2, ease: "sine.inOut", repeat: -1, yoyo: true }
-      );
-    }, root);
-
-    return () => {
-      context.revert();
-      gsap.ticker.remove(ticker);
-      lenis.off("scroll", onScroll);
-      lenis.destroy();
-    };
-  }, []);
-
-  async function addToBag() {
     setBagState("adding");
     setBagMessage("");
     try {
       const accountResponse = await fetch("/api/me", { cache: "no-store", credentials: "same-origin" });
       if (!accountResponse.ok) throw new Error("The shopping bag is temporarily unavailable.");
-      const account = await accountResponse.json() as { user?: { id: number }; items?: { key: string; qty: number }[] };
-      const current = Array.isArray(account.items) ? account.items : [];
-      const next = current.map((item) => ({ ...item }));
-      const existing = next.find((item) => item.key === "base");
+      const account = await accountResponse.json() as {
+        user?: { id: number };
+        items?: { key: string; qty: number }[];
+      };
+
+      let currentItems = Array.isArray(account.items) ? account.items.map((item) => ({ ...item })) : [];
+      if (!account.user) {
+        try {
+          const saved = JSON.parse(localStorage.getItem("inj-guest-items") || "null");
+          if (Array.isArray(saved)) {
+            currentItems = saved.filter((item) =>
+              item && typeof item.key === "string" && Number.isInteger(item.qty) && item.qty > 0
+            );
+          } else {
+            const legacyQty = Number(localStorage.getItem("inj-guest-cart") || 0);
+            if (legacyQty > 0) currentItems = [{ key: "base", qty: Math.min(20, legacyQty) }];
+          }
+        } catch {
+          currentItems = [];
+        }
+      }
+
+      const existing = currentItems.find((item) => item.key === pack.key);
       const nextQuantity = (existing?.qty || 0) + 1;
       if (nextQuantity > 20) throw new Error("The maximum quantity per order is 20.");
-      if (productState !== "ready" || !product || product.enabled !== 1) {
-        throw new Error("Product availability is not confirmed yet.");
-      }
-      if (nextQuantity > (product.stock ?? 0)) {
-        throw new Error("The available stock has been reached.");
-      }
+      if (nextQuantity > pack.stock) throw new Error("The available stock for this pack has been reached.");
 
       if (account.user) {
         if (existing) existing.qty = nextQuantity;
-        else next.push({ key: "base", qty: 1 });
+        else currentItems.push({ key: pack.key, qty: 1 });
         const response = await fetch("/api/cart", {
           method: "POST",
           credentials: "same-origin",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ items: next })
+          body: JSON.stringify({ items: currentItems })
         });
         const result = await response.json();
         if (!response.ok) throw new Error(result.error || "Could not update your bag.");
       } else {
-        let guestItems: { key: string; qty: number }[] = [];
-        try {
-          const saved = JSON.parse(localStorage.getItem("inj-guest-items") || "null");
-          if (Array.isArray(saved)) guestItems = saved.filter((item) => item && typeof item.key === "string" && Number.isInteger(item.qty) && item.qty > 0);
-          else {
-            const legacyQuantity = Number(localStorage.getItem("inj-guest-cart") || 0);
-            if (legacyQuantity > 0) guestItems = [{ key: "base", qty: Math.min(20, legacyQuantity) }];
-          }
-        } catch {
-          guestItems = [];
-        }
-        const guestBase = guestItems.find((item) => item.key === "base");
-        if (guestBase) guestBase.qty += 1;
-        else guestItems.push({ key: "base", qty: 1 });
-        if ((guestBase?.qty || 1) > 20) throw new Error("The maximum quantity per order is 20.");
-        localStorage.setItem("inj-guest-items", JSON.stringify(guestItems));
+        if (existing) existing.qty = nextQuantity;
+        else currentItems.push({ key: pack.key, qty: 1 });
+        localStorage.setItem("inj-guest-items", JSON.stringify(currentItems));
         localStorage.removeItem("inj-guest-cart");
       }
 
       setBagState("added");
-      setBagMessage("INJ Calcium Booster was added to your bag.");
+      setBagMessage(pack.name + " added to your bag.");
       window.dispatchEvent(new Event("inj-cart-change"));
     } catch (error) {
       setBagState("error");
@@ -151,9 +193,10 @@ export function HomePage() {
       name: String(form.get("name") || "").trim(),
       email: String(form.get("email") || "").trim(),
       division: "Calcium Booster",
-      topic: "Review",
+      topic: "Product feedback",
       message: String(form.get("message") || "").trim()
     };
+
     try {
       const response = await fetch("/api/contact", {
         method: "POST",
@@ -161,9 +204,9 @@ export function HomePage() {
         body: JSON.stringify(payload)
       });
       const result = await response.json();
-      if (!response.ok) throw new Error(result.error || "Your feedback could not be submitted.");
+      if (!response.ok) throw new Error(result.error || "Your message could not be submitted.");
       setFeedbackState("sent");
-      setFeedbackMessage("Thank you. Your feedback has been recorded in the current preview environment. Email notifications are not configured yet.");
+      setFeedbackMessage("Thank you. Your message has been recorded in the current preview environment.");
       formElement.reset();
     } catch (error) {
       setFeedbackState("error");
@@ -171,182 +214,223 @@ export function HomePage() {
     }
   }
 
+  const activeHero = heroSlides[heroSlide];
+  const productAvailable = productState === "ready" && Number(product?.enabled) === 1 && !!selectedPack && selectedPack.stock > 0;
+
   return (
-    <main id="main" ref={rootRef} tabIndex={-1}>
-      <section className="hero-section">
-        <div className="container hero-grid">
-          <div className="hero-copy">
-            <p className="eyebrow"><span /> INJ HEALTH &amp; NUTRITION <span className="eyebrow-divider">/</span> VELLORE, INDIA</p>
-            <h1>Everyday nutrition.<br /><em>A thoughtful choice.</em></h1>
-            <p className="hero-lead">Get to know INJ Calcium Booster. Explore the product presentation, review the available information and make an informed decision.</p>
-            <div className="hero-actions">
-              <a href="/products/inj-calcium-booster" className="button button-dark">Explore the product <span aria-hidden="true">→</span></a>
-              <a href="#why-inj" className="button button-outline">Why INJ?</a>
-            </div>
-            <div className="hero-note"><span className="status-dot" /> {productState === "ready" && product?.preview ? "Pre-launch product preview" : productState === "unavailable" ? "Product details are being updated" : "Loading current product information"}</div>
+    <main id="main" className="store-home">
+      <section className="recommended-strip">
+        <div className="container recommended-inner">
+          <div className="recommended-heading">
+            <span className="section-kicker">A GOOD PLACE TO START</span>
+            <strong>Recommended for you</strong>
           </div>
-          <div className="hero-art">
-            <img className="hero-product-image" src="/images/hero-commercial-4k-poster.webp" alt="INJ Calcium Booster product presentation" fetchPriority="high" />
-            <div className="hero-floating-card">
-              <span className="floating-overline">INJ EXPORTS</span>
-              <strong>Calcium Booster</strong>
-              <small>Packaging preview · 250 g shown in artwork</small>
-            </div>
-            <div className="hero-side-note" aria-hidden="true"><span>01</span><i /> PRODUCT STORY</div>
+          <a className="recommended-product" href="#product">
+            <img src="/images/product-light.webp" alt="INJ Calcium Booster product pack" width="62" height="62" />
+            <span><strong>INJ Calcium Booster</strong><small>Explore product details and pack options</small></span>
+            <span className="recommended-arrow" aria-hidden="true">↗</span>
+          </a>
+          <div className="recommended-note">
+            <span className="status-dot" />
+            <span>{productState === "ready" && product?.preview ? "Pre-launch preview" : "Product launch information"}</span>
           </div>
         </div>
       </section>
 
-      <nav className="category-ribbon" aria-label="Explore homepage sections">
-        <div className="container category-ribbon-inner">
-          <span className="ribbon-label">DISCOVER</span>
-          <a href="#product">The product</a>
-          <a href="#why-inj">Why consider it?</a>
-          <a href="#audiences">Adults 30+</a>
-          <a href="#audiences">Women</a>
-          <a href="#audiences">Sports &amp; active</a>
-          <a href="#faqs">FAQs</a>
-        </div>
-      </nav>
-
-      <section id="product" className="section-block product-section" data-reveal>
-        <div className="container">
-          <div className="section-heading">
-            <div>
-              <p className="eyebrow eyebrow-green"><span /> THE PRODUCT</p>
-              <h2>Meet INJ Calcium Booster.</h2>
-              <p className="section-intro">A closer look at the product, its presentation and the information to review before launch.</p>
+      <section className="container hero-carousel" aria-label="INJ featured promotions">
+        <img className="hero-slide-image" src={activeHero.image} alt={activeHero.alt} fetchPriority="high" />
+        <div className="hero-shade" />
+        <div className="hero-content">
+          <div className="hero-copy">
+            <p className="hero-eyebrow"><span /> {activeHero.eyebrow}</p>
+            <h1>{activeHero.title}</h1>
+            <p className="hero-description">{activeHero.description}</p>
+            <div className="hero-buttons">
+              <a className="button button-dark" href="#product">{activeHero.primary} <span aria-hidden="true">→</span></a>
+              <a className="hero-text-link" href="#product-info">{activeHero.secondary} <span aria-hidden="true">↗</span></a>
             </div>
-            <span className="section-index">01 / PRODUCT</span>
           </div>
-          <div className="product-feature">
-            <div className="product-image-panel">
-              <span className="image-label">PACKAGING PREVIEW</span>
-              <img src="/images/product-studio-light.webp" alt="INJ Calcium Booster jar packaging preview" loading="lazy" />
-              <span className="product-image-caption">INJ · HEALTH &amp; NUTRITION</span>
+        </div>
+        <div className="hero-carousel-controls">
+          <button type="button" aria-label="Previous banner" onClick={() => setHeroSlide((current) => (current + heroSlides.length - 1) % heroSlides.length)}>‹</button>
+          <div className="hero-dots" aria-label="Choose banner">
+            {heroSlides.map((slide, index) => (
+              <button
+                key={slide.title}
+                type="button"
+                className={index === heroSlide ? "active" : ""}
+                aria-label={"Show banner " + (index + 1)}
+                aria-pressed={index === heroSlide}
+                onClick={() => setHeroSlide(index)}
+              />
+            ))}
+          </div>
+          <button type="button" aria-label="Next banner" onClick={() => setHeroSlide((current) => (current + 1) % heroSlides.length)}>›</button>
+        </div>
+        <span className="hero-count">0{heroSlide + 1} / 0{heroSlides.length}</span>
+      </section>
+
+      <section className="container section-block category-section" id="categories">
+        <div className="section-heading">
+          <div><span className="section-kicker">EXPLORE INJ</span><h2>Shop by category</h2></div>
+          <a className="view-all-link" href="#product-info">View product information <span aria-hidden="true">→</span></a>
+        </div>
+        <div className="category-grid">
+          {categories.map((category) => (
+            <a className="category-card" href={category.href} key={category.title}>
+              <div className="category-image"><img src={category.image} alt={category.alt} loading="lazy" decoding="async" /></div>
+              <div className="category-card-copy">
+                <strong>{category.title}</strong>
+                <span>{category.description}</span>
+                <i aria-hidden="true">↗</i>
+              </div>
+            </a>
+          ))}
+        </div>
+      </section>
+
+      <section className="product-shelf-section" id="product">
+        <div className="container section-block product-shelf">
+          <div className="section-heading">
+            <div><span className="section-kicker">INJ HEALTH & NUTRITION</span><h2>Our featured product</h2><p>One product. Clear information. A simple way to explore.</p></div>
+            <span className="shelf-index">01 / 01</span>
+          </div>
+
+          <div className="featured-product-layout">
+            <div className="featured-product-image">
+              <span className="product-image-tag">INJ CALCIUM BOOSTER</span>
+              <img src="/images/product-studio-light.webp" alt="INJ Calcium Booster jar packaging" loading="lazy" />
+              <span className="image-footnote">Product artwork shown for reference</span>
             </div>
-            <div className="product-copy">
-              <p className="product-kicker">INJ CALCIUM BOOSTER</p>
+            <div className="featured-product-detail">
+              <div className="product-card-topline"><span>FEATURED PRODUCT</span><span className="availability-label"><i className={productAvailable ? "available" : ""} />{productAvailable ? "Available" : "Launch preview"}</span></div>
               <h3>{product?.name || "INJ Calcium Booster"}</h3>
-              <p className="product-description">A food-based nutrition powder presented in a convenient jar format. Review the approved ingredients, nutrition information, preparation directions and warnings before use.</p>
-              <div className="product-facts">
-                <div><span>Format</span><strong>Powder</strong></div>
-                <div><span>Pack shown</span><strong>250 g</strong></div>
-                <div><span>Purchase model</span><strong>One-time</strong></div>
+              <p className="featured-description">Review the approved ingredient list, nutrition panel, serving directions and product warnings before use. Final label and launch information will be displayed here.</p>
+
+              <div className="pack-selection">
+                <div className="pack-selection-heading"><strong>Select a pack</strong><span>{availablePacks.length ? availablePacks.length + " option" + (availablePacks.length === 1 ? "" : "s") : "Details to be confirmed"}</span></div>
+                {availablePacks.length > 0 ? (
+                  <div className="pack-options">
+                    {availablePacks.map((pack) => (
+                      <button
+                        key={pack.key}
+                        type="button"
+                        className={pack.key === selectedPack?.key ? "pack-option selected" : "pack-option"}
+                        onClick={() => { setSelectedPackKey(pack.key); setBagState("idle"); setBagMessage(""); }}
+                        aria-pressed={pack.key === selectedPack?.key}
+                      >
+                        <span>{pack.name}</span>
+                        <strong>{formatPrice(pack.price)}</strong>
+                      </button>
+                    ))}
+                  </div>
+                ) : (
+                  <p className="pack-unavailable">Pack options are being updated. Please check again later.</p>
+                )}
               </div>
-              <div className="product-availability">
-                <span className={productState === "ready" && product?.preview ? "availability-dot preview" : "availability-dot"} />
-                <div><strong>{productState === "ready" && product?.gateway ? "Order options available" : "Pre-launch preview"}</strong><small>{productState === "unavailable" ? "Live product data could not be loaded." : "Final price, label and fulfilment details are subject to approval."}</small></div>
+
+              <div className="featured-price-row">
+                <div><small>Current price</small><strong>{formatPrice(selectedPack?.price)}</strong></div>
+                <div><small>Purchase type</small><strong>One-time purchase</strong></div>
               </div>
-              <div className="product-actions">
-                <button type="button" className="button button-dark" onClick={addToBag} disabled={bagState === "adding" || productState !== "ready" || !product || product.enabled !== 1 || (product.stock ?? 0) < 1}>{bagState === "adding" ? "Adding…" : "Add to bag"} <span aria-hidden="true">→</span></button>
-                <a href="/products/inj-calcium-booster" className="button button-outline">View product details</a>
-                <a href="/contact?topic=product" className="text-link">Ask the INJ team <span aria-hidden="true">↗</span></a>
+              <div className="featured-actions">
+                <button className="button button-dark" type="button" onClick={() => void addToBag()} disabled={bagState === "adding" || !productAvailable}>
+                  {bagState === "adding" ? "Adding…" : "Add to bag"} <span aria-hidden="true">→</span>
+                </button>
+                <a className="button button-light" href="/products/inj-calcium-booster">View details</a>
               </div>
               {bagMessage && <p className={bagState === "error" ? "bag-message error" : "bag-message"} role="status">{bagMessage}</p>}
-              <p className="fine-print">No subscriptions. Payments and deliveries are not enabled in this preview.</p>
+              <p className="product-terms">No subscriptions. Online payment and delivery options are shown only when launch settings are confirmed.</p>
             </div>
           </div>
         </div>
       </section>
 
-      <section id="why-inj" className="why-section" data-reveal>
-        <div className="container why-grid">
-          <div className="why-photo">
-            <img src="https://images.pexels.com/photos/11459334/pexels-photo-11459334.jpeg?auto=compress&cs=tinysrgb&w=1100" alt="Family spending a relaxed moment together at home" loading="lazy" />
-            <div className="photo-caption"><span>INJ HEALTH &amp; NUTRITION</span><strong>Understand the product before you choose.</strong></div>
+      <section className="container section-block product-info-section" id="product-info">
+        <div className="product-info-photo">
+          <img src="https://images.pexels.com/photos/6803754/pexels-photo-6803754.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Milk and nuts arranged as part of an everyday nutrition scene" loading="lazy" decoding="async" />
+          <div className="photo-caption"><span>INJ CALCIUM BOOSTER</span><strong>Understand what you choose.</strong></div>
+        </div>
+        <div className="product-info-copy">
+          <span className="section-kicker">KNOW BEFORE YOU CHOOSE</span>
+          <h2>Good product information should be easy to find.</h2>
+          <p>Use the product page to review the final ingredients, nutrition information, serving size, directions and warnings. If you are unsure whether a nutrition product is suitable for you, speak with a qualified healthcare professional.</p>
+          <div className="info-links">
+            <a href="/products/inj-calcium-booster"><span>01</span><strong>Ingredients & nutrition</strong><i>↗</i></a>
+            <a href="/products/inj-calcium-booster"><span>02</span><strong>Pack details & directions</strong><i>↗</i></a>
+            <a href="/faq"><span>03</span><strong>Questions & answers</strong><i>↗</i></a>
           </div>
-          <div className="why-copy">
-            <p className="eyebrow eyebrow-green"><span /> WHY CONSIDER THIS PRODUCT?</p>
-            <h2>Clear information.<br /><em>Confident choices.</em></h2>
-            <p className="why-lead">Choosing a nutrition product should start with understanding what is in the pack and how it is intended to be used. Here is what to look for when reviewing INJ Calcium Booster.</p>
-            <div className="why-points">
-              <article><span>01</span><div><h3>Check the formulation</h3><p>Review the approved ingredient list and nutrition panel once the final label is available.</p></div></article>
-              <article><span>02</span><div><h3>Understand the serving</h3><p>Follow the preparation and serving directions on the approved product label.</p></div></article>
-              <article><span>03</span><div><h3>Choose what suits you</h3><p>Individual needs differ. Ask a qualified healthcare professional if you are unsure whether the product is appropriate for you.</p></div></article>
-            </div>
-            <a className="text-link" href="https://ods.od.nih.gov/factsheets/Calcium-Consumer/" target="_blank" rel="noreferrer">Read the NIH calcium information <span aria-hidden="true">↗</span></a>
+          <a className="view-all-link" href="https://ods.od.nih.gov/factsheets/Calcium-Consumer/" target="_blank" rel="noreferrer">Read the NIH calcium information <span aria-hidden="true">↗</span></a>
+        </div>
+      </section>
+
+      <section className="concern-section">
+        <div className="container section-block">
+          <div className="section-heading">
+            <div><span className="section-kicker">FIND WHAT YOU NEED</span><h2>Explore by interest</h2></div>
+            <a className="view-all-link" href="/faq">Visit FAQs <span aria-hidden="true">→</span></a>
+          </div>
+          <div className="concern-grid">
+            <a href="#product"><span>01</span><strong>Product overview</strong><i>↗</i></a>
+            <a href="#product-info"><span>02</span><strong>Nutrition information</strong><i>↗</i></a>
+            <a href="/faq"><span>03</span><strong>How to use & FAQs</strong><i>↗</i></a>
+            <a href="/contact"><span>04</span><strong>Ask the INJ team</strong><i>↗</i></a>
           </div>
         </div>
       </section>
 
-      <section id="audiences" className="section-block audience-section" data-reveal>
-        <div className="container">
-          <div className="section-heading audience-heading">
-            <div>
-              <p className="eyebrow eyebrow-green"><span /> WHO WE HAVE IN MIND</p>
-              <h2>For different stages of an active life.</h2>
-            </div>
-            <p className="section-intro">These are the audiences INJ wants to speak to. They are not medical suitability claims; always review the final label and personal requirements.</p>
-          </div>
-          <div className="audience-grid">
-            <article className="audience-card">
-              <div className="audience-photo"><img src="https://images.pexels.com/photos/5798516/pexels-photo-5798516.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Adults spending time together at home" loading="lazy" /></div>
-              <div className="audience-body"><span className="audience-tag">ADULTS 30+</span><h3>Everyday nutrition planning</h3><p>For adults reviewing their food choices and looking for clear information about nutrition products.</p><a href="/products/inj-calcium-booster">Explore product <span aria-hidden="true">→</span></a></div>
-            </article>
-            <article className="audience-card">
-              <div className="audience-photo"><img src="https://images.pexels.com/photos/7897813/pexels-photo-7897813.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Woman enjoying a relaxed morning routine" loading="lazy" /></div>
-              <div className="audience-body"><span className="audience-tag">WOMEN</span><h3>Nutrition through life stages</h3><p>For women comparing product information as routines and nutritional considerations change over time.</p><a href="/products/inj-calcium-booster">Explore product <span aria-hidden="true">→</span></a></div>
-            </article>
-            <article className="audience-card">
-              <div className="audience-photo"><img src="https://images.pexels.com/photos/7903820/pexels-photo-7903820.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Person running outdoors" loading="lazy" /></div>
-              <div className="audience-body"><span className="audience-tag">SPORTS &amp; ACTIVE LIFESTYLES</span><h3>Nutrition alongside movement</h3><p>For people who run, train or stay active and want to understand product details as part of their broader nutrition choices.</p><a href="/products/inj-calcium-booster">Explore product <span aria-hidden="true">→</span></a></div>
-            </article>
-          </div>
+      <section className="service-strip">
+        <div className="container service-grid">
+          <div><span className="service-icon">01</span><div><strong>Clear product details</strong><small>Information in one place</small></div></div>
+          <div><span className="service-icon">02</span><div><strong>One-time purchase</strong><small>No recurring subscriptions</small></div></div>
+          <div><span className="service-icon">03</span><div><strong>Guest or account shopping</strong><small>Choose how to use the store</small></div></div>
+          <div><span className="service-icon">04</span><div><strong>Customer enquiries</strong><small>Contact the INJ team</small></div></div>
         </div>
       </section>
 
-      <section className="information-band" data-reveal>
-        <div className="container information-grid">
-          <div><span>01</span><strong>Product information</strong><small>Details presented clearly</small></div>
-          <div><span>02</span><strong>One-time purchase model</strong><small>No subscriptions</small></div>
-          <div><span>03</span><strong>Customer enquiries</strong><small>Contact the INJ team</small></div>
-          <div><span>04</span><strong>Launch updates</strong><small>Availability to be confirmed</small></div>
-        </div>
-      </section>
-
-      <section className="feedback-section" data-reveal>
+      <section className="feedback-section">
         <div className="container feedback-grid">
           <div className="feedback-copy">
-            <p className="eyebrow eyebrow-light"><span /> CUSTOMER FEEDBACK</p>
-            <h2>Your experience<br /><em>matters to us.</em></h2>
-            <p>We want this section to feature real customer voices. Share a question, suggestion or product experience with the INJ team. Reviews will only be highlighted after they are checked and shared with permission.</p>
-            <div className="feedback-trust"><span>NO FABRICATED RATINGS</span><span>REAL CUSTOMER VOICES ONLY</span></div>
+            <span className="section-kicker section-kicker-light">CUSTOMER FEEDBACK</span>
+            <h2>We’re listening.</h2>
+            <p>Share a question, suggestion or product experience with the INJ team. Feedback is collected as an enquiry; it is not displayed as a public review automatically.</p>
+            <span className="feedback-note">REAL CUSTOMER VOICES ONLY · NO FABRICATED RATINGS</span>
           </div>
           <form className="feedback-form" onSubmit={submitFeedback}>
-            <div className="form-heading"><span>SHARE YOUR THOUGHTS</span><p>Tell us what you would like the INJ team to know.</p></div>
             <div className="form-row">
               <label>Your name<input name="name" required maxLength={120} placeholder="Enter your name" /></label>
               <label>Email address<input name="email" type="email" required maxLength={254} placeholder="you@example.com" /></label>
             </div>
-            <label>Your feedback<textarea name="message" required minLength={8} maxLength={1700} rows={4} placeholder="Write your question or experience here…" /></label>
-            <button className="button button-dark feedback-submit" type="submit" disabled={feedbackState === "sending"}>{feedbackState === "sending" ? "Sending…" : "Submit feedback"} <span aria-hidden="true">→</span></button>
+            <label>Your message<textarea name="message" required minLength={8} maxLength={1700} rows={4} placeholder="Write your message here…" /></label>
+            <button className="button button-dark" type="submit" disabled={feedbackState === "sending"}>{feedbackState === "sending" ? "Sending…" : "Send message"} <span aria-hidden="true">→</span></button>
             {feedbackMessage && <p className={feedbackState === "error" ? "form-message error" : "form-message"} role="status">{feedbackMessage}</p>}
           </form>
         </div>
       </section>
 
-      <section id="faqs" className="section-block faq-section" data-reveal>
-        <div className="container faq-grid">
-          <div><p className="eyebrow eyebrow-green"><span /> NEED TO KNOW</p><h2>Frequently asked<br /><em>questions.</em></h2><p className="section-intro">We will publish product-specific answers when the final label and launch information are approved.</p><a className="text-link" href="/faq">Visit all FAQs <span aria-hidden="true">→</span></a></div>
-          <div className="faq-list">
-            <details><summary>Is INJ Calcium Booster available to order now?</summary><p>The website is currently a pre-launch preview. Confirmed ordering, pricing and delivery information will be published when ready.</p></details>
-            <details><summary>Where can I find the ingredient and nutrition details?</summary><p>The approved ingredient list, nutrition panel, preparation directions and warnings will be shown with the final product information.</p></details>
-            <details><summary>Who should check with a healthcare professional before use?</summary><p>Anyone with a health condition, taking medication, pregnant or breastfeeding, or unsure about suitability should seek advice from a qualified healthcare professional.</p></details>
-            <details><summary>Does INJ offer subscriptions?</summary><p>The approved business model is one-time purchases only. Subscriptions are not part of this project.</p></details>
-          </div>
+      <section className="container section-block faq-section" id="faqs">
+        <div className="section-heading">
+          <div><span className="section-kicker">NEED TO KNOW</span><h2>Frequently asked questions</h2></div>
+          <a className="view-all-link" href="/faq">View all FAQs <span aria-hidden="true">→</span></a>
+        </div>
+        <div className="faq-list">
+          <details><summary>Is INJ Calcium Booster available to order now?</summary><p>The website is currently a pre-launch preview. Confirmed ordering, pricing and delivery information will be shown when launch settings are approved.</p></details>
+          <details><summary>Where can I find the ingredients and nutrition details?</summary><p>The approved ingredient list, nutrition panel, serving size, preparation directions and warnings will be published with the final product information.</p></details>
+          <details><summary>Does INJ offer subscriptions?</summary><p>No. The approved purchase model is one-time orders only. Subscriptions are not part of this project.</p></details>
+          <details><summary>Can I order as a guest?</summary><p>The store is designed to support guest shopping as well as customer accounts. Account and order features will depend on the final production setup.</p></details>
         </div>
       </section>
 
-      <section className="closing-cta">
+      <section className="closing-banner">
         <div className="container closing-inner">
-          <div><p className="eyebrow eyebrow-light"><span /> INJ EXPORTS</p><h2>Start with the details.</h2><p>Explore the product presentation or speak with the team before making a decision.</p></div>
-          <div className="closing-actions"><a href="/products/inj-calcium-booster" className="button button-cream">View product <span aria-hidden="true">→</span></a><a href="/contact" className="button button-ghost">Contact INJ</a></div>
+          <div><span className="section-kicker section-kicker-light">INJ EXPORTS</span><h2>Explore INJ Calcium Booster.</h2><p>Review the product details or send your question to the team.</p></div>
+          <div className="closing-actions"><a href="#product" className="button button-cream">Shop the product <span aria-hidden="true">→</span></a><a href="/contact" className="button button-ghost">Contact INJ</a></div>
         </div>
       </section>
+
       <div className="mobile-sticky-buy">
-        <div><strong>INJ Calcium Booster</strong><small>Pre-launch product preview</small></div>
-        <button type="button" className="button button-dark" onClick={addToBag} disabled={bagState === "adding"}>{bagState === "adding" ? "Adding…" : "Add to bag"}</button>
+        <div><strong>INJ Calcium Booster</strong><small>{formatPrice(selectedPack?.price)}</small></div>
+        <button className="button button-dark" type="button" onClick={() => void addToBag()} disabled={bagState === "adding" || !productAvailable}>{bagState === "adding" ? "Adding…" : "Add to bag"}</button>
       </div>
     </main>
   );
