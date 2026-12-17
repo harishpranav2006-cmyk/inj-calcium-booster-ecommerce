@@ -1314,3 +1314,32 @@ footer a:hover{color:#fff}
  .lk-campaign-side-photo img{height:190px}
  .lk-campaign-jar img{max-height:250px}
 }
+
+
+/* === Lakshmi Krishna Naturals Hero Slider & Burst Banner === */
+.lk-slider{position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
+.lk-slides{position:relative}
+.lk-slide{display:none}
+.lk-slide.is-active{display:block}
+.lk-slide-burst{background:repeating-conic-gradient(from -15deg at 28% 55%,#dceedb 0deg 10deg,#f7f8f2 10deg 20deg);padding:42px 0 58px}
+.lk-burst-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:32px;align-items:center}
+.lk-burst-jar{display:flex;justify-content:center}
+.lk-burst-jar img{max-height:360px;width:auto;object-fit:contain;filter:drop-shadow(0 20px 32px rgba(18,59,42,.22));transition:transform .25s ease}
+.lk-burst-jar:hover img{transform:scale(1.03)}
+.lk-burst-copy{display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px}
+.lk-burst-copy h1{font-size:clamp(38px,5.2vw,64px);line-height:1.02;font-weight:700;color:#123b2a;margin:0;transform:rotate(-2deg)}
+.lk-pill-outline{border:2px solid #123b2a;background:rgba(255,255,255,.88);color:#123b2a;border-radius:999px;padding:10px 26px;font-size:clamp(16px,2vw,21px);font-weight:700}
+.lk-pill-solid{background:#123b2a;color:#fff;border-radius:999px;padding:9px 28px;font-size:clamp(16px,2vw,20px);font-weight:700}
+.lk-pill-cta{background:#1f5a3d;color:#fff;border-radius:999px;padding:12px 42px;font-size:clamp(18px,2.2vw,24px);font-weight:700;box-shadow:0 10px 24px rgba(18,59,42,.22);transition:background .2s ease,transform .15s ease}
+.lk-pill-cta:hover{background:#123b2a;transform:translateY(-2px)}
+
+.lk-slider-controls{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);display:inline-flex;align-items:center;gap:10px;background:rgba(255,255,255,.86);backdrop-filter:blur(6px);padding:5px 12px;border-radius:999px;border:1px solid var(--line);z-index:5}
+.lk-slide-arrow{background:transparent;border:0;color:#123b2a;font-size:18px;line-height:1;padding:2px 6px;cursor:pointer}
+.lk-slide-dots{display:inline-flex;align-items:center;gap:6px}
+.lk-dot{width:7px;height:7px;border-radius:999px;border:0;background:#9ab0a1;padding:0;cursor:pointer;transition:width .2s ease,background .2s ease}
+.lk-dot.is-active{width:22px;background:#123b2a}
+
+@media(max-width:860px){
+ .lk-burst-grid{grid-template-columns:1fr;gap:20px}
+ .lk-burst-jar img{max-height:240px}
+}

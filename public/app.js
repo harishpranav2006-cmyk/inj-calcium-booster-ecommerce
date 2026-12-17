@@ -179,26 +179,68 @@ function home(){
  const enabledPacks=(product?.packs||[]).filter(p=>p.enabled);
  const pack=enabledPacks.find(p=>p.stock)||enabledPacks[0];
  const cards=enabledPacks.length?enabledPacks:[pack].filter(Boolean);
- setTimeout(initSmoothMotion,0);
- return `<section class="lk-campaign-hero">
-  <div class="wrap lk-campaign-inner">
-   <h1 class="lk-campaign-title">Scoop. Stir. Sip.</h1>
-   <div class="lk-campaign-stage">
-    <div class="lk-campaign-side-photo">
-     <img src="https://images.pexels.com/photos/4127704/pexels-photo-4127704.jpeg?auto=compress&cs=tinysrgb&w=700" alt="Fresh glass of warm milk">
-    </div>
-    <a class="lk-campaign-jar" href="#product" aria-label="Shop INJ Calcium Booster">
-     <img src="/images/product-studio-light.webp" alt="INJ Calcium Booster Jar">
-    </a>
-    <div class="lk-campaign-seal">
-     <div class="lk-seal-badge">
-      <span>100% Food-Based</span>
-      <strong>Daily<br>Calcium</strong>
-      <small>${pack?money(pack.price):''}</small>
+ setTimeout(()=>{initSmoothMotion();initHeroSlider();},0);
+ return `<section class="lk-slider" aria-label="Featured highlights">
+  <div class="lk-slides" id="lkSlides">
+   <div class="lk-slide lk-slide-burst is-active">
+    <div class="wrap lk-burst-grid">
+     <a class="lk-burst-jar" href="#product" aria-label="Shop INJ Calcium Booster">
+      <img src="/images/product-studio-light.webp" alt="INJ Calcium Booster Jar">
+     </a>
+     <div class="lk-burst-copy">
+      <h1>Weak Knees?<br>Daily Fatigue?</h1>
+      <div class="lk-pill-outline">Food-based daily calcium powder</div>
+      <div class="lk-pill-solid">Easy Warm-Milk Mix</div>
+      <a class="lk-pill-cta" href="#product">Shop Now</a>
      </div>
-     <a class="lk-btn lk-btn-black" href="#product">Shop Now →</a>
     </div>
    </div>
+   <div class="lk-slide lk-campaign-hero">
+    <div class="wrap lk-campaign-inner">
+     <h2 class="lk-campaign-title">Scoop. Stir. Sip.</h2>
+     <div class="lk-campaign-stage">
+      <div class="lk-campaign-side-photo">
+       <img src="https://images.pexels.com/photos/4127704/pexels-photo-4127704.jpeg?auto=compress&cs=tinysrgb&w=700" alt="Fresh glass of warm milk">
+      </div>
+      <a class="lk-campaign-jar" href="#product" aria-label="Shop INJ Calcium Booster">
+       <img src="/images/product-studio-light.webp" alt="INJ Calcium Booster Jar">
+      </a>
+      <div class="lk-campaign-seal">
+       <div class="lk-seal-badge">
+        <span>100% Food-Based</span>
+        <strong>Daily<br>Calcium</strong>
+        <small>${pack?money(pack.price):''}</small>
+       </div>
+       <a class="lk-btn lk-btn-black" href="#product">Shop Now →</a>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div class="lk-slide lk-hero-d2c">
+    <div class="wrap lk-hero-d2c-grid">
+     <div class="lk-hero-d2c-copy">
+      <p class="lk-kicker-dark">INJ HEALTH &amp; NUTRITION · VELLORE, INDIA</p>
+      <h2>Built for Parents<br>&amp; Active Mornings.</h2>
+      <p class="lk-hero-lead">A clean, food-based nutrition powder designed to stir smoothly into warm milk or water — crafted for everyday bone and joint support.</p>
+      <div class="lk-hero-actions">
+       <a class="lk-btn lk-btn-black" href="#product">Shop INJ Calcium Booster</a>
+       <a class="lk-btn lk-btn-outline" href="#about">How It Works</a>
+      </div>
+     </div>
+     <div class="lk-hero-d2c-media">
+      <img class="lk-hero-photo" src="https://images.pexels.com/photos/5798516/pexels-photo-5798516.jpeg?auto=compress&cs=tinysrgb&w=1000" alt="Senior couple enjoying a healthy morning in the kitchen">
+     </div>
+    </div>
+   </div>
+  </div>
+  <div class="lk-slider-controls" aria-label="Hero slide controls">
+   <button type="button" id="lkPrevSlide" class="lk-slide-arrow" aria-label="Previous slide">‹</button>
+   <div class="lk-slide-dots" id="lkSlideDots">
+    <button type="button" class="lk-dot is-active" data-slide="0" aria-label="Slide 1"></button>
+    <button type="button" class="lk-dot" data-slide="1" aria-label="Slide 2"></button>
+    <button type="button" class="lk-dot" data-slide="2" aria-label="Slide 3"></button>
+   </div>
+   <button type="button" id="lkNextSlide" class="lk-slide-arrow" aria-label="Next slide">›</button>
   </div>
  </section>
  <section class="lk-trust-bar" aria-label="Brand highlights"><div class="wrap lk-trust-grid">
@@ -633,6 +675,26 @@ document.addEventListener('ended',event=>{
  prevBtn?.addEventListener('click',()=>{clearInterval(timer);show(idx-1);timer=setInterval(()=>show(idx+1),2800);});
  nextBtn?.addEventListener('click',()=>{clearInterval(timer);show(idx+1);timer=setInterval(()=>show(idx+1),2800);});
 })();
+
+let heroSlideTimer=null;
+function initHeroSlider(){
+ const slides=[...document.querySelectorAll('#lkSlides .lk-slide')];
+ const dots=[...document.querySelectorAll('#lkSlideDots .lk-dot')];
+ const prev=document.getElementById('lkPrevSlide');
+ const next=document.getElementById('lkNextSlide');
+ if(!slides.length)return;
+ let current=0;
+ const go=idx=>{
+  current=(idx+slides.length)%slides.length;
+  slides.forEach((s,i)=>s.classList.toggle('is-active',i===current));
+  dots.forEach((d,i)=>d.classList.toggle('is-active',i===current));
+ };
+ if(heroSlideTimer)clearInterval(heroSlideTimer);
+ heroSlideTimer=setInterval(()=>go(current+1),5000);
+ prev?.addEventListener('click',()=>{clearInterval(heroSlideTimer);go(current-1);heroSlideTimer=setInterval(()=>go(current+1),5000);});
+ next?.addEventListener('click',()=>{clearInterval(heroSlideTimer);go(current+1);heroSlideTimer=setInterval(()=>go(current+1),5000);});
+ dots.forEach(d=>d.addEventListener('click',()=>{clearInterval(heroSlideTimer);go(Number(d.dataset.slide));heroSlideTimer=setInterval(()=>go(current+1),5000);}));
+}
 
 let lenisInstance=null;
 function initSmoothMotion(){
