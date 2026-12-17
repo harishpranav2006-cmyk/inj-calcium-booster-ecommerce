@@ -180,32 +180,56 @@ function home(){
  const pack=enabledPacks.find(p=>p.stock)||enabledPacks[0];
  const cards=enabledPacks.length?enabledPacks:[pack].filter(Boolean);
  setTimeout(initSmoothMotion,0);
- return `<section class="lk-hero">
-  <img class="lk-hero-bg" src="https://images.pexels.com/photos/5798516/pexels-photo-5798516.jpeg?auto=compress&cs=tinysrgb&w=1400" alt="Senior couple enjoying a healthy morning in the kitchen">
-  <div class="lk-hero-overlay" aria-hidden="true"></div>
-  <div class="wrap lk-hero-inner">
-   <div class="lk-hero-copy">
-    <p class="lk-kicker">INJ HEALTH &amp; NUTRITION · VELLORE, INDIA</p>
-    <h1>Daily Calcium.<br>Built for Every Morning.</h1>
-    <p>A food-based nutrition powder designed to mix smoothly into warm milk or water — crafted for everyday bone &amp; joint support.</p>
-    <div class="lk-hero-actions">
-     <a class="lk-btn lk-btn-white" href="#product">Shop Calcium Booster</a>
-     <a class="lk-btn lk-btn-ghost" href="#divisions">Explore Divisions</a>
+ return `<section class="lk-hero-d2c">
+  <div class="wrap lk-hero-d2c-grid">
+   <div class="lk-hero-d2c-copy">
+    <p class="lk-kicker-dark">INJ HEALTH &amp; NUTRITION · VELLORE, INDIA</p>
+    <h1>Food-Based Calcium.<br>Made for Daily Mobility.</h1>
+    <p class="lk-hero-lead">A clean, food-based nutrition powder designed to stir smoothly into warm milk or water — built for everyday bone and joint support.</p>
+    <div class="lk-hero-price-row">
+     <strong>${pack?money(pack.price):''}</strong>
+     <span>${h(pack?.name||'Standard Jar')} · ${pack?.stock>0?pack.stock+' jars ready':'Pre-launch'}</span>
     </div>
+    <div class="lk-hero-actions">
+     <a class="lk-btn lk-btn-black" href="#product">Shop INJ Calcium Booster</a>
+     <a class="lk-btn lk-btn-outline" href="#about">How It Works</a>
+    </div>
+   </div>
+   <div class="lk-hero-d2c-media">
+    <img class="lk-hero-photo" src="https://images.pexels.com/photos/5798516/pexels-photo-5798516.jpeg?auto=compress&cs=tinysrgb&w=1000" alt="Senior couple enjoying a healthy morning in the kitchen">
+    <a class="lk-hero-jar-badge" href="#product">
+     <img src="/images/product-studio-light.webp" alt="INJ Calcium Booster jar">
+     <div><small>Single Flagship Formula</small><strong>INJ Calcium Booster</strong><span>View Pack &amp; Nutrition →</span></div>
+    </a>
    </div>
   </div>
  </section>
- <section class="lk-collections lk-reveal" aria-label="Explore INJ Exports divisions"><div class="wrap">
-  <div class="lk-head"><h2>Our Divisions</h2><a href="#divisions">View All →</a></div>
-  <div class="lk-col-grid">${divisions.map((d,i)=>`<a class="lk-col-card" href="${routeUrl(i===0?'product':'division-'+i)}">
-   <div class="lk-col-img"><img src="${homeDivisionPhotos[i]}" loading="lazy" alt="${h(d[0])}"></div>
-   <span>${h(d[0])}</span>
-   <small>${h(d[1])}</small>
-  </a>`).join('')}</div>
+ <section class="lk-trust-bar" aria-label="Brand highlights"><div class="wrap lk-trust-grid">
+  <div><strong>100% Food-Based</strong><span>Clean daily nutrition formula</span></div>
+  <div><strong>Easy Warm-Milk Mix</strong><span>Dissolves smoothly in seconds</span></div>
+  <div><strong>Resealable Jar</strong><span>Wide-mouth food-grade pack</span></div>
+  <div><strong>Crafted in Vellore</strong><span>INJ Exports · Tamil Nadu</span></div>
  </div></section>
  <section class="lk-products lk-reveal" aria-labelledby="shopBestsellers"><div class="wrap">
-  <div class="lk-head"><div><p class="lk-kicker-dark">SINGLE-PRODUCT FLAGSHIP</p><h2 id="shopBestsellers">INJ Calcium Booster</h2></div><a href="#product">Full Nutrition &amp; Pack Details →</a></div>
-  <div class="lk-prod-grid">${cards.map((p,i)=>`<article class="lk-prod-card">
+  ${cards.length===1?`<div class="lk-single-product">
+   <a class="lk-single-media" href="#product">
+    <span class="lk-badge">${cards[0].stock>0?'PRE-LAUNCH':'OUT OF STOCK'}</span>
+    <img src="/images/product-studio-light.webp" loading="lazy" alt="${h(cards[0].name)}">
+   </a>
+   <div class="lk-single-copy">
+    <p class="lk-kicker-dark">SINGLE-PRODUCT FLAGSHIP</p>
+    <h2 id="shopBestsellers">INJ Calcium Booster — ${h(cards[0].name)}</h2>
+    <p class="lk-single-desc">Formulated for adults and elders looking for a simple, reliable daily calcium habit without complicated pills or schedules.</p>
+    <ul class="lk-single-list">
+     <li>Clear nutrition panel &amp; serving directions on every jar</li>
+     <li>Smooth texture for warm milk or water</li>
+     <li>One-time purchase — no subscriptions</li>
+    </ul>
+    <div class="lk-single-price"><strong>${money(cards[0].price)}</strong><span>${cards[0].stock>0?cards[0].stock+' jars available':'Restocking'}</span></div>
+    <div class="lk-single-actions">${buyControl(cards[0])}<a class="lk-btn lk-btn-outline" href="#product">Full Nutrition &amp; Gallery</a></div>
+   </div>
+  </div>`:`<div class="lk-head"><div><p class="lk-kicker-dark">PACK OPTIONS</p><h2 id="shopBestsellers">INJ Calcium Booster</h2></div><a href="#product">Full Nutrition &amp; Details →</a></div>
+  <div class="lk-prod-grid" style="grid-template-columns:repeat(${Math.min(cards.length,3)},1fr)">${cards.map((p,i)=>`<article class="lk-prod-card">
    <a class="lk-prod-media" href="#product">
     <span class="lk-badge">${p.stock>0?'PRE-LAUNCH':'OUT OF STOCK'}</span>
     <img src="${packPhotos[i%packPhotos.length]}" loading="lazy" alt="${h(p.name)}">
@@ -216,7 +240,15 @@ function home(){
     <div class="lk-prod-price"><strong>${money(p.price)}</strong><span>${p.stock>0?p.stock+' jars available':'Restocking'}</span></div>
     <div class="lk-prod-buy">${buyControl(p)}</div>
    </div>
-  </article>`).join('')}</div>
+  </article>`).join('')}</div>`}
+ </div></section>
+ <section class="lk-collections lk-reveal" aria-label="Explore INJ Exports divisions"><div class="wrap">
+  <div class="lk-head"><div><p class="lk-kicker-dark">INJ EXPORTS GROUP</p><h2>Our Four Divisions</h2></div><a href="#divisions">View All →</a></div>
+  <div class="lk-col-grid">${divisions.map((d,i)=>`<a class="lk-col-card" href="${routeUrl(i===0?'product':'division-'+i)}">
+   <div class="lk-col-img"><img src="${homeDivisionPhotos[i]}" loading="lazy" alt="${h(d[0])}"></div>
+   <span>${h(d[0])}</span>
+   <small>${h(d[1])}</small>
+  </a>`).join('')}</div>
  </div></section>
  <section class="lk-split-banner lk-reveal" aria-labelledby="boneTitle"><div class="wrap lk-split-grid">
   <div class="lk-split-media"><img src="https://images.pexels.com/photos/11459334/pexels-photo-11459334.jpeg?auto=compress&cs=tinysrgb&w=900" loading="lazy" alt="Grandfather and grandson sharing a healthy morning meal"></div>
