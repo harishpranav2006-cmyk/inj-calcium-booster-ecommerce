@@ -106,6 +106,7 @@ export function SiteHeader() {
             <span /><span /><span />
           </button>
           <nav id="nav" className="main-nav" aria-label="Main navigation">
+            <a id="customerOrdersNav" href="/account/orders" hidden>My Orders</a>
             <a href="/" data-hard-nav="true">Home</a>
             <a href="/products/inj-calcium-booster">Product</a>
             <a href="/about">About</a>
