@@ -180,27 +180,24 @@ function home(){
  const pack=enabledPacks.find(p=>p.stock)||enabledPacks[0];
  const cards=enabledPacks.length?enabledPacks:[pack].filter(Boolean);
  setTimeout(initSmoothMotion,0);
- return `<section class="lk-hero-d2c">
-  <div class="wrap lk-hero-d2c-grid">
-   <div class="lk-hero-d2c-copy">
-    <p class="lk-kicker-dark">INJ HEALTH &amp; NUTRITION · VELLORE, INDIA</p>
-    <h1>Food-Based Calcium.<br>Made for Daily Mobility.</h1>
-    <p class="lk-hero-lead">A clean, food-based nutrition powder designed to stir smoothly into warm milk or water — built for everyday bone and joint support.</p>
-    <div class="lk-hero-price-row">
-     <strong>${pack?money(pack.price):''}</strong>
-     <span>${h(pack?.name||'Standard Jar')} · ${pack?.stock>0?pack.stock+' jars ready':'Pre-launch'}</span>
+ return `<section class="lk-campaign-hero">
+  <div class="wrap lk-campaign-inner">
+   <h1 class="lk-campaign-title">Scoop. Stir. Sip.</h1>
+   <div class="lk-campaign-stage">
+    <div class="lk-campaign-side-photo">
+     <img src="https://images.pexels.com/photos/4127704/pexels-photo-4127704.jpeg?auto=compress&cs=tinysrgb&w=700" alt="Fresh glass of warm milk">
     </div>
-    <div class="lk-hero-actions">
-     <a class="lk-btn lk-btn-black" href="#product">Shop INJ Calcium Booster</a>
-     <a class="lk-btn lk-btn-outline" href="#about">How It Works</a>
-    </div>
-   </div>
-   <div class="lk-hero-d2c-media">
-    <img class="lk-hero-photo" src="https://images.pexels.com/photos/5798516/pexels-photo-5798516.jpeg?auto=compress&cs=tinysrgb&w=1000" alt="Senior couple enjoying a healthy morning in the kitchen">
-    <a class="lk-hero-jar-badge" href="#product">
-     <img src="/images/product-studio-light.webp" alt="INJ Calcium Booster jar">
-     <div><small>Single Flagship Formula</small><strong>INJ Calcium Booster</strong><span>View Pack &amp; Nutrition →</span></div>
+    <a class="lk-campaign-jar" href="#product" aria-label="Shop INJ Calcium Booster">
+     <img src="/images/product-studio-light.webp" alt="INJ Calcium Booster Jar">
     </a>
+    <div class="lk-campaign-seal">
+     <div class="lk-seal-badge">
+      <span>100% Food-Based</span>
+      <strong>Daily<br>Calcium</strong>
+      <small>${pack?money(pack.price):''}</small>
+     </div>
+     <a class="lk-btn lk-btn-black" href="#product">Shop Now →</a>
+    </div>
    </div>
   </div>
  </section>
@@ -613,23 +610,28 @@ document.addEventListener('ended',event=>{
 (function initAnnouncementBar(){
  const textEl=document.getElementById('announcementText');
  const linkEl=document.getElementById('announcementLink');
+ const prevBtn=document.getElementById('announcementPrev');
+ const nextBtn=document.getElementById('announcementNext');
  if(!textEl||!linkEl)return;
  const items=[
-  {text:'We have launched INJ Calcium Booster — Daily food-based bone & joint nutrition · Shop Now →',href:'#product'},
-  {text:'Questions about knee or joint care? Reach our Vellore team · Contact Us →',href:'#contact'},
-  {text:'100% Food-Based Calcium Formula · Easy daily mix with warm milk or water',href:'#product'},
-  {text:'Explore INJ Exports · Health, Apparels, Education & Leadership →',href:'#divisions'}
+  {html:'We have launched INJ Calcium Booster !! Don’t miss out | <strong>Shop Now</strong>',href:'#product'},
+  {html:'Questions about daily bone &amp; joint care? | <strong>Contact Our Vellore Team</strong>',href:'#contact'},
+  {html:'100% Food-Based Calcium Formula · Easy Warm-Milk Mix | <strong>View Pack</strong>',href:'#product'},
+  {html:'Explore INJ Exports · Health, Apparels, Education &amp; Leadership | <strong>Discover</strong>',href:'#divisions'}
  ];
  let idx=0;
- setInterval(()=>{
-  idx=(idx+1)%items.length;
+ const show=nextIdx=>{
+  idx=(nextIdx+items.length)%items.length;
   textEl.classList.add('is-fading');
   setTimeout(()=>{
-   textEl.textContent=items[idx].text;
+   textEl.innerHTML=items[idx].html;
    linkEl.setAttribute('href',items[idx].href);
    textEl.classList.remove('is-fading');
   },180);
- },2800);
+ };
+ let timer=setInterval(()=>show(idx+1),2800);
+ prevBtn?.addEventListener('click',()=>{clearInterval(timer);show(idx-1);timer=setInterval(()=>show(idx+1),2800);});
+ nextBtn?.addEventListener('click',()=>{clearInterval(timer);show(idx+1);timer=setInterval(()=>show(idx+1),2800);});
 })();
 
 let lenisInstance=null;
