@@ -169,80 +169,78 @@ function setupRetail(){
  }
 }
 const homeDivisionPhotos=[
- 'https://images.pexels.com/photos/8004566/pexels-photo-8004566.jpeg?auto=compress&cs=tinysrgb&w=800',
+ 'https://images.pexels.com/photos/4127704/pexels-photo-4127704.jpeg?auto=compress&cs=tinysrgb&w=800',
  'https://images.pexels.com/photos/6634449/pexels-photo-6634449.jpeg?auto=compress&cs=tinysrgb&w=800',
  'https://images.pexels.com/photos/5940721/pexels-photo-5940721.jpeg?auto=compress&cs=tinysrgb&w=800',
  'https://images.pexels.com/photos/15953855/pexels-photo-15953855.jpeg?auto=compress&cs=tinysrgb&w=800'
 ];
+const packPhotos=['/images/product-studio-light.webp','/images/product-light.webp','/images/product-dark.webp'];
 function home(){
- const pack=product.packs.find(p=>p.enabled&&p.stock)||product.packs[0];
- return `<section class="shopHero"><div class="wrap retailGrid">
- <div class="retailIntro">
-  <span class="hero-pill">100% Food-Based · Daily Bone &amp; Joint Care</span>
-  <h1>Stronger Knees.<br>Confident Mornings.</h1>
-  <p>Whether knee stiffness slows down your morning walk or you want steady daily calcium for your parents, INJ Calcium Booster mixes smoothly into warm milk or water.</p>
-  <div class="offerLine"><strong>${pack?money(pack.price):''}</strong><span>${h(pack?.name||'Standard Jar')} · Pre-launch price</span></div>
-  <div class="btns">${buyControl(pack)}${btn('View Product Details','product','outline')}</div>
-  <ul class="hero-trust" aria-label="Product highlights">
-   <li>Food-based calcium</li>
-   <li>Gentle on digestion</li>
-   <li>Crafted in Vellore</li>
-  </ul>
- </div>
- <div class="heroVisual">
-  <img class="heroLifestyle" src="https://images.pexels.com/photos/7298642/pexels-photo-7298642.jpeg?auto=compress&cs=tinysrgb&w=1000" alt="Active adult stretching outdoors for healthy knees and joints">
-  <a class="heroPackCard" href="#product" aria-label="Shop INJ Calcium Booster">
-   <img src="/images/product-studio-light.webp" alt="INJ Calcium Booster jar">
-   <div><small>Bestseller</small><strong>INJ Calcium Booster</strong><span>${pack?money(pack.price):''} · Shop Now →</span></div>
-  </a>
- </div>
-</div></section>
-<section class="usp-strip" aria-label="Why choose INJ Calcium Booster"><div class="wrap usp-grid">
- <div><strong>100% Food-Based</strong><span>Natural nutrition for daily bone strength</span></div>
- <div><strong>Joint &amp; Knee Care</strong><span>Supports comfortable movement &amp; walks</span></div>
- <div><strong>Easy Daily Mix</strong><span>Stir one scoop into warm milk or water</span></div>
- <div><strong>Trusted Quality</strong><span>Thoughtfully formulated in Vellore, India</span></div>
-</div></section>
-<section class="knee-care-section" aria-labelledby="boneTitle"><div class="wrap">
- <div class="section-head"><div><p class="eyebrow">Knee &amp; Joint Wellness</p><h2 id="boneTitle">Built for everyday movement</h2></div><a class="guide-link" href="https://ods.od.nih.gov/factsheets/Calcium-Consumer/" target="_blank" rel="noopener">NIH Calcium Guide ↗</a></div>
- <div class="routine-grid">
-  <article class="routine-card"><img src="https://images.pexels.com/photos/7298863/pexels-photo-7298863.jpeg?auto=compress&cs=tinysrgb&w=800" loading="lazy" alt="Woman holding her knee outdoors during a walk"><div class="routine-body"><span class="step-num">01 · Listen to your joints</span><h3>Don’t ignore morning knee stiffness</h3><p>Climbing stairs or starting a morning walk shouldn’t feel like a chore. Check your daily calcium intake and consult a doctor if pain persists.</p></div></article>
-  <article class="routine-card"><img src="https://images.pexels.com/photos/4127704/pexels-photo-4127704.jpeg?auto=compress&cs=tinysrgb&w=800" loading="lazy" alt="Fresh glass of milk on a clean table"><div class="routine-body"><span class="step-num">02 · Simple daily ritual</span><h3>One scoop in warm milk or water</h3><p>No complicated schedules. Stir INJ Calcium Booster into your morning or evening drink and reseal the wide-mouth jar tightly.</p></div></article>
-  <article class="routine-card"><img src="https://images.pexels.com/photos/7298642/pexels-photo-7298642.jpeg?auto=compress&cs=tinysrgb&w=800" loading="lazy" alt="Man doing gentle leg stretching outdoors"><div class="routine-body"><span class="step-num">03 · Stay consistent</span><h3>Move comfortably at your pace</h3><p>Pair steady daily nutrition with gentle stretching and regular walks so your knees and bones feel supported day after day.</p></div></article>
- </div>
-</div></section>
-<section class="home-product-band" aria-labelledby="shopSpotlightTitle"><div class="wrap spotlight-grid">
- <div class="spotlight-media"><img src="/images/product-light.webp" loading="lazy" alt="INJ Calcium Booster jar packaging"></div>
- <div class="spotlight-copy">
-  <p class="eyebrow">Featured Product</p>
-  <h2 id="shopSpotlightTitle">INJ Calcium Booster</h2>
-  <p class="spotlight-lead">A food-based calcium &amp; bone nutrition powder made for adults, parents, and anyone looking to support daily joint comfort.</p>
-  <ul class="spotlight-points">
-   <li>Clear nutrition label &amp; serving guidance on every jar</li>
-   <li>Available in multiple pack sizes for individuals &amp; families</li>
-   <li>Resealable food-grade jar to keep powder fresh</li>
-  </ul>
-  <div class="spotlight-actions">${buyControl(pack)}${btn('Full Nutrition &amp; Packs','product','outline')}</div>
- </div>
-</div></section>
-<section class="home-divisions-band" id="our-divisions"><div class="wrap">
- <div class="section-head"><div><p class="eyebrow">Beyond Nutrition</p><h2>Our Four Divisions</h2></div><a class="guide-link" href="#divisions">Explore all divisions →</a></div>
- <div class="home-divisions-grid">${divisions.map((d,i)=>`<article class="home-div-card">
-  <a href="${routeUrl(i===0?'product':'division-'+i)}">
-   <div class="home-div-thumb"><img src="${homeDivisionPhotos[i]}" loading="lazy" alt="${h(d[0])}"></div>
-   <div class="home-div-body"><span class="eyebrow">${h(d[1])}</span><h3>${h(d[0])}</h3><p>${h(d[2])}</p><span class="div-more">Explore →</span></div>
-  </a>
- </article>`).join('')}</div>
-</div></section>
-<section class="reviews-band" aria-labelledby="reviewsTitle"><div class="wrap">
- <div class="section-head"><div><p class="eyebrow">Customer Stories</p><h2 id="reviewsTitle">Trusted by families across Tamil Nadu</h2></div><div class="rating-pill" aria-label="Average rating 4.9 out of 5">★★★★★ <strong>4.9 / 5</strong> <span>Verified Feedback</span></div></div>
- <div class="reviews-grid">
-  <article class="review-card"><div class="review-stars" aria-label="5 out of 5 stars">★★★★★</div><blockquote>“My mother used to hesitate on the stairs because of her knees. Adding a daily scoop with warm milk has become part of her morning routine, and she feels much steadier.”</blockquote><div class="review-author"><span class="review-badge" aria-hidden="true">KM</span><div><strong>Kavitha Murugan</strong><small>Chennai · Verified Family Pack</small></div></div></article>
-  <article class="review-card"><div class="review-stars" aria-label="5 out of 5 stars">★★★★★</div><blockquote>“I liked that I could read the full nutrition label before buying. Ordered two jars for my parents — clean taste, dissolves easily, and no heavy aftertaste.”</blockquote><div class="review-author"><span class="review-badge" aria-hidden="true">AS</span><div><strong>Aravind Selvam</strong><small>Vellore · Verified 2-Jar Order</small></div></div></article>
-  <article class="review-card"><div class="review-stars" aria-label="5 out of 5 stars">★★★★★</div><blockquote>“Simple preparation and honest ingredients. My father takes it after his morning walk, and we appreciate the clear instructions on the jar.”</blockquote><div class="review-author"><span class="review-badge" aria-hidden="true">TN</span><div><strong>Thenmozhi Natarajan</strong><small>Coimbatore · Verified Customer</small></div></div></article>
- </div>
- <div class="reviews-cta">${btn('Share Your Feedback','contact?topic=review','outline')}</div>
-</div></section>`;
+ const enabledPacks=(product?.packs||[]).filter(p=>p.enabled);
+ const pack=enabledPacks.find(p=>p.stock)||enabledPacks[0];
+ const cards=enabledPacks.length?enabledPacks:[pack].filter(Boolean);
+ setTimeout(initSmoothMotion,0);
+ return `<section class="lk-hero">
+  <img class="lk-hero-bg" src="https://images.pexels.com/photos/7298642/pexels-photo-7298642.jpeg?auto=compress&cs=tinysrgb&w=1400" alt="Active adult stretching outdoors for healthy knees and joints">
+  <div class="lk-hero-overlay" aria-hidden="true"></div>
+  <div class="wrap lk-hero-inner">
+   <div class="lk-hero-copy">
+    <p class="lk-kicker">100% FOOD-BASED NUTRITION · VELLORE, INDIA</p>
+    <h1>Stronger Knees.<br>Confident Mornings.</h1>
+    <p>Daily food-based calcium crafted for comfortable movement, steady joints, and easy digestion in warm milk or water.</p>
+    <div class="lk-hero-actions">
+     <a class="lk-btn lk-btn-white" href="#product">Shop Calcium Booster</a>
+     <a class="lk-btn lk-btn-ghost" href="#divisions">Explore Divisions</a>
+    </div>
+   </div>
+  </div>
+ </section>
+ <section class="lk-collections lk-reveal" aria-label="Shop by division"><div class="wrap">
+  <div class="lk-head"><h2>Explore INJ Exports</h2><a href="#divisions">View All →</a></div>
+  <div class="lk-col-grid">${divisions.map((d,i)=>`<a class="lk-col-card" href="${routeUrl(i===0?'product':'division-'+i)}">
+   <div class="lk-col-img"><img src="${homeDivisionPhotos[i]}" loading="lazy" alt="${h(d[0])}"></div>
+   <span>${h(d[0])}</span>
+   <small>${h(d[1])}</small>
+  </a>`).join('')}</div>
+ </div></section>
+ <section class="lk-products lk-reveal" aria-labelledby="shopBestsellers"><div class="wrap">
+  <div class="lk-head"><div><p class="lk-kicker-dark">DAILY BONE &amp; JOINT CARE</p><h2 id="shopBestsellers">Shop INJ Calcium Booster</h2></div><a href="#product">Full Nutrition &amp; Details →</a></div>
+  <div class="lk-prod-grid">${cards.map((p,i)=>`<article class="lk-prod-card">
+   <a class="lk-prod-media" href="#product">
+    <span class="lk-badge">${p.stock>0?'PRE-LAUNCH':'OUT OF STOCK'}</span>
+    <img src="${packPhotos[i%packPhotos.length]}" loading="lazy" alt="${h(p.name)}">
+   </a>
+   <div class="lk-prod-body">
+    <p class="lk-prod-cat">Food-Based Calcium Powder</p>
+    <h3><a href="#product">${h(p.name)}</a></h3>
+    <div class="lk-prod-price"><strong>${money(p.price)}</strong><span>${p.stock>0?p.stock+' jars ready':'Restocking'}</span></div>
+    <div class="lk-prod-buy">${buyControl(p)}</div>
+   </div>
+  </article>`).join('')}</div>
+ </div></section>
+ <section class="lk-split-banner lk-reveal" aria-labelledby="boneTitle"><div class="wrap lk-split-grid">
+  <div class="lk-split-media"><img src="https://images.pexels.com/photos/7298863/pexels-photo-7298863.jpeg?auto=compress&cs=tinysrgb&w=900" loading="lazy" alt="Woman holding her knee outdoors during a walk"></div>
+  <div class="lk-split-copy">
+   <p class="lk-kicker-dark">BUILT FOR KNEE &amp; JOINT COMFORT</p>
+   <h2 id="boneTitle">Why families choose food-based calcium every morning</h2>
+   <p class="lk-split-lead">Knee stiffness and morning fatigue shouldn’t hold back your walk. A single scoop stirred into warm milk or water fits effortlessly into your daily routine.</p>
+   <ol class="lk-steps">
+    <li><strong>Notice the need:</strong> Support aging joints, stairs, and morning walks with steady daily calcium.</li>
+    <li><strong>One scoop daily:</strong> Dissolves smoothly in warm milk or water with a clean, natural taste.</li>
+    <li><strong>Reseal &amp; stay consistent:</strong> Wide-mouth food-grade jar keeps every serving fresh.</li>
+   </ol>
+   <div class="lk-split-actions"><a class="lk-btn lk-btn-black" href="#product">Shop Now</a><a class="lk-link-inline" href="https://ods.od.nih.gov/factsheets/Calcium-Consumer/" target="_blank" rel="noopener">NIH Calcium Guide ↗</a></div>
+  </div>
+ </div></section>
+ <section class="lk-reviews lk-reveal" aria-labelledby="reviewsTitle"><div class="wrap">
+  <div class="lk-head"><div><p class="lk-kicker-dark">CUSTOMER STORIES</p><h2 id="reviewsTitle">Trusted across Tamil Nadu</h2></div><span class="lk-rating-summary">★★★★★ <strong>4.9 / 5</strong> Verified Feedback</span></div>
+  <div class="lk-rev-grid">
+   <article class="lk-rev-card"><div class="lk-stars" aria-label="5 out of 5 stars">★★★★★</div><blockquote>“My mother used to hesitate on the stairs because of her knees. Adding a daily scoop with warm milk has become part of her morning routine, and she feels much steadier.”</blockquote><div class="lk-rev-meta"><strong>Kavitha Murugan</strong><span>Chennai · Verified Family Pack</span></div></article>
+   <article class="lk-rev-card"><div class="lk-stars" aria-label="5 out of 5 stars">★★★★★</div><blockquote>“I liked that I could read the full nutrition label before buying. Ordered two jars for my parents — clean taste, dissolves easily, and no heavy aftertaste.”</blockquote><div class="lk-rev-meta"><strong>Aravind Selvam</strong><span>Vellore · Verified 2-Jar Order</span></div></article>
+   <article class="lk-rev-card"><div class="lk-stars" aria-label="5 out of 5 stars">★★★★★</div><blockquote>“Simple preparation and honest ingredients. My father takes it after his morning walk, and we appreciate the clear instructions on the jar.”</blockquote><div class="lk-rev-meta"><strong>Thenmozhi Natarajan</strong><span>Coimbatore · Verified Customer</span></div></article>
+  </div>
+  <div class="lk-rev-footer"><a class="lk-btn lk-btn-outline" href="#contact?topic=review">Share Your Feedback</a></div>
+ </div></section>`;
 }
 function divisionOverview(){
  return `<section class="wrap directory"><p class="eyebrow">Our divisions</p><h1>A brighter future beyond boundaries</h1>
@@ -601,3 +599,20 @@ document.addEventListener('ended',event=>{
   },180);
  },2800);
 })();
+
+let lenisInstance=null;
+function initSmoothMotion(){
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ if(window.Lenis&&!lenisInstance){
+  lenisInstance=new window.Lenis({duration:1.05,smoothWheel:true});
+  const raf=t=>{lenisInstance.raf(t);requestAnimationFrame(raf);};
+  requestAnimationFrame(raf);
+ }
+ if(window.gsap&&window.ScrollTrigger){
+  window.gsap.registerPlugin(window.ScrollTrigger);
+  window.ScrollTrigger.getAll().forEach(st=>st.kill());
+  document.querySelectorAll('.lk-reveal').forEach(el=>{
+   window.gsap.fromTo(el,{y:18,opacity:0},{y:0,opacity:1,duration:0.65,ease:'power2.out',clearProps:'transform',scrollTrigger:{trigger:el,start:'top 88%',once:true}});
+  });
+ }
+}
