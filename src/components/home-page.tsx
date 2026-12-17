@@ -31,29 +31,29 @@ const heroSlides = [
 
 const categories = [
   {
-    title: "Daily nutrition",
-    description: "Explore the product information",
+    title: "Adults 30+",
+    description: "Explore everyday nutrition information",
     image: "https://images.pexels.com/photos/6803754/pexels-photo-6803754.jpeg?auto=compress&cs=tinysrgb&w=800",
     alt: "Milk and nuts arranged on a table",
     href: "#product"
   },
   {
-    title: "Active living",
+    title: "Sports & active",
     description: "Nutrition alongside movement",
     image: "https://images.pexels.com/photos/8939956/pexels-photo-8939956.jpeg?auto=compress&cs=tinysrgb&w=800",
     alt: "Senior couple doing yoga outdoors",
     href: "#product-info"
   },
   {
-    title: "Women & wellness",
-    description: "Read the product information",
+    title: "Women",
+    description: "Explore nutrition information",
     image: "https://images.pexels.com/photos/7897813/pexels-photo-7897813.jpeg?auto=compress&cs=tinysrgb&w=800",
     alt: "Woman enjoying a calm morning routine",
     href: "#product-info"
   },
   {
-    title: "Family wellness",
-    description: "Make an informed choice",
+    title: "Calcium & bone",
+    description: "Understand calcium nutrition",
     image: "https://images.pexels.com/photos/5798516/pexels-photo-5798516.jpeg?auto=compress&cs=tinysrgb&w=800",
     alt: "Family spending time together",
     href: "#faqs"
@@ -226,6 +226,20 @@ export function HomePage() {
         </div>
       </section>
 
+      <section className="trending-searches" aria-label="Trending searches">
+        <div className="container trending-inner">
+          <strong>Trending searches</strong>
+          <div className="trending-links">
+            <a href="#product">Calcium Booster</a>
+            <a href="#categories">Adults 30+</a>
+            <a href="#categories">Women</a>
+            <a href="#categories">Sports &amp; Active</a>
+            <a href="#product-info">Product information</a>
+            <a href="#faqs">FAQs</a>
+          </div>
+        </div>
+      </section>
+
       <section className="container hero-carousel" aria-label="INJ featured promotions">
         <img className="hero-slide-image" src={activeHero.image} alt={activeHero.alt} fetchPriority="high" />
         <div className="hero-shade" />
@@ -261,7 +275,7 @@ export function HomePage() {
 
       <section className="container section-block category-section" id="categories">
         <div className="section-heading">
-          <div><span className="section-kicker">EXPLORE INJ</span><h2>Shop by category</h2></div>
+          <div><span className="section-kicker">EXPLORE INJ</span><h2>Shop by categories</h2></div>
           <a className="view-all-link" href="#product-info">View product information <span aria-hidden="true">→</span></a>
         </div>
         <div className="category-grid">
@@ -342,8 +356,8 @@ export function HomePage() {
         </div>
         <div className="product-info-copy">
           <span className="section-kicker">KNOW BEFORE YOU CHOOSE</span>
-          <h2>Good product information should be easy to find.</h2>
-          <p>Use the product page to review the final ingredients, nutrition information, serving size, directions and warnings. If you are unsure whether a nutrition product is suitable for you, speak with a qualified healthcare professional.</p>
+          <h2>Why consider INJ Calcium Booster?</h2>
+          <p>Before choosing a nutrition product, review the final ingredient list, calcium quantity, nutrition panel, serving size, directions and warnings. Individual needs vary, so speak with a qualified healthcare professional when you are unsure whether a product is appropriate for you.</p>
           <div className="info-links">
             <a href="/products/inj-calcium-booster"><span>01</span><strong>Ingredients & nutrition</strong><i>↗</i></a>
             <a href="/products/inj-calcium-booster"><span>02</span><strong>Pack details & directions</strong><i>↗</i></a>
