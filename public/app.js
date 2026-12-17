@@ -181,13 +181,13 @@ function home(){
  const cards=enabledPacks.length?enabledPacks:[pack].filter(Boolean);
  setTimeout(initSmoothMotion,0);
  return `<section class="lk-hero">
-  <img class="lk-hero-bg" src="https://images.pexels.com/photos/7298642/pexels-photo-7298642.jpeg?auto=compress&cs=tinysrgb&w=1400" alt="Active adult stretching outdoors for healthy knees and joints">
+  <img class="lk-hero-bg" src="https://images.pexels.com/photos/5798516/pexels-photo-5798516.jpeg?auto=compress&cs=tinysrgb&w=1400" alt="Senior couple enjoying a healthy morning in the kitchen">
   <div class="lk-hero-overlay" aria-hidden="true"></div>
   <div class="wrap lk-hero-inner">
    <div class="lk-hero-copy">
-    <p class="lk-kicker">100% FOOD-BASED NUTRITION · VELLORE, INDIA</p>
-    <h1>Stronger Knees.<br>Confident Mornings.</h1>
-    <p>Daily food-based calcium crafted for comfortable movement, steady joints, and easy digestion in warm milk or water.</p>
+    <p class="lk-kicker">INJ HEALTH &amp; NUTRITION · VELLORE, INDIA</p>
+    <h1>Daily Calcium.<br>Built for Every Morning.</h1>
+    <p>A food-based nutrition powder designed to mix smoothly into warm milk or water — crafted for everyday bone &amp; joint support.</p>
     <div class="lk-hero-actions">
      <a class="lk-btn lk-btn-white" href="#product">Shop Calcium Booster</a>
      <a class="lk-btn lk-btn-ghost" href="#divisions">Explore Divisions</a>
@@ -195,8 +195,8 @@ function home(){
    </div>
   </div>
  </section>
- <section class="lk-collections lk-reveal" aria-label="Shop by division"><div class="wrap">
-  <div class="lk-head"><h2>Explore INJ Exports</h2><a href="#divisions">View All →</a></div>
+ <section class="lk-collections lk-reveal" aria-label="Explore INJ Exports divisions"><div class="wrap">
+  <div class="lk-head"><h2>Our Divisions</h2><a href="#divisions">View All →</a></div>
   <div class="lk-col-grid">${divisions.map((d,i)=>`<a class="lk-col-card" href="${routeUrl(i===0?'product':'division-'+i)}">
    <div class="lk-col-img"><img src="${homeDivisionPhotos[i]}" loading="lazy" alt="${h(d[0])}"></div>
    <span>${h(d[0])}</span>
@@ -204,7 +204,7 @@ function home(){
   </a>`).join('')}</div>
  </div></section>
  <section class="lk-products lk-reveal" aria-labelledby="shopBestsellers"><div class="wrap">
-  <div class="lk-head"><div><p class="lk-kicker-dark">DAILY BONE &amp; JOINT CARE</p><h2 id="shopBestsellers">Shop INJ Calcium Booster</h2></div><a href="#product">Full Nutrition &amp; Details →</a></div>
+  <div class="lk-head"><div><p class="lk-kicker-dark">SINGLE-PRODUCT FLAGSHIP</p><h2 id="shopBestsellers">INJ Calcium Booster</h2></div><a href="#product">Full Nutrition &amp; Pack Details →</a></div>
   <div class="lk-prod-grid">${cards.map((p,i)=>`<article class="lk-prod-card">
    <a class="lk-prod-media" href="#product">
     <span class="lk-badge">${p.stock>0?'PRE-LAUNCH':'OUT OF STOCK'}</span>
@@ -213,31 +213,31 @@ function home(){
    <div class="lk-prod-body">
     <p class="lk-prod-cat">Food-Based Calcium Powder</p>
     <h3><a href="#product">${h(p.name)}</a></h3>
-    <div class="lk-prod-price"><strong>${money(p.price)}</strong><span>${p.stock>0?p.stock+' jars ready':'Restocking'}</span></div>
+    <div class="lk-prod-price"><strong>${money(p.price)}</strong><span>${p.stock>0?p.stock+' jars available':'Restocking'}</span></div>
     <div class="lk-prod-buy">${buyControl(p)}</div>
    </div>
   </article>`).join('')}</div>
  </div></section>
  <section class="lk-split-banner lk-reveal" aria-labelledby="boneTitle"><div class="wrap lk-split-grid">
-  <div class="lk-split-media"><img src="https://images.pexels.com/photos/7298863/pexels-photo-7298863.jpeg?auto=compress&cs=tinysrgb&w=900" loading="lazy" alt="Woman holding her knee outdoors during a walk"></div>
+  <div class="lk-split-media"><img src="https://images.pexels.com/photos/11459334/pexels-photo-11459334.jpeg?auto=compress&cs=tinysrgb&w=900" loading="lazy" alt="Grandfather and grandson sharing a healthy morning meal"></div>
   <div class="lk-split-copy">
-   <p class="lk-kicker-dark">BUILT FOR KNEE &amp; JOINT COMFORT</p>
-   <h2 id="boneTitle">Why families choose food-based calcium every morning</h2>
-   <p class="lk-split-lead">Knee stiffness and morning fatigue shouldn’t hold back your walk. A single scoop stirred into warm milk or water fits effortlessly into your daily routine.</p>
+   <p class="lk-kicker-dark">DAILY ROUTINE &amp; BONE CARE</p>
+   <h2 id="boneTitle">Simple daily nutrition for parents and families</h2>
+   <p class="lk-split-lead">A straightforward morning habit: check the ingredients on the pack, stir one serving into warm milk or water, and reseal the wide-mouth jar.</p>
    <ol class="lk-steps">
-    <li><strong>Notice the need:</strong> Support aging joints, stairs, and morning walks with steady daily calcium.</li>
-    <li><strong>One scoop daily:</strong> Dissolves smoothly in warm milk or water with a clean, natural taste.</li>
-    <li><strong>Reseal &amp; stay consistent:</strong> Wide-mouth food-grade jar keeps every serving fresh.</li>
+    <li><strong>Check the label:</strong> Review the ingredients and serving guidance before your first scoop.</li>
+    <li><strong>Mix smoothly:</strong> Stir into warm milk or water as part of your morning or evening routine.</li>
+    <li><strong>Reseal &amp; stay active:</strong> Keep the jar tightly closed and pair with comfortable daily walks.</li>
    </ol>
    <div class="lk-split-actions"><a class="lk-btn lk-btn-black" href="#product">Shop Now</a><a class="lk-link-inline" href="https://ods.od.nih.gov/factsheets/Calcium-Consumer/" target="_blank" rel="noopener">NIH Calcium Guide ↗</a></div>
   </div>
  </div></section>
  <section class="lk-reviews lk-reveal" aria-labelledby="reviewsTitle"><div class="wrap">
-  <div class="lk-head"><div><p class="lk-kicker-dark">CUSTOMER STORIES</p><h2 id="reviewsTitle">Trusted across Tamil Nadu</h2></div><span class="lk-rating-summary">★★★★★ <strong>4.9 / 5</strong> Verified Feedback</span></div>
+  <div class="lk-head"><div><p class="lk-kicker-dark">INJ EXPORTS</p><h2 id="reviewsTitle">Sample feedback</h2></div><span class="lk-rating-summary">Illustrative examples · Pre-launch preview</span></div>
   <div class="lk-rev-grid">
-   <article class="lk-rev-card"><div class="lk-stars" aria-label="5 out of 5 stars">★★★★★</div><blockquote>“My mother used to hesitate on the stairs because of her knees. Adding a daily scoop with warm milk has become part of her morning routine, and she feels much steadier.”</blockquote><div class="lk-rev-meta"><strong>Kavitha Murugan</strong><span>Chennai · Verified Family Pack</span></div></article>
-   <article class="lk-rev-card"><div class="lk-stars" aria-label="5 out of 5 stars">★★★★★</div><blockquote>“I liked that I could read the full nutrition label before buying. Ordered two jars for my parents — clean taste, dissolves easily, and no heavy aftertaste.”</blockquote><div class="lk-rev-meta"><strong>Aravind Selvam</strong><span>Vellore · Verified 2-Jar Order</span></div></article>
-   <article class="lk-rev-card"><div class="lk-stars" aria-label="5 out of 5 stars">★★★★★</div><blockquote>“Simple preparation and honest ingredients. My father takes it after his morning walk, and we appreciate the clear instructions on the jar.”</blockquote><div class="lk-rev-meta"><strong>Thenmozhi Natarajan</strong><span>Coimbatore · Verified Customer</span></div></article>
+   <article class="lk-rev-card"><blockquote>“I wanted to read the nutrition label before choosing a pack. I liked being able to open it right beside the product photo.”</blockquote><div class="lk-rev-meta"><strong>Kavitha Murugan</strong><span>Chennai · Illustrative feedback</span></div></article>
+   <article class="lk-rev-card"><blockquote>“I added a second jar for my parents. The total changed straight away, so I could check the price without leaving the page.”</blockquote><div class="lk-rev-meta"><strong>Aravind Selvam</strong><span>Vellore · Illustrative feedback</span></div></article>
+   <article class="lk-rev-card"><blockquote>“The preparation steps were easy to follow. Simple, clear instructions make it much easier for elders at home.”</blockquote><div class="lk-rev-meta"><strong>Thenmozhi Natarajan</strong><span>Coimbatore · Illustrative feedback</span></div></article>
   </div>
   <div class="lk-rev-footer"><a class="lk-btn lk-btn-outline" href="#contact?topic=review">Share Your Feedback</a></div>
  </div></section>`;
